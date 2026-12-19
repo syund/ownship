@@ -72,8 +72,29 @@ struct UDPSenderTests {
         #expect(throws: Never.self) { try UDPSender().send("XGPSTest,1,2,3,4,5", to: "::1", port: 9) }
     }
 
+    /// Whether this host has a route for the all-nodes group on loopback, asked with a socket of
+    /// the test's own. Some CI virtual machines have none, and every send there fails with "no
+    /// route to host" whatever the sender does.
+    static let loopbackRoutesAllNodes: Bool = {
+        let fd = socket(AF_INET6, SOCK_DGRAM, 0)
+        guard fd >= 0 else { return false }
+        defer { close(fd) }
+        var address = sockaddr_in6()
+        address.sin6_len = UInt8(MemoryLayout<sockaddr_in6>.size)
+        address.sin6_family = sa_family_t(AF_INET6)
+        address.sin6_port = in_port_t(9).bigEndian
+        address.sin6_scope_id = if_nametoindex("lo0")
+        guard inet_pton(AF_INET6, "ff02::1", &address.sin6_addr) == 1 else { return false }
+        return withUnsafePointer(to: &address) {
+            $0.withMemoryRebound(to: sockaddr.self, capacity: 1) {
+                connect(fd, $0, socklen_t(MemoryLayout<sockaddr_in6>.size)) == 0
+            }
+        }
+    }()
+
     /// macOS needs no entitlement for multicast, so this checks the address and socket setup.
-    @Test func anAllNodesMulticastSendSucceeds() {
+    @Test(.enabled(if: loopbackRoutesAllNodes, "this host has no IPv6 multicast route on loopback"))
+    func anAllNodesMulticastSendSucceeds() {
         #expect(UDPSender.allNodes(on: "lo0") == "ff02::1%lo0")
         #expect(throws: Never.self) {
             try UDPSender().send("XGPSTest,1,2,3,4,5", to: UDPSender.allNodes(on: "lo0"), port: 9)

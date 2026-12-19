@@ -1,0 +1,5 @@
+// Build settings shared by every target. Settings that belong to one developer's machine or
+// Apple account, such as the team that signs the app, go in Local.xcconfig, which git ignores.
+// See Local.xcconfig.example. The include is optional, so a build without it still configures.
+OWNSHIP_ENTITLEMENTS = App/Ownship.entitlements
+#include? "Local.xcconfig"

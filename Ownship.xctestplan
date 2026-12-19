@@ -1,0 +1,43 @@
+{
+  "configurations" : [
+    {
+      "id" : "6D3B2F0A-8C41-4E5B-9A7D-2F1E0C3B4A51",
+      "name" : "Default",
+      "options" : {}
+    }
+  ],
+  "defaultOptions" : {
+    "codeCoverage" : {
+      "targets" : [
+        {
+          "containerPath" : "container:Ownship.xcodeproj",
+          "identifier" : "2DCB8860754FB688027D5E23",
+          "name" : "Ownship"
+        }
+      ]
+    },
+    "targetForVariableExpansion" : {
+      "containerPath" : "container:Ownship.xcodeproj",
+      "identifier" : "2DCB8860754FB688027D5E23",
+      "name" : "Ownship"
+    },
+    "testExecutionOrdering" : "random"
+  },
+  "testTargets" : [
+    {
+      "target" : {
+        "containerPath" : "container:Ownship.xcodeproj",
+        "identifier" : "9CF10A6662158B58E3759B1A",
+        "name" : "OwnshipTests"
+      }
+    },
+    {
+      "target" : {
+        "containerPath" : "container:Ownship.xcodeproj",
+        "identifier" : "E207EBA56F0232A853F186B7",
+        "name" : "OwnshipUITests"
+      }
+    }
+  ],
+  "version" : 1
+}

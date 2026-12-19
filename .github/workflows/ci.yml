@@ -1,0 +1,154 @@
+name: CI
+
+# Run the tests on your Mac before pushing; CI minutes are limited. One job runs the format
+# check, the package tests and the translation check on each pull request and push, and on
+# pushes to main builds the release app: unsigned, reproducibly, with its manifest and
+# source.txt. The App Store build is that app, signed. See Tools/reproduce.sh. The test jobs
+# build the app for testing once and run the app's unit tests on each pull request and push;
+# on pushes to main of the public repository they also run the UI tests. A change to
+# documentation alone runs nothing; the README is not in that list, because ReadmeTests checks
+# it against the code.
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - CHANGELOG.md
+      - CONTRIBUTING.md
+      - NOTICE.md
+      - PRIVACY.md
+      - SECURITY.md
+      - SUPPORT.md
+      - 'docs/**'
+      - '.agents/**'
+  pull_request:
+    paths-ignore:
+      - CHANGELOG.md
+      - CONTRIBUTING.md
+      - NOTICE.md
+      - PRIVACY.md
+      - SECURITY.md
+      - SUPPORT.md
+      - 'docs/**'
+      - '.agents/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ci:
+    runs-on: xcode-27
+    timeout-minutes: 20
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.2.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      # First, so a formatting slip fails in seconds rather than after the tests.
+      - name: Format
+        run: Tools/format.sh --check
+      - name: Package tests
+        working-directory: Packages/OwnshipCore
+        run: swift test
+      - name: Install XcodeGen
+        run: Tools/ci.sh xcodegen
+      - name: Translations
+        run: Tools/check_translations.sh
+      - name: Release build
+        if: github.event_name != 'pull_request'
+        run: Tools/reproduce.sh build/release
+      - name: Summary
+        if: github.event_name != 'pull_request'
+        run: |
+          {
+            echo '### Release build'
+            echo '```'
+            cat build/release/source.txt
+            echo '```'
+            echo "SHA-256 of manifest.txt: \`$(shasum -a 256 build/release/manifest.txt | cut -d' ' -f1)\`"
+            echo '```'
+            cat build/release/manifest.txt
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: github.event_name != 'pull_request'
+        with:
+          name: Ownship-${{ github.sha }}
+          path: build/release
+          retention-days: 90
+
+  # One job per iOS version, each on the runner that has its simulator and built with that
+  # runner's Xcode: the newest version a runner has of each major version Apple still updates.
+  # A private repository pays ten times over for macOS minutes, so there only iOS 27 runs, and
+  # the UI tests wait until the repository is public. Tools/ui_tests.sh runs the same tests on
+  # a Mac.
+  tests:
+    name: tests (iOS ${{ matrix.ios }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(github.event.repository.private && '[{"ios":"27.2","runner":"xcode-27","xcode":"Xcode_27.2"}]' || '[{"ios":"27.2","runner":"xcode-27","xcode":"Xcode_27.2"},{"ios":"26.5","runner":"macos-26","xcode":"Xcode_26.6"},{"ios":"18.6","runner":"macos-15","xcode":"Xcode_26.3"}]') }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    env:
+      DEVELOPER_DIR: /Applications/${{ matrix.xcode }}.app/Contents/Developer
+      XCODEBUILD: >-
+        xcodebuild -project Ownship.xcodeproj -scheme Ownship CODE_SIGNING_ALLOWED=NO
+        -derivedDataPath build/DerivedData -test-timeouts-enabled YES
+        -maximum-test-execution-time-allowance 120
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - name: Install XcodeGen
+        run: Tools/ci.sh xcodegen
+      # A simulator's first boot on a fresh runner takes minutes, so it boots while the app builds.
+      # A first boot also starts the simulated iPhone's own background jobs, which hold the 3-core
+      # runner's load in the hundreds for the rest of the job, so it boots with them disabled and
+      # removes any still loaded once booted (Tools/ci.sh boot and quiet).
+      - name: Boot the simulator
+        run: |
+          destination="$(Tools/ci.sh simulator ${{ matrix.ios }})"
+          echo "DESTINATION=$destination" >> "$GITHUB_ENV"
+          id="${destination#*id=}"
+          Tools/ci.sh boot "$id"
+          nohup sh -c "Tools/ci.sh quiet '$id'; touch '$RUNNER_TEMP/quiet.done'" > "$RUNNER_TEMP/quiet.log" 2>&1 &
+      - name: Build for testing
+        run: |
+          xcodegen generate
+          $XCODEBUILD -destination "$DESTINATION" build-for-testing
+      - name: Wait for the simulator's background jobs to stop
+        run: |
+          start=$(date +%s)
+          while [ ! -f "$RUNNER_TEMP/quiet.done" ] && [ $(($(date +%s) - start)) -lt 900 ]; do sleep 5; done
+          cat "$RUNNER_TEMP/quiet.log"
+      # The unit tests in Tests/, which run in an empty app (TestHost).
+      - name: App unit tests
+        run: |
+          echo "TESTS_START=$(date '+%Y-%m-%d %H:%M:%S')" >> "$GITHUB_ENV"
+          $XCODEBUILD -destination "$DESTINATION" -resultBundlePath build/AppTests.xcresult \
+            -only-testing:OwnshipTests test-without-building
+      # The tests never tap a system alert, so Location is allowed before they start.
+      - name: Allow Location
+        if: ${{ !github.event.repository.private && github.event_name != 'pull_request' }}
+        run: Tools/ci.sh grant-location "${DESTINATION#*id=}" build/DerivedData/Build/Products/Debug-iphonesimulator/Ownship.app
+      - name: UI tests
+        if: ${{ !github.event.repository.private && github.event_name != 'pull_request' }}
+        run: |
+          $XCODEBUILD -destination "$DESTINATION" -resultBundlePath build/UITests.xcresult \
+            -parallel-testing-enabled NO -only-testing:OwnshipUITests test-without-building
+      # A result bundle has the screen's elements, a screenshot and a recording at each failure;
+      # the simulator's log says why a tap or a launch did nothing (Tools/ci.sh log).
+      - name: Save the simulator's log
+        if: failure() && env.TESTS_START != ''
+        run: Tools/ci.sh log "${DESTINATION#*id=}" "$TESTS_START" build/simulator-log.txt.gz
+      - name: Upload the test results
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: test-results-ios-${{ matrix.ios }}
+          path: |
+            build/*.xcresult
+            build/simulator-log.txt.gz
+          retention-days: 14

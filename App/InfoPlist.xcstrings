@@ -1,0 +1,119 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "CFBundleDisplayName" : {
+      "comment" : "Bundle display name",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Ownship"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "CFBundleName" : {
+      "comment" : "Bundle name",
+      "extractionState" : "extracted_with_value",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Ownship"
+          }
+        }
+      },
+      "shouldTranslate" : false
+    },
+    "NSLocalNetworkUsageDescription" : {
+      "comment" : "Privacy - Local Network Usage Description",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ownship looks for your EFB device on your Personal Hotspot or Wi-Fi network and sends it this device's position. Nothing leaves the local network."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ownship busca tu dispositivo EFB en tu Hotspot personal o red Wi-Fi y le envía la posición de este dispositivo. Nada sale de la red local."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ownship sucht dein EFB-Gerät in deinem persönlichen Hotspot oder WLAN und sendet ihm die Position dieses Geräts. Nichts verlässt das lokale Netzwerk."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ownship recherche votre appareil EFB sur votre Partage de connexion ou réseau Wi-Fi et lui envoie la position de cet appareil. Rien ne quitte le réseau local."
+          }
+        }
+      }
+    },
+    "NSLocationAlwaysAndWhenInUseUsageDescription" : {
+      "comment" : "Privacy - Location Always and When In Use Usage Description",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ownship keeps sending this device's position to your EFB app while the screen is locked or another app is in front."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ownship sigue enviando la posición de este dispositivo a tu app EFB con la pantalla bloqueada o con otra app en primer plano."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ownship sendet die Position dieses Geräts weiter an deine EFB-App, auch bei gesperrtem Bildschirm oder wenn eine andere App im Vordergrund ist."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ownship continue d’envoyer la position de cet appareil à votre app EFB lorsque l’écran est verrouillé ou qu’une autre app est au premier plan."
+          }
+        }
+      }
+    },
+    "NSLocationWhenInUseUsageDescription" : {
+      "comment" : "Privacy - Location When In Use Usage Description",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ownship reads this device's position to send it to your EFB app."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ownship lee la posición de este dispositivo para enviarla a tu app EFB."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ownship liest die Position dieses Geräts, um sie an deine EFB-App zu senden."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ownship lit la position de cet appareil pour l’envoyer à votre app EFB."
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

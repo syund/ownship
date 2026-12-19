@@ -1,0 +1,72 @@
+# Generated from project.yml by `xcodegen generate`
+Ownship.xcodeproj/
+App/Info.plist
+Widgets/Info.plist
+
+# Settings for one developer's machine and Apple account; copy Config/Local.xcconfig.example
+Config/Local.xcconfig
+
+# Build output
+.build/
+DerivedData/
+build/
+*.xcuserstate
+xcuserdata/
+
+# macOS
+.DS_Store
+
+# Local scratch: downloaded map data, reference-library virtualenvs
+/osm/
+/ref/
+
+# Python bytecode
+__pycache__/
+
+# App Store screenshots
+/docs/appstore/**/*.png
+# The drawn art the screenshots are built from; it can't be made again exactly.
+!/docs/appstore/art/*.png
+
+# Coding agents: personal instructions, settings, sessions and worktrees. The shared notes
+# for every agent are in .agents/, which stays in the repository.
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
+AGENTS.local.md
+GEMINI.md
+.claude/
+.codex/
+.openai/
+.opencode/
+opencode.json
+opencode.jsonc
+.crush/
+CRUSH.md
+.cursor/
+.cursorrules
+.cursorignore
+.windsurf/
+.windsurfrules
+.codeium/
+.aider*
+.continue/
+.gemini/
+.goose/
+.goosehints
+.roo/
+.roomodes
+.clinerules
+.cline/
+.kilocode/
+.amazonq/
+.kiro/
+.junie/
+.zed/
+.augment/
+.github/copilot-instructions.md
+.copilot/
+.t3/
+.serena/
+.mcp.json
+.worktrees/

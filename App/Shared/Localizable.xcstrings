@@ -1,0 +1,4218 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "%@ · Not for navigation" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · No apto para navegación"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · Nicht zur Navigation"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ · Pas pour la navigation"
+          }
+        }
+      }
+    },
+    "%@ (%@) is already sending position on this network, such as an ADS-B receiver with its own GPS. Two senders can make your position jump. Tap Send Anyway only if you want your EFB app to use this %@ instead." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ (%2$@) ya está enviando una posición en esta red, por ejemplo un receptor ADS-B con GPS propio. Dos fuentes a la vez pueden hacer que tu posición salte. Toca Enviar de todos modos solo si quieres que tu app EFB use este %3$@ en su lugar."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ (%2$@) sendet in diesem Netzwerk bereits eine Position, zum Beispiel ein ADS-B-Empfänger mit eigenem GPS. Zwei Quellen gleichzeitig können deine Position springen lassen. Tippe nur auf „Trotzdem senden“, wenn deine EFB-App stattdessen dieses %3$@ verwenden soll."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ (%2$@) envoie déjà une position sur ce réseau, par exemple un récepteur ADS-B doté de son propre GPS. Deux sources à la fois peuvent faire sauter votre position. Touchez Envoyer quand même uniquement si vous voulez que votre app EFB utilise plutôt cet %3$@."
+          }
+        }
+      }
+    },
+    "%@ packets/s · %@ sent" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ paquetes/s · %2$@ enviados"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ Pakete/s · %2$@ gesendet"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%1$@ paquets/s · %2$@ envoyés"
+          }
+        }
+      }
+    },
+    "%lld devices" : {
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld device"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld devices"
+                }
+              }
+            }
+          }
+        },
+        "es" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld dispositivo"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld dispositivos"
+                }
+              }
+            }
+          }
+        },
+        "de" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Gerät"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld Geräte"
+                }
+              }
+            }
+          }
+        },
+        "fr" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld appareil"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld appareils"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "= %@° %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "= %1$@° %2$@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "= %1$@° %2$@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "= %1$@° %2$@"
+          }
+        }
+      }
+    },
+    "0" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "0"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "0"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "0"
+          }
+        }
+      }
+    },
+    "A dusk sky over the ridgeline." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un cielo de atardecer sobre la cordillera."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abendhimmel über dem Bergkamm."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un ciel de crépuscule au-dessus des crêtes."
+          }
+        }
+      }
+    },
+    "About" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Acerca de"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Info"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "À propos"
+          }
+        }
+      }
+    },
+    "all devices" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "todos los dispositivos"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "alle Geräte"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "tous les appareils"
+          }
+        }
+      }
+    },
+    "Allowed" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Permitido"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Erlaubt"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Autorisé"
+          }
+        }
+      }
+    },
+    "Altitude (MSL)" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Altitud (MSL)"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Höhe (MSL)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Altitude (MSL)"
+          }
+        }
+      }
+    },
+    "Altitude and Accuracy" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Altitud y precisión"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Höhe und Genauigkeit"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Altitude et précision"
+          }
+        }
+      }
+    },
+    "Always" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Siempre"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Immer"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toujours"
+          }
+        }
+      }
+    },
+    "App Icon" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Icono de la app"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App-Symbol"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Icône de l’app"
+          }
+        }
+      }
+    },
+    "Appearance" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apariencia"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Darstellung"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apparence"
+          }
+        }
+      }
+    },
+    "Auto" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automático"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatisch"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Automatique"
+          }
+        }
+      }
+    },
+    "Background" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segundo plano"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hintergrund"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrière-plan"
+          }
+        }
+      }
+    },
+    "Background and Status" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Segundo plano y estado"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hintergrund und Status"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Arrière-plan et état"
+          }
+        }
+      }
+    },
+    "Blackbird" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blackbird"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blackbird"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Blackbird"
+          }
+        }
+      }
+    },
+    "A golden-age travel poster in polished metal and navy." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un cartel de viajes de la edad de oro, en metal pulido y azul marino."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Reiseplakat aus dem goldenen Zeitalter der Luftfahrt, in poliertem Metall und Marineblau."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Une affiche de voyage de l'âge d'or de l'aviation, en métal poli et bleu marine."
+          }
+        }
+      }
+    },
+    "Chart paper, airspace blue and magenta." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Papel de carta, azul y magenta de espacio aéreo."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kartenpapier, Luftraum-Blau und Magenta."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Papier de carte, bleu et magenta des espaces aériens."
+          }
+        }
+      }
+    },
+    "CHECKING NETWORK" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "COMPROBANDO LA RED"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NETZWERK WIRD GEPRÜFT"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VÉRIFICATION DU RÉSEAU"
+          }
+        }
+      }
+    },
+    "Checking network for other senders…" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscando otras fuentes de posición en la red…"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Netzwerk wird nach anderen Positionsquellen durchsucht …"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recherche d’autres sources de position sur le réseau…"
+          }
+        }
+      }
+    },
+    "Choose a Theme" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige un tema"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle ein Design"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisissez un thème"
+          }
+        }
+      }
+    },
+    "Close" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerrar"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schließen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fermer"
+          }
+        }
+      }
+    },
+    "Connection" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conexión"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbindung"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connexion"
+          }
+        }
+      }
+    },
+    "Continue" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuar"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Weiter"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Continuer"
+          }
+        }
+      }
+    },
+    "custom location" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "posición personalizada"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "eigene Position"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "position personnalisée"
+          }
+        }
+      }
+    },
+    "Custom…" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personalizada…"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eigene …"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Personnalisée…"
+          }
+        }
+      }
+    },
+    "Day" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Día"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tag"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Jour"
+          }
+        }
+      }
+    },
+    "Day Theme" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tema de día"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Design für den Tag"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thème de jour"
+          }
+        }
+      }
+    },
+    "Decimal Degrees" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grados decimales"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dezimalgrad"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Degrés décimaux"
+          }
+        }
+      }
+    },
+    "Degrees, Decimal Minutes" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grados y minutos decimales"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grad, Dezimalminuten"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Degrés, minutes décimales"
+          }
+        }
+      }
+    },
+    "Degrees, Minutes, Seconds" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grados, minutos y segundos"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Grad, Minuten, Sekunden"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Degrés, minutes, secondes"
+          }
+        }
+      }
+    },
+    "Destination" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Destino"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ziel"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Destination"
+          }
+        }
+      }
+    },
+    "Device Name Shown in Your EFB App" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nombre del dispositivo en tu app EFB"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gerätename in deiner EFB-App"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nom de l’appareil dans votre app EFB"
+          }
+        }
+      }
+    },
+    "Devices Found" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dispositivos encontrados"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gefundene Geräte"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appareils trouvés"
+          }
+        }
+      }
+    },
+    "Done" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fertig"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "OK"
+          }
+        }
+      }
+    },
+    "Elevation" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elevación"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Höhe"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Altitude"
+          }
+        }
+      }
+    },
+    "Elevation Unit" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unidad de elevación"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Höheneinheit"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unité d’altitude"
+          }
+        }
+      }
+    },
+    "Enter As" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Introducir como"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Eingeben als"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Saisir en"
+          }
+        }
+      }
+    },
+    "Finds iPads and iPhones on your hotspot or Wi-Fi by itself, and sends your position to each one." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Encuentra por sí solo los iPad y iPhone de tu hotspot o red Wi-Fi y envía tu posición a cada uno."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Findet iPads und iPhones in deinem Hotspot oder WLAN von selbst und sendet deine Position an jedes davon."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trouve d’elle-même les iPad et iPhone de votre partage de connexion ou réseau Wi-Fi, et envoie votre position à chacun."
+          }
+        }
+      }
+    },
+    "Flight Center" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flight Center"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flight Center"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Flight Center"
+          }
+        }
+      }
+    },
+    "Follow System" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Según el sistema"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wie das System"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Selon le système"
+          }
+        }
+      }
+    },
+    "For checking the link to your EFB app on the ground. Never use during flight." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Para comprobar la conexión con tu app EFB en tierra. No lo uses nunca en vuelo."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zum Prüfen der Verbindung zu deiner EFB-App am Boden. Niemals im Flug verwenden."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pour vérifier la liaison avec votre app EFB au sol. Ne jamais utiliser en vol."
+          }
+        }
+      }
+    },
+    "ForeFlight does not use this %@ until you enable it. After you tap START, open More → Devices in ForeFlight. The name you set in Ownship under Settings → Connection shows \"Not Enabled\" with an X the first time. Tap it and switch it to enabled." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ForeFlight no usa este %@ hasta que lo actives. Después de tocar INICIAR, abre Más → Dispositivos en ForeFlight. La primera vez, el nombre que pusiste en Ownship en Ajustes → Conexión aparece como «No activado» con una X. Tócalo y actívalo."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ForeFlight verwendet dieses %@ erst, wenn du es aktivierst. Öffne nach dem Tippen auf START in ForeFlight „Mehr“ → „Geräte“. Beim ersten Mal steht der Name, den du in Ownship unter „Einstellungen“ → „Verbindung“ festgelegt hast, mit einem X als „Nicht aktiviert“ da. Tippe darauf und aktiviere es."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ForeFlight n’utilise pas cet %@ tant que vous ne l’avez pas activé. Après avoir touché DÉMARRER, ouvrez Plus → Appareils dans ForeFlight. La première fois, le nom choisi dans Ownship sous Réglages → Connexion apparaît comme « Non activé » avec une croix. Touchez-le et activez-le."
+          }
+        }
+      }
+    },
+    "Golden Hour" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hora dorada"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Goldene Stunde"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Heure dorée"
+          }
+        }
+      }
+    },
+    "Groundspeed" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Velocidad respecto al suelo"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geschwindigkeit über Grund"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vitesse sol"
+          }
+        }
+      }
+    },
+    "Have a Sentry, Stratux or other ADS-B receiver with GPS? While it works, your EFB app gets its position from the receiver and you do not need Ownship. Ownship is your backup: if the receiver fails, its Wi-Fi goes with it, so turn on Personal Hotspot on this %@, join your EFB device to it, and tap START. If this %@ is on the receiver's Wi-Fi, it cannot run its hotspot until it leaves that network." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿Tienes un Sentry, Stratux u otro receptor ADS-B con GPS? Mientras funcione, tu app EFB obtiene la posición del receptor y no necesitas Ownship. Ownship es tu respaldo: si el receptor falla, su Wi-Fi también deja de funcionar, así que activa el Hotspot personal en este %1$@, conecta a él tu dispositivo EFB y toca INICIAR. Si este %2$@ está conectado al Wi-Fi del receptor, no puede activar su hotspot hasta que salga de esa red."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du hast einen Sentry, Stratux oder einen anderen ADS-B-Empfänger mit GPS? Solange er funktioniert, bekommt deine EFB-App die Position vom Empfänger und du brauchst Ownship nicht. Ownship ist deine Reserve: Fällt der Empfänger aus, fällt auch sein WLAN aus. Schalte dann den persönlichen Hotspot auf diesem %1$@ ein, verbinde dein EFB-Gerät damit und tippe auf START. Ist dieses %2$@ mit dem WLAN des Empfängers verbunden, kann es seinen Hotspot erst einschalten, wenn es dieses Netzwerk verlässt."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous avez un Sentry, un Stratux ou un autre récepteur ADS-B avec GPS ? Tant qu’il fonctionne, votre app EFB reçoit sa position du récepteur et vous n’avez pas besoin d’Ownship. Ownship est votre secours : si le récepteur tombe en panne, son Wi-Fi disparaît aussi. Activez alors le Partage de connexion sur cet %1$@, connectez-y votre appareil EFB et touchez DÉMARRER. Si cet %2$@ est connecté au Wi-Fi du récepteur, il ne peut activer son partage de connexion qu’après avoir quitté ce réseau."
+          }
+        }
+      }
+    },
+    "How Ownship Works" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cómo funciona Ownship"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "So funktioniert Ownship"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fonctionnement d’Ownship"
+          }
+        }
+      }
+    },
+    "How Your Data Is Used" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cómo se usan tus datos"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "So werden deine Daten verwendet"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utilisation de vos données"
+          }
+        }
+      }
+    },
+    "I Understand. Not for Navigation." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Entendido. No apto para navegación."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verstanden. Nicht zur Navigation."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "J’ai compris. Pas pour la navigation."
+          }
+        }
+      }
+    },
+    "In ForeFlight, it is listed under More → Devices. The first time, tap it and switch it to enabled; ForeFlight does not use it until you do. \"SIM\" is added in front while a simulated position is on." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En ForeFlight aparece en Más → Dispositivos. La primera vez, tócalo y actívalo; ForeFlight no lo usa hasta que lo hagas. Mientras la posición simulada está activada, el nombre empieza por «SIM»."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In ForeFlight steht es unter „Mehr“ → „Geräte“. Tippe beim ersten Mal darauf und aktiviere es; vorher verwendet ForeFlight es nicht. Solange eine simulierte Position eingeschaltet ist, steht „SIM“ davor."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dans ForeFlight, il figure dans Plus → Appareils. La première fois, touchez-le et activez-le ; ForeFlight ne l’utilise pas avant. Tant qu’une position simulée est activée, « SIM » est ajouté devant."
+          }
+        }
+      }
+    },
+    "INVALID ADDRESS · NOT SENDING" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DIRECCIÓN NO VÁLIDA · SIN ENVIAR"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "UNGÜLTIGE ADRESSE · SENDET NICHT"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ADRESSE NON VALIDE · PAS D’ENVOI"
+          }
+        }
+      }
+    },
+    "iOS can pause the app, the hotspot can drop, and the device's view of the sky varies with where it sits. Your EFB app may lose or hold a stale position." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS puede pausar la app, el hotspot puede caerse y la vista del cielo del dispositivo depende de dónde esté. Tu app EFB puede perder la posición o quedarse con una desactualizada."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS kann die App anhalten, der Hotspot kann abbrechen, und die Sicht des Geräts auf den Himmel hängt davon ab, wo es liegt. Deine EFB-App kann die Position verlieren oder eine veraltete behalten."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS peut suspendre l’app, le partage de connexion peut se couper, et la vue du ciel de l’appareil dépend de l’endroit où il se trouve. Votre app EFB peut perdre la position ou en garder une périmée."
+          }
+        }
+      }
+    },
+    "iOS shows a confirmation each time the icon changes, so it is chosen separately from the theme." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS pide confirmación cada vez que cambia el icono, por eso se elige aparte del tema."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS fragt bei jeder Änderung des Symbols nach, deshalb wird es getrennt vom Design gewählt."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS demande une confirmation à chaque changement d’icône, c’est pourquoi elle se choisit séparément du thème."
+          }
+        }
+      }
+    },
+    "IP addresses, comma-separated (IPv4 or IPv6)" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Direcciones IP separadas por comas (IPv4 o IPv6)"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IP-Adressen, durch Kommas getrennt (IPv4 oder IPv6)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adresses IP séparées par des virgules (IPv4 ou IPv6)"
+          }
+        }
+      }
+    },
+    "Jet-age red, cream and brass. Departure-board digits." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rojo, crema y latón de la era del jet. Cifras de panel de salidas."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rot, Creme und Messing aus der Jet-Ära. Ziffern wie auf der Abflugtafel."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rouge, crème et laiton de l’ère du jet. Chiffres de tableau des départs."
+          }
+        }
+      }
+    },
+    "Join your EFB device to this %@'s Personal Hotspot, then tap START. It appears here once found." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conecta tu dispositivo EFB al Hotspot personal de este %@ y toca INICIAR. Aparecerá aquí cuando se encuentre."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbinde dein EFB-Gerät mit dem persönlichen Hotspot dieses %@ und tippe auf START. Es erscheint hier, sobald es gefunden wurde."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connectez votre appareil EFB au Partage de connexion de cet %@, puis touchez DÉMARRER. Il apparaît ici dès qu’il est trouvé."
+          }
+        }
+      }
+    },
+    "Language" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Idioma"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sprache"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Langue"
+          }
+        }
+      }
+    },
+    "Latitude" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Latitud"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Breite"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Latitude"
+          }
+        }
+      }
+    },
+    "Live Activity (Dynamic Island, Lock Screen)" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actividad en vivo (Dynamic Island, pantalla bloqueada)"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Live-Aktivität (Dynamic Island, Sperrbildschirm)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activité en direct (Dynamic Island, écran verrouillé)"
+          }
+        }
+      }
+    },
+    "Local Network" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Red local"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lokales Netzwerk"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réseau local"
+          }
+        }
+      }
+    },
+    "LOCAL NETWORK OFF · NOT SENDING" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SIN RED LOCAL · SIN ENVIAR"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LOKALES NETZWERK AUS · SENDET NICHT"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RÉSEAU LOCAL DÉSACTIVÉ · PAS D’ENVOI"
+          }
+        }
+      }
+    },
+    "Location" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ubicación"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standort"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Localisation"
+          }
+        }
+      }
+    },
+    "Location is set to Always. Sending continues in the background." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La ubicación está en Siempre. El envío continúa en segundo plano."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standort ist auf „Immer“ gestellt. Das Senden läuft im Hintergrund weiter."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La localisation est réglée sur Toujours. L’envoi continue en arrière-plan."
+          }
+        }
+      }
+    },
+    "LOCATION OFF · NOT SENDING" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SIN UBICACIÓN · SIN ENVIAR"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "STANDORT AUS · SENDET NICHT"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "LOCALISATION DÉSACTIVÉE · PAS D’ENVOI"
+          }
+        }
+      }
+    },
+    "Longitude" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Longitud"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Länge"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Longitude"
+          }
+        }
+      }
+    },
+    "Looking for devices…" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscando dispositivos…"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geräte werden gesucht …"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recherche d’appareils…"
+          }
+        }
+      }
+    },
+    "LOOKING FOR EFB DEVICE" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "BUSCANDO DISPOSITIVO EFB"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EFB-GERÄT WIRD GESUCHT"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "RECHERCHE DE L’APPAREIL EFB"
+          }
+        }
+      }
+    },
+    "Looking for your EFB device…" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscando tu dispositivo EFB…"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein EFB-Gerät wird gesucht …"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Recherche de votre appareil EFB…"
+          }
+        }
+      }
+    },
+    "Manual IP" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IP manual"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manuelle IP"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IP manuelle"
+          }
+        }
+      }
+    },
+    "Matte black instrument panel. Easy on night vision." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Panel de instrumentos negro mate. Cuida la visión nocturna."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mattschwarzes Instrumentenbrett. Schont die Nachtsicht."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tableau de bord noir mat. Préserve la vision de nuit."
+          }
+        }
+      }
+    },
+    "Mode" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modo"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modus"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mode"
+          }
+        }
+      }
+    },
+    "Name" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nombre"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Name"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nom"
+          }
+        }
+      }
+    },
+    "NETWORK ERROR · NOT SENDING" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ERROR DE RED · SIN ENVIAR"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "NETZWERKFEHLER · SENDET NICHT"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ERREUR RÉSEAU · PAS D’ENVOI"
+          }
+        }
+      }
+    },
+    "Night" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noche"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nacht"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nuit"
+          }
+        }
+      }
+    },
+    "Night Theme" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tema de noche"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Design für die Nacht"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thème de nuit"
+          }
+        }
+      }
+    },
+    "No EFB device found yet. Join it to this %@'s Personal Hotspot. Still not found, or is your EFB device not an iPad or iPhone? Turn on Send to All Devices in Settings → Connection." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún no se ha encontrado ningún dispositivo EFB. Conéctalo al Hotspot personal de este %@. ¿Sigue sin aparecer, o tu dispositivo EFB no es un iPad ni un iPhone? Activa Enviar a todos los dispositivos en Ajustes → Conexión."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch kein EFB-Gerät gefunden. Verbinde es mit dem persönlichen Hotspot dieses %@. Immer noch nicht gefunden, oder ist dein EFB-Gerät kein iPad oder iPhone? Schalte „An alle Geräte senden“ unter „Einstellungen“ → „Verbindung“ ein."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun appareil EFB trouvé pour l’instant. Connectez-le au Partage de connexion de cet %@. Toujours introuvable, ou votre appareil EFB n’est ni un iPad ni un iPhone ? Activez Envoyer à tous les appareils dans Réglages → Connexion."
+          }
+        }
+      }
+    },
+    "NO FIX" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SIN POS."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KEIN FIX"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SANS POS."
+          }
+        }
+      }
+    },
+    "NO FIX · NOT SENDING" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SIN POSICIÓN · SIN ENVIAR"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "KEIN FIX · SENDET NICHT"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SANS POSITION · PAS D’ENVOI"
+          }
+        }
+      }
+    },
+    "No GNSS fix, not sending" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin posición GNSS, sin enviar"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kein GNSS-Fix, sendet nicht"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas de position GNSS, pas d’envoi"
+          }
+        }
+      }
+    },
+    "No iPad or iPhone found yet, but Ownship is sending to every device on this network. If your EFB app does not list Ownship, check that the device has joined this %@'s Personal Hotspot." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún no se ha encontrado ningún iPad ni iPhone, pero Ownship está enviando a todos los dispositivos de esta red. Si tu app EFB no muestra Ownship, comprueba que el dispositivo esté conectado al Hotspot personal de este %@."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch kein iPad oder iPhone gefunden, aber Ownship sendet an alle Geräte in diesem Netzwerk. Wenn deine EFB-App Ownship nicht anzeigt, prüfe, ob das Gerät mit dem persönlichen Hotspot dieses %@ verbunden ist."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aucun iPad ni iPhone trouvé pour l’instant, mais Ownship envoie à tous les appareils de ce réseau. Si votre app EFB n’affiche pas Ownship, vérifiez que l’appareil est connecté au Partage de connexion de cet %@."
+          }
+        }
+      }
+    },
+    "Not a valid %@ position. Example: %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No es una posición %1$@ válida. Ejemplo: %2$@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine gültige %1$@-Position. Beispiel: %2$@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Position %1$@ non valide. Exemple : %2$@"
+          }
+        }
+      }
+    },
+    "Not a valid latitude. Example: %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No es una latitud válida. Ejemplo: %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine gültige Breite. Beispiel: %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Latitude non valide. Exemple : %@"
+          }
+        }
+      }
+    },
+    "Not a valid longitude. Example: %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No es una longitud válida. Ejemplo: %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine gültige Länge. Beispiel: %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Longitude non valide. Exemple : %@"
+          }
+        }
+      }
+    },
+    "Not certified for navigation. Use it only as a backup for situational awareness." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No está certificado para la navegación. Úsalo solo como respaldo para la conciencia situacional."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht für die Navigation zugelassen. Nur als Reserve für das Lagebewusstsein verwenden."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non certifié pour la navigation. À utiliser uniquement en secours, pour la conscience de la situation."
+          }
+        }
+      }
+    },
+    "Not Found Yet" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aún no encontrado"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Noch nicht gefunden"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas encore trouvé"
+          }
+        }
+      }
+    },
+    "Not sending" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin enviar"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sendet nicht"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas d’envoi"
+          }
+        }
+      }
+    },
+    "Not sending · Invalid IP address" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin enviar · Dirección IP no válida"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sendet nicht · Ungültige IP-Adresse"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas d’envoi · Adresse IP non valide"
+          }
+        }
+      }
+    },
+    "Not sending · Local Network access is off" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin enviar · Acceso a la red local desactivado"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sendet nicht · Zugriff auf das lokale Netzwerk ist aus"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas d’envoi · Accès au réseau local désactivé"
+          }
+        }
+      }
+    },
+    "Not sending · Location access is off" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin enviar · Acceso a la ubicación desactivado"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sendet nicht · Standortzugriff ist aus"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas d’envoi · Accès à la localisation désactivé"
+          }
+        }
+      }
+    },
+    "Not sending · Network error" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin enviar · Error de red"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sendet nicht · Netzwerkfehler"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas d’envoi · Erreur réseau"
+          }
+        }
+      }
+    },
+    "Not sending · Precise Location is off" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin enviar · Ubicación exacta desactivada"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sendet nicht · Genauer Standort ist aus"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas d’envoi · Position exacte désactivée"
+          }
+        }
+      }
+    },
+    "Not sending (app stopped)" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin enviar (app detenida)"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sendet nicht (App beendet)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas d’envoi (app arrêtée)"
+          }
+        }
+      }
+    },
+    "Nothing it finds is stored or sent anywhere else. Ownship makes no internet requests." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nada de lo que encuentra se guarda ni se envía a ningún otro sitio. Ownship no se conecta a internet."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nichts, was es findet, wird gespeichert oder anderswohin gesendet. Ownship stellt keine Verbindung zum Internet her."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rien de ce qu’elle trouve n’est enregistré ni envoyé ailleurs. Ownship ne se connecte jamais à Internet."
+          }
+        }
+      }
+    },
+    "Nothing needs to be installed on the EFB device." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No hace falta instalar nada en el dispositivo EFB."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Auf dem EFB-Gerät muss nichts installiert werden."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rien n’est à installer sur l’appareil EFB."
+          }
+        }
+      }
+    },
+    "Off" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desactivado"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aus"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Désactivé"
+          }
+        }
+      }
+    },
+    "OFF" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "APAGADO"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "AUS"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ARRÊT"
+          }
+        }
+      }
+    },
+    "ON · %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ACTIVADO · %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EIN · %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ACTIVÉE · %@"
+          }
+        }
+      }
+    },
+    "On that same prompt, leave \"Precise\" on, above the map. With it off, iOS gives only an approximate location that can be miles from where you are. For safety, Ownship never sends a location with Precise Location disabled." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En ese mismo aviso, deja activada la opción «Exacta», encima del mapa. Si está desactivada, iOS solo da una ubicación aproximada que puede estar a kilómetros de donde estás. Por seguridad, Ownship nunca envía una ubicación con Ubicación exacta desactivada."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lass in derselben Abfrage „Genau“ über der Karte eingeschaltet. Ist es aus, liefert iOS nur einen ungefähren Standort, der Kilometer daneben liegen kann. Aus Sicherheitsgründen sendet Ownship nie einen Standort, solange „Genauer Standort“ deaktiviert ist."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dans cette même demande, laissez « Exacte » activé, au-dessus de la carte. Sinon, iOS ne donne qu’une position approximative qui peut se trouver à des kilomètres. Par sécurité, Ownship n’envoie jamais de position lorsque Position exacte est désactivée."
+          }
+        }
+      }
+    },
+    "One Theme" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un solo tema"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ein Design"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Un seul thème"
+          }
+        }
+      }
+    },
+    "Only While Open" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo con la app abierta"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur wenn geöffnet"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seulement app ouverte"
+          }
+        }
+      }
+    },
+    "Open iOS Settings" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir Ajustes de iOS"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS-Einstellungen öffnen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir les Réglages d’iOS"
+          }
+        }
+      }
+    },
+    "Open Ownship to fix this" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abre Ownship para solucionarlo"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Öffne Ownship, um das zu beheben"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrez Ownship pour corriger"
+          }
+        }
+      }
+    },
+    "Ownship collects no data. It has no accounts, analytics, advertising or tracking, and its developer receives nothing from the app." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ownship no recopila ningún dato. No tiene cuentas, analíticas, publicidad ni seguimiento, y su desarrollador no recibe nada de la app."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ownship erfasst keine Daten. Es gibt keine Konten, keine Analyse, keine Werbung und kein Tracking, und der Entwickler erhält nichts von der App."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ownship ne collecte aucune donnée. Il n’y a ni compte, ni statistiques, ni publicité, ni suivi, et son développeur ne reçoit rien de l’app."
+          }
+        }
+      }
+    },
+    "Ownship finds iPads and iPhones by itself. If your EFB app does not list Ownship, or your EFB device is not an iPad or iPhone, turn on Send to All Devices in Settings → Connection. If that does not help, enter the device's IP address there under Manual." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ownship encuentra los iPad y iPhone por sí solo. Si tu app EFB no muestra Ownship, o tu dispositivo EFB no es un iPad ni un iPhone, activa Enviar a todos los dispositivos en Ajustes → Conexión. Si eso no funciona, introduce allí la dirección IP del dispositivo en IP manual."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ownship findet iPads und iPhones von selbst. Wenn deine EFB-App Ownship nicht anzeigt oder dein EFB-Gerät kein iPad oder iPhone ist, schalte „An alle Geräte senden“ unter „Einstellungen“ → „Verbindung“ ein. Hilft das nicht, gib dort unter „Manuelle IP“ die IP-Adresse des Geräts ein."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ownship trouve d’elle-même les iPad et iPhone. Si votre app EFB n’affiche pas Ownship, ou si votre appareil EFB n’est ni un iPad ni un iPhone, activez Envoyer à tous les appareils dans Réglages → Connexion. Si cela ne suffit pas, saisissez-y l’adresse IP de l’appareil sous IP manuelle."
+          }
+        }
+      }
+    },
+    "Ownship looks for devices on the local network to send them your position, and listens for other devices already sending position. It does not store or send what it finds." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ownship busca dispositivos en la red local para enviarles tu posición, y escucha si otros dispositivos ya están enviando una posición. No guarda ni envía lo que encuentra."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ownship sucht im lokalen Netzwerk nach Geräten, um ihnen deine Position zu senden, und achtet auf andere Geräte, die bereits eine Position senden. Was es findet, wird weder gespeichert noch weitergegeben."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ownship recherche des appareils sur le réseau local pour leur envoyer votre position, et détecte les autres appareils qui envoient déjà une position. Elle n’enregistre ni ne transmet ce qu’elle trouve."
+          }
+        }
+      }
+    },
+    "Ownship looks for your EFB device on your Personal Hotspot or Wi-Fi network and sends your position to it. Your position stays on that network." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ownship busca tu dispositivo EFB en tu Hotspot personal o red Wi-Fi y le envía tu posición. Tu posición no sale de esa red."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ownship sucht dein EFB-Gerät in deinem persönlichen Hotspot oder WLAN und sendet ihm deine Position. Deine Position verlässt dieses Netzwerk nicht."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ownship recherche votre appareil EFB sur votre Partage de connexion ou réseau Wi-Fi et lui envoie votre position. Votre position ne quitte pas ce réseau."
+          }
+        }
+      }
+    },
+    "Ownship reads this %@'s GNSS position to send it to your EFB app once per second." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ownship lee la posición GNSS de este %@ para enviarla a tu app EFB una vez por segundo."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ownship liest die GNSS-Position dieses %@, um sie einmal pro Sekunde an deine EFB-App zu senden."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ownship lit la position GNSS de cet %@ pour l’envoyer à votre app EFB une fois par seconde."
+          }
+        }
+      }
+    },
+    "Ownship sends this %@'s position over Wi-Fi, not Bluetooth, so it will not appear in Bluetooth settings on your EFB device." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ownship envía la posición de este %@ por Wi-Fi, no por Bluetooth, así que no aparecerá en los ajustes de Bluetooth de tu dispositivo EFB."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ownship sendet die Position dieses %@ über WLAN, nicht über Bluetooth. Es erscheint deshalb nicht in den Bluetooth-Einstellungen deines EFB-Geräts."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ownship envoie la position de cet %@ par Wi-Fi, pas par Bluetooth : elle n’apparaîtra donc pas dans les réglages Bluetooth de votre appareil EFB."
+          }
+        }
+      }
+    },
+    "Ownship uses no cellular data, but devices on your hotspot can, such as for chart downloads. Data charges and plan limits are your responsibility." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ownship no usa datos móviles, pero los dispositivos conectados a tu hotspot sí pueden usarlos, por ejemplo para descargar cartas. Los cargos y límites de tu plan de datos son tu responsabilidad."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ownship verwendet keine mobilen Daten, Geräte in deinem Hotspot aber schon, zum Beispiel für Karten-Downloads. Kosten und Volumengrenzen deines Tarifs liegen in deiner Verantwortung."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ownship n’utilise pas de données cellulaires, mais les appareils connectés à votre partage de connexion peuvent en utiliser, par exemple pour télécharger des cartes. Les frais et limites de votre forfait sont sous votre responsabilité."
+          }
+        }
+      }
+    },
+    "PAUSED" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PAUSA"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PAUSE"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PAUSE"
+          }
+        }
+      }
+    },
+    "Paused · %@ is sending" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En pausa · %@ está enviando"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausiert · %@ sendet"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En pause · %@ envoie"
+          }
+        }
+      }
+    },
+    "PAUSED · OTHER DEVICE SENDING" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EN PAUSA · OTRO DISPOSITIVO ENVÍA"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PAUSIERT · ANDERES GERÄT SENDET"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EN PAUSE · UN AUTRE APPAREIL ENVOIE"
+          }
+        }
+      }
+    },
+    "Paused, another device is sending position" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En pausa, otro dispositivo está enviando una posición"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pausiert, ein anderes Gerät sendet eine Position"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En pause, un autre appareil envoie une position"
+          }
+        }
+      }
+    },
+    "Plus Code" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plus Code"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plus Code"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plus Code"
+          }
+        }
+      }
+    },
+    "Plus Code (Google Maps)" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plus Code (Google Maps)"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plus Code (Google Maps)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plus Code (Google Maps)"
+          }
+        }
+      }
+    },
+    "Polished Aluminum" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aluminio pulido"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Poliertes Aluminium"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aluminium poli"
+          }
+        }
+      }
+    },
+    "Position" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Posición"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Position"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Position"
+          }
+        }
+      }
+    },
+    "Position Accuracy" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Precisión de la posición"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Positionsgenauigkeit"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Précision de la position"
+          }
+        }
+      }
+    },
+    "Position comes from this device's GNSS receiver, with no WAAS and no integrity monitoring. It can be wrong without warning." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La posición viene del receptor GNSS de este dispositivo, sin WAAS y sin control de integridad. Puede ser errónea sin previo aviso."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Position stammt vom GNSS-Empfänger dieses Geräts, ohne WAAS und ohne Integritätsüberwachung. Sie kann ohne Warnung falsch sein."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La position provient du récepteur GNSS de cet appareil, sans WAAS ni contrôle d’intégrité. Elle peut être fausse sans avertissement."
+          }
+        }
+      }
+    },
+    "Position format is used on the main screen and when entering a custom simulated position." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El formato de posición se usa en la pantalla principal y al introducir una posición simulada personalizada."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Positionsformat wird auf dem Hauptbildschirm und bei der Eingabe einer eigenen simulierten Position verwendet."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le format de position est utilisé sur l’écran principal et lors de la saisie d’une position simulée personnalisée."
+          }
+        }
+      }
+    },
+    "Precise Off" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exacta desactivada"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Genau aus"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Exacte désactivée"
+          }
+        }
+      }
+    },
+    "PRECISE OFF · NOT SENDING" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SIN UBICACIÓN EXACTA · SIN ENVIAR"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GENAU AUS · SENDET NICHT"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EXACTE DÉSACTIVÉE · PAS D’ENVOI"
+          }
+        }
+      }
+    },
+    "Preflight" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prevuelo"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vor dem Flug"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prévol"
+          }
+        }
+      }
+    },
+    "Read the Safety Notice" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leer el aviso de seguridad"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sicherheitshinweis lesen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lire l’avertissement de sécurité"
+          }
+        }
+      }
+    },
+    "Scroll to the End to Continue" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Desplázate hasta el final para continuar"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zum Weitermachen bis zum Ende scrollen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Faites défiler jusqu’en bas pour continuer"
+          }
+        }
+      }
+    },
+    "Sectional" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carta seccional"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sectional"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Carte VFR"
+          }
+        }
+      }
+    },
+    "Send Anyway" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enviar de todos modos"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trotzdem senden"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envoyer quand même"
+          }
+        }
+      }
+    },
+    "Send to All Devices" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enviar a todos los dispositivos"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "An alle Geräte senden"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envoyer à tous les appareils"
+          }
+        }
+      }
+    },
+    "SENDING" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ENVIANDO"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SENDET"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ENVOI EN COURS"
+          }
+        }
+      }
+    },
+    "Sending %@ to your EFB app" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enviando %@ a tu app EFB"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ wird an deine EFB-App gesendet"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envoi de %@ à votre app EFB"
+          }
+        }
+      }
+    },
+    "Sending position" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enviando posición"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Position wird gesendet"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envoi de la position"
+          }
+        }
+      }
+    },
+    "Sending to %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enviando a %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sendet an %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envoi à %@"
+          }
+        }
+      }
+    },
+    "Sends a fake, stationary position. Latitude is N/S and longitude is E/W; a minus sign also works. The elevation unit is the same one used to display altitude. Your EFB app shows the device name starting with \"SIM\", and the app and Live Activity show a warning." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envía una posición ficticia e inmóvil. La latitud es N/S y la longitud es E/W; también vale un signo menos. La unidad de elevación es la misma que se usa para mostrar la altitud. Tu app EFB muestra el nombre del dispositivo empezando por «SIM», y la app y la Actividad en vivo muestran un aviso."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sendet eine erfundene, unbewegte Position. Breite ist N/S und Länge ist E/W; ein Minuszeichen geht auch. Die Höheneinheit ist dieselbe wie für die Höhenanzeige. Deine EFB-App zeigt den Gerätenamen mit „SIM“ am Anfang, und die App und die Live-Aktivität zeigen eine Warnung."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envoie une position fictive et immobile. La latitude est N/S et la longitude E/W ; un signe moins fonctionne aussi. L’unité d’altitude est celle utilisée pour l’affichage de l’altitude. Votre app EFB affiche le nom de l’appareil précédé de « SIM », et l’app et l’Activité en direct affichent un avertissement."
+          }
+        }
+      }
+    },
+    "Sends only to the addresses you enter. Use this when Auto cannot reach your EFB device. The address is shown in that device's Wi-Fi settings, under the network it has joined." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Envía solo a las direcciones que introduzcas. Úsalo cuando el modo Automático no llegue a tu dispositivo EFB. La dirección aparece en los ajustes de Wi-Fi de ese dispositivo, en la red a la que está conectado."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sendet nur an die Adressen, die du eingibst. Verwende das, wenn „Automatisch“ dein EFB-Gerät nicht erreicht. Die Adresse steht in den WLAN-Einstellungen dieses Geräts beim verbundenen Netzwerk."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "N’envoie qu’aux adresses saisies. À utiliser lorsque le mode Automatique n’atteint pas votre appareil EFB. L’adresse figure dans les réglages Wi-Fi de cet appareil, sous le réseau auquel il est connecté."
+          }
+        }
+      }
+    },
+    "Set Location to Always in iOS Settings so \"Allow Once\" cannot expire during a flight." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pon la ubicación en Siempre en los Ajustes de iOS para que «Permitir una vez» no caduque durante un vuelo."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stelle den Standort in den iOS-Einstellungen auf „Immer“, damit „Einmal erlauben“ nicht während eines Flugs abläuft."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réglez la localisation sur Toujours dans les Réglages d’iOS, pour que « Autoriser une fois » ne puisse pas expirer pendant un vol."
+          }
+        }
+      }
+    },
+    "Settings" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajustes"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einstellungen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réglages"
+          }
+        }
+      }
+    },
+    "Short codes such as VVGR+86 are placed nearest the current simulated location." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Los códigos cortos como VVGR+86 se sitúan en el punto más cercano a la posición simulada actual."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurze Codes wie VVGR+86 werden am nächstgelegenen Ort zur aktuellen simulierten Position platziert."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les codes courts comme VVGR+86 sont placés au plus près de la position simulée actuelle."
+          }
+        }
+      }
+    },
+    "Simulated Position" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Posición simulada"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simulierte Position"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Position simulée"
+          }
+        }
+      }
+    },
+    "SIMULATED POSITION · NOT REAL" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "POSICIÓN SIMULADA · NO REAL"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SIMULIERTE POSITION · NICHT ECHT"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "POSITION SIMULÉE · PAS RÉELLE"
+          }
+        }
+      }
+    },
+    "SIMULATED position, not real" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Posición SIMULADA, no real"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SIMULIERTE Position, nicht echt"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Position SIMULÉE, pas réelle"
+          }
+        }
+      }
+    },
+    "SIMULATING" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SIMULANDO"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SIMULATION"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "SIMULATION"
+          }
+        }
+      }
+    },
+    "Simulating %@, not your real position" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simulando %@, no tu posición real"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ wird simuliert, nicht deine echte Position"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simulation de %@, pas votre position réelle"
+          }
+        }
+      }
+    },
+    "Speed" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Velocidad"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Geschwindigkeit"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vitesse"
+          }
+        }
+      }
+    },
+    "STALE · NOT SENDING" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DESACTUALIZADA · SIN ENVIAR"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VERALTET · SENDET NICHT"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "PÉRIMÉE · PAS D’ENVOI"
+          }
+        }
+      }
+    },
+    "START" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "INICIAR"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "START"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DÉMARRER"
+          }
+        }
+      }
+    },
+    "START will send %@, not your real position" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "INICIAR enviará %@, no tu posición real"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "START sendet %@, nicht deine echte Position"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DÉMARRER enverra %@, pas votre position réelle"
+          }
+        }
+      }
+    },
+    "Status Display" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Indicador de estado"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Statusanzeige"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Affichage de l’état"
+          }
+        }
+      }
+    },
+    "Stays the same whether the system is in Light or Dark." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No cambia, tanto si el sistema está en modo claro como oscuro."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bleibt gleich, egal ob das System hell oder dunkel ist."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Reste identique, que le système soit en mode clair ou sombre."
+          }
+        }
+      }
+    },
+    "STOP" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DETENER"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "STOPP"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ARRÊTER"
+          }
+        }
+      }
+    },
+    "STOPPED" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "DETENIDO"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "GESTOPPT"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ARRÊTÉ"
+          }
+        }
+      }
+    },
+    "Supplemental Use Only" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo uso complementario"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur zur Ergänzung"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usage complémentaire uniquement"
+          }
+        }
+      }
+    },
+    "Supplemental use only. Not for navigation." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo uso complementario. No apto para navegación."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nur zur Ergänzung. Nicht zur Navigation."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usage complémentaire uniquement. Pas pour la navigation."
+          }
+        }
+      }
+    },
+    "Switches with the system's Light and Dark appearance, including Auto at sunset." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambia con el modo claro y oscuro del sistema, incluido el cambio automático al atardecer."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wechselt mit der hellen und dunklen Darstellung des Systems, auch mit „Automatisch“ bei Sonnenuntergang."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Change avec l’apparence claire et sombre du système, y compris le mode automatique au coucher du soleil."
+          }
+        }
+      }
+    },
+    "System Language" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Idioma del sistema"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Systemsprache"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Langue du système"
+          }
+        }
+      }
+    },
+    "Tested with ForeFlight Mobile. Other EFB apps that accept X-Plane (XGPS) position data on UDP port 49002 may work but are untested." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Probado con ForeFlight Mobile. Otras apps EFB que aceptan datos de posición de X-Plane (XGPS) en el puerto UDP 49002 pueden funcionar, pero no se han probado."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Getestet mit ForeFlight Mobile. Andere EFB-Apps, die X-Plane-Positionsdaten (XGPS) auf UDP-Port 49002 annehmen, funktionieren vielleicht, sind aber nicht getestet."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Testé avec ForeFlight Mobile. D’autres apps EFB qui acceptent les données de position X-Plane (XGPS) sur le port UDP 49002 peuvent fonctionner, mais n’ont pas été testées."
+          }
+        }
+      }
+    },
+    "The first time you tap START, iOS asks whether Ownship may also use your location when you are not using the app. Choose \"Change to Always Allow\", so sending continues while the screen is locked." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La primera vez que toques INICIAR, iOS te preguntará si Ownship puede usar tu ubicación también cuando no estés usando la app. Elige «Cambiar a Permitir siempre», para que siga enviando con la pantalla bloqueada."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beim ersten Tippen auf START fragt iOS, ob Ownship deinen Standort auch verwenden darf, wenn du die App nicht verwendest. Wähle „Zu ‚Immer erlauben‘ wechseln“, damit das Senden bei gesperrtem Bildschirm weiterläuft."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La première fois que vous touchez DÉMARRER, iOS demande si Ownship peut aussi utiliser votre position lorsque vous n’utilisez pas l’app. Choisissez « Toujours autoriser », pour que l’envoi continue écran verrouillé."
+          }
+        }
+      }
+    },
+    "Theme" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tema"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Design"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Thème"
+          }
+        }
+      }
+    },
+    "This device does not support alternate icons." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Este dispositivo no admite iconos alternativos."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dieses Gerät unterstützt keine alternativen Symbole."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cet appareil ne prend pas en charge les icônes alternatives."
+          }
+        }
+      }
+    },
+    "Track (True)" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Derrota (verdadera)"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kurs über Grund (rechtweisend)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Route (vraie)"
+          }
+        }
+      }
+    },
+    "Turn on Personal Hotspot on this %@ and join your EFB device to it. Hotel, corporate and other shared Wi-Fi may block traffic between devices; your hotspot avoids that." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activa el Hotspot personal en este %@ y conecta a él tu dispositivo EFB. Las redes Wi-Fi compartidas, como las de hoteles o empresas, pueden bloquear el tráfico entre dispositivos; tu hotspot lo evita."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schalte den persönlichen Hotspot auf diesem %@ ein und verbinde dein EFB-Gerät damit. Hotel-, Firmen- und andere geteilte WLANs können den Verkehr zwischen Geräten blockieren; dein Hotspot vermeidet das."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activez le Partage de connexion sur cet %@ et connectez-y votre appareil EFB. Les Wi-Fi partagés, comme ceux des hôtels ou des entreprises, peuvent bloquer le trafic entre appareils ; votre partage de connexion évite ce problème."
+          }
+        }
+      }
+    },
+    "Turn this on if your EFB app does not list Ownship, or if your EFB device is not an iPad or iPhone. Ownship then also sends to every device on your hotspot or Wi-Fi, found or not." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actívalo si tu app EFB no muestra Ownship, o si tu dispositivo EFB no es un iPad ni un iPhone. Ownship enviará también a todos los dispositivos de tu hotspot o red Wi-Fi, se hayan encontrado o no."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schalte das ein, wenn deine EFB-App Ownship nicht anzeigt oder dein EFB-Gerät kein iPad oder iPhone ist. Ownship sendet dann zusätzlich an jedes Gerät in deinem Hotspot oder WLAN, ob gefunden oder nicht."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activez cette option si votre app EFB n’affiche pas Ownship, ou si votre appareil EFB n’est ni un iPad ni un iPhone. Ownship envoie alors aussi à tous les appareils de votre partage de connexion ou réseau Wi-Fi, trouvés ou non."
+          }
+        }
+      }
+    },
+    "Units and Position" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unidades y posición"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Einheiten und Position"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unités et position"
+          }
+        }
+      }
+    },
+    "Unknown source" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fuente desconocida"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unbekannte Quelle"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Source inconnue"
+          }
+        }
+      }
+    },
+    "Use Simulated Position" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Usar posición simulada"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Simulierte Position verwenden"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Utiliser une position simulée"
+          }
+        }
+      }
+    },
+    "Waiting for GNSS · %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esperando GNSS · %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warten auf GNSS · %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En attente du GNSS · %@"
+          }
+        }
+      }
+    },
+    "When you tap Continue, iOS asks whether Ownship may find and connect to devices on your local network. Choose \"Allow\". Without it, Ownship cannot reach your EFB device." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuando toques Continuar, iOS te preguntará si Ownship puede buscar dispositivos de tu red local y conectarse a ellos. Elige «Permitir». Sin este permiso, Ownship no puede llegar a tu dispositivo EFB."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wenn du auf „Weiter“ tippst, fragt iOS, ob Ownship Geräte in deinem lokalen Netzwerk finden und sich mit ihnen verbinden darf. Wähle „Erlauben“. Ohne diese Erlaubnis kann Ownship dein EFB-Gerät nicht erreichen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lorsque vous touchez Continuer, iOS demande si Ownship peut trouver des appareils sur votre réseau local et s’y connecter. Choisissez « Autoriser ». Sans cela, Ownship ne peut pas atteindre votre appareil EFB."
+          }
+        }
+      }
+    },
+    "When you tap Continue, iOS asks whether Ownship may use your location. Choose \"Allow While Using App\"." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuando toques Continuar, iOS te preguntará si Ownship puede usar tu ubicación. Elige «Permitir al usar la app»."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wenn du auf „Weiter“ tippst, fragt iOS, ob Ownship deinen Standort verwenden darf. Wähle „Beim Verwenden der App erlauben“."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lorsque vous touchez Continuer, iOS demande si Ownship peut utiliser votre position. Choisissez « Autoriser lorsque l’app est active »."
+          }
+        }
+      }
+    },
+    "While Using" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Al usar la app"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Beim Verwenden"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "App active"
+          }
+        }
+      }
+    },
+    "You can change the theme and the app icon later in Settings → Appearance, where the theme can also follow the system's light and dark appearance." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Puedes cambiar el tema y el icono de la app más adelante en Ajustes → Apariencia, donde el tema también puede seguir el modo claro y oscuro del sistema."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du kannst das Design und das App-Symbol später unter „Einstellungen“ → „Darstellung“ ändern. Dort kann das Design auch der hellen und dunklen Darstellung des Systems folgen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous pourrez changer le thème et l’icône de l’app plus tard dans Réglages → Apparence, où le thème peut aussi suivre l’apparence claire et sombre du système."
+          }
+        }
+      }
+    },
+    "You remain responsible for navigation using approved sources." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sigues siendo responsable de navegar con fuentes aprobadas."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Du bleibst für die Navigation mit zugelassenen Quellen verantwortlich."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vous restez responsable de la navigation au moyen de sources approuvées."
+          }
+        }
+      }
+    },
+    "Your position goes only to devices on your local network, so that your EFB app can use it. It is never sent over the internet, and Ownship keeps no record of it." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu posición solo va a dispositivos de tu red local, para que tu app EFB pueda usarla. Nunca se envía por internet y Ownship no guarda ningún registro."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Position geht nur an Geräte in deinem lokalen Netzwerk, damit deine EFB-App sie verwenden kann. Sie wird nie über das Internet gesendet, und Ownship speichert sie nicht."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre position n’est envoyée qu’aux appareils de votre réseau local, pour que votre app EFB puisse l’utiliser. Elle n’est jamais envoyée sur Internet, et Ownship n’en garde aucune trace."
+          }
+        }
+      }
+    },
+    "Your position goes only to devices on your local network. It is never sent over the internet, and Ownship keeps no record of it." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu posición solo va a dispositivos de tu red local. Nunca se envía por internet y Ownship no guarda ningún registro."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Position geht nur an Geräte in deinem lokalen Netzwerk. Sie wird nie über das Internet gesendet, und Ownship speichert sie nicht."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre position n’est envoyée qu’aux appareils de votre réseau local. Elle n’est jamais envoyée sur Internet, et Ownship n’en garde aucune trace."
+          }
+        }
+      }
+    },
+    "Your settings, such as units and theme, stay on this %@." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tus ajustes, como las unidades y el tema, se quedan en este %@."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Einstellungen wie Einheiten und Design bleiben auf diesem %@."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vos réglages, comme les unités et le thème, restent sur cet %@."
+          }
+        }
+      }
+    },
+    "Ownship is free. A tip is optional and helps cover the yearly cost of keeping it on the App Store. Tips unlock nothing." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ownship es gratis. La propina es opcional y ayuda a cubrir el coste anual de mantenerla en la App Store. Las propinas no desbloquean nada."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ownship ist kostenlos. Ein Trinkgeld ist freiwillig und hilft, die jährlichen Kosten für den App Store zu decken. Trinkgeld schaltet nichts frei."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ownship est gratuite. Un pourboire est facultatif et aide à couvrir le coût annuel de sa présence sur l’App Store. Les pourboires ne débloquent rien."
+          }
+        }
+      }
+    },
+    "Thank you." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Gracias."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Danke."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Merci."
+          }
+        }
+      }
+    },
+    "The tip didn't go through. You were not charged." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La propina no se completó. No se te ha cobrado nada."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Trinkgeld wurde nicht gezahlt. Dir wurde nichts berechnet."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le pourboire n’a pas abouti. Aucun montant n’a été débité."
+          }
+        }
+      }
+    },
+    "Waiting for approval. The tip goes through once it is approved." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Esperando aprobación. La propina se completará cuando se apruebe."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warten auf Genehmigung. Das Trinkgeld wird gezahlt, sobald es genehmigt wurde."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "En attente d’approbation. Le pourboire sera versé une fois approuvé."
+          }
+        }
+      }
+    },
+    "Tip Jar" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bote de propinas"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trinkgeldglas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pourboire"
+          }
+        }
+      }
+    },
+    "Tips are optional in-app purchases handled by Apple. The developer receives no payment details and nothing that identifies you." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las propinas son compras opcionales dentro de la app gestionadas por Apple. El desarrollador no recibe datos de pago ni nada que te identifique."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Trinkgelder sind freiwillige In-App-Käufe, die Apple abwickelt. Der Entwickler erhält keine Zahlungsdaten und nichts, was dich identifiziert."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les pourboires sont des achats intégrés facultatifs gérés par Apple. Le développeur ne reçoit aucune donnée de paiement ni rien qui vous identifie."
+          }
+        }
+      }
+    },
+    "Choose a look for Ownship and a matching app icon." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige un aspecto para Ownship y un icono de app a juego."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wähle ein Design für Ownship und ein passendes App-Symbol."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Choisissez un style pour Ownship et une icône d’app assortie."
+          }
+        }
+      }
+    },
+    "Not Now" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ahora no"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht jetzt"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Plus tard"
+          }
+        }
+      }
+    },
+    "Location access is off." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El acceso a la ubicación está desactivado."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Standortzugriff ist aus."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’accès à la localisation est désactivé."
+          }
+        }
+      }
+    },
+    "Precise Location is off. For safety, Ownship never sends a location with Precise Location disabled." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ubicación exacta está desactivada. Por seguridad, Ownship nunca envía una ubicación con Ubicación exacta desactivada."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Genauer Standort ist aus. Aus Sicherheitsgründen sendet Ownship nie einen Standort, solange „Genauer Standort“ deaktiviert ist."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Position exacte est désactivée. Par sécurité, Ownship n’envoie jamais de position lorsque Position exacte est désactivée."
+          }
+        }
+      }
+    },
+    "Local Network access is off." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El acceso a la red local está desactivado."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zugriff auf das lokale Netzwerk ist aus."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’accès au réseau local est désactivé."
+          }
+        }
+      }
+    },
+    "Manual IP has no valid IPv4 or IPv6 address." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "IP manual no tiene una dirección IPv4 o IPv6 válida."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Manuelle IP hat keine gültige IPv4- oder IPv6-Adresse."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’IP manuelle n’a pas d’adresse IPv4 ou IPv6 valide."
+          }
+        }
+      }
+    },
+    "Open Connection Settings" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir ajustes de conexión"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbindungseinstellungen öffnen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir les réglages de connexion"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

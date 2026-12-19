@@ -1,0 +1,10 @@
+// Copy this file to Local.xcconfig, which git ignores, and fill in your own values.
+
+// The Apple Developer team that signs the app: the Team ID shown at developer.apple.com/account
+// under Membership details. A free personal team works for running on your own iPhone.
+DEVELOPMENT_TEAM = XXXXXXXXXX
+
+// A team cannot sign the multicast networking entitlement until Apple grants it, and a free
+// personal team never can. Uncomment this to build without it; Auto mode then reaches devices
+// only by Bonjour unicast, and "Send to all devices" sends nothing.
+// OWNSHIP_ENTITLEMENTS =

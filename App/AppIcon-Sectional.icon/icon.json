@@ -1,0 +1,79 @@
+{
+  "fill": {
+    "solid": "srgb:0.00000,0.00000,0.00000,1.00000"
+  },
+  "groups": [
+    {
+      "name": "Chevron",
+      "layers": [
+        {
+          "name": "Chevron",
+          "image-name": "chevron.png",
+          "fill-specializations": [
+            {
+              "value": {
+                "solid": "srgb:0.12157,0.30588,0.54902,1.00000"
+              }
+            },
+            {
+              "appearance": "dark",
+              "value": {
+                "solid": "srgb:0.49804,0.65882,0.90196,1.00000"
+              }
+            },
+            {
+              "appearance": "tinted",
+              "value": {
+                "solid": "srgb:1.00000,1.00000,1.00000,1.00000"
+              }
+            }
+          ]
+        }
+      ],
+      "shadow": {
+        "kind": "neutral",
+        "opacity": 0.5
+      },
+      "translucency": {
+        "enabled": false,
+        "value": 0.0
+      }
+    },
+    {
+      "name": "Scene",
+      "layers": [
+        {
+          "name": "Scene",
+          "glass": false,
+          "image-name-specializations": [
+            {
+              "value": "scene-light.png"
+            },
+            {
+              "appearance": "dark",
+              "value": "scene-dark.png"
+            },
+            {
+              "appearance": "tinted",
+              "value": "scene-tinted.png"
+            }
+          ]
+        }
+      ],
+      "shadow": {
+        "kind": "none",
+        "opacity": 0.0
+      },
+      "specular": false,
+      "translucency": {
+        "enabled": false,
+        "value": 0.0
+      }
+    }
+  ],
+  "supported-platforms": {
+    "squares": [
+      "iOS"
+    ]
+  }
+}

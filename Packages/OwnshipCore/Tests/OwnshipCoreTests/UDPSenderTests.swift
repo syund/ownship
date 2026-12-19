@@ -72,9 +72,9 @@ struct UDPSenderTests {
         #expect(throws: Never.self) { try UDPSender().send("XGPSTest,1,2,3,4,5", to: "::1", port: 9) }
     }
 
-    /// Whether this host has a route for the all-nodes group on loopback, asked with a socket of
-    /// the test's own. Some CI virtual machines have none, and every send there fails with "no
-    /// route to host" whatever the sender does.
+    /// Whether this host can send to the all-nodes group on loopback, tried with a socket of the
+    /// test's own. Some CI virtual machines have no route for it, and every send there fails with
+    /// "no route to host" whatever the sender does.
     static let loopbackRoutesAllNodes: Bool = {
         let fd = socket(AF_INET6, SOCK_DGRAM, 0)
         guard fd >= 0 else { return false }
@@ -85,9 +85,13 @@ struct UDPSenderTests {
         address.sin6_port = in_port_t(9).bigEndian
         address.sin6_scope_id = if_nametoindex("lo0")
         guard inet_pton(AF_INET6, "ff02::1", &address.sin6_addr) == 1 else { return false }
-        return withUnsafePointer(to: &address) {
-            $0.withMemoryRebound(to: sockaddr.self, capacity: 1) {
-                connect(fd, $0, socklen_t(MemoryLayout<sockaddr_in6>.size)) == 0
+        // A send, not a connect: connect succeeds on those machines, and only the send fails.
+        let byte: UInt8 = 0
+        return withUnsafePointer(to: &address) { pointer in
+            pointer.withMemoryRebound(to: sockaddr.self, capacity: 1) { destination in
+                withUnsafeBytes(of: byte) { payload in
+                    sendto(fd, payload.baseAddress, 1, 0, destination, socklen_t(MemoryLayout<sockaddr_in6>.size)) == 1
+                }
             }
         }
     }()

@@ -19,17 +19,13 @@ struct TipJarRows: View {
                 "Ownship is free. A tip is optional and helps cover the yearly cost of keeping it on the App Store. Tips unlock nothing."
             )
             .font(.footnote).foregroundStyle(.secondary)
-            HStack(spacing: 8) {
-                ForEach(store.products) { product in
-                    Button {
-                        tip(product)
-                    } label: {
-                        Text(product.displayPrice).frame(maxWidth: .infinity)
-                    }
-                    .buttonStyle(.bordered)
-                }
+            // Prices differ in length by currency and text size, so use the fewest rows that
+            // show every one in full.
+            ViewThatFits(in: .horizontal) {
+                TipButtonRows(store: store, perRow: store.products.count)
+                TipButtonRows(store: store, perRow: 2)
+                TipButtonRows(store: store, perRow: 1)
             }
-            .controlSize(.large)
             .disabled(store.outcome == .purchasing)
             switch store.outcome {
             case .thanked:
@@ -44,9 +40,5 @@ struct TipJarRows: View {
             }
         }
         .padding(.vertical, 4)
-    }
-
-    private func tip(_ product: Product) {
-        Task { await store.tip(product) }
     }
 }

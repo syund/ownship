@@ -8,8 +8,8 @@ settings:
   base:
     # Shared by the app and the widget extension, which must carry the same version.
     # Raise CURRENT_PROJECT_VERSION for every upload.
-    MARKETING_VERSION: "1.0.0"
-    CURRENT_PROJECT_VERSION: "3"
+    MARKETING_VERSION: "1.0.1"
+    CURRENT_PROJECT_VERSION: "2"
     # Strings in SwiftUI views and String(localized:) are collected into the string catalogs.
     SWIFT_EMIT_LOC_STRINGS: YES
     LOCALIZATION_PREFERS_STRING_CATALOGS: YES

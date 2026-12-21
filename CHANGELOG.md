@@ -5,6 +5,13 @@ All notable changes to Ownship are listed here, newest first. The format follows
 [Semantic Versioning](https://semver.org/). Write each section for the people who install the
 app.
 
+## [1.0.1] - 2026-12-21
+
+### Fixed
+
+- The tip jar shows every price in full, four in a row. At text sizes too large for that, the
+  buttons take two rows or a column.
+
 ## [1.0.0] - 2026-12-19
 
 ### Added

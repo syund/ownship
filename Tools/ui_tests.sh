@@ -84,11 +84,16 @@ xcodebuild_with() {
 # quiet) and allows Location first. It removes the UI test runner too: test-without-building can
 # leave an earlier build's runner on a simulator and run that build's tests. The unfolded Duo runs
 # only the UI tests, since the unit tests don't depend on the screen. Shuts the simulator down, and
-# ends the log with how long it all took.
+# ends the log with how long it all took. A simulator that is already running belongs to someone
+# else, such as another project's tests, so it waits for that one to be shut down first.
 test_on() {
   local status=0 id="${2#*id=}" start ios xcode device hinge only=()
   IFS='|' read -r ios xcode device hinge <<< "$1"
   [ "$hinge" != open ] || only=(-only-testing:OwnshipUITests)
+  if running "$id"; then
+    echo "  $device, iOS $ios is already running; waiting until it is shut down"
+    while running "$id"; do sleep 5; done
+  fi
   start="$(date +%s)"
   Tools/ci.sh boot "$id" 2>/dev/null || true
   Tools/ci.sh quiet "$id" > "$3" 2>&1
@@ -107,6 +112,9 @@ test_on() {
   return "$status"
 }
 
+# Whether simulator $1 is running, starting or shutting down.
+running() { ! xcrun simctl list devices | grep -F "$1" | grep -q "(Shutdown)"; }
+
 # When the Mac last went to sleep, in seconds since 1970. A MacBook sleeps when its lid is closed
 # and no display is attached, even while xcodebuild runs. XCTest's time limit doesn't count the
 # time asleep, so a test that slept can take 15 minutes and pass, or fail with a timed-out tap.
@@ -117,6 +125,12 @@ still_running() {
   local pid n=0
   for pid in "$@"; do kill -0 "$pid" 2>/dev/null && n=$((n + 1)); done
   echo "$n"
+}
+
+# The three slowest tests in log $1, such as "testSending 12 s, testAudit 9 s".
+slowest() {
+  sed -nE "s/^Test Case .* (test[A-Za-z0-9]+)\]' passed \(([0-9]+).*/\2 \1/p" "$1" | sort -rn | head -3 \
+    | awk '{ printf "%s%s %d s", (NR > 1 ? ", " : ""), $2, $1 }'
 }
 
 # Megabytes of swap in use.
@@ -134,10 +148,11 @@ room_for_another() {
 mkdir -p build
 xcodegen generate --quiet
 for xcode in "${builds[@]}"; do
-  echo "  building with $xcode"
-  log="build/ui-tests-build-$xcode.log"
-  xcodebuild_with "$xcode" -destination "generic/platform=iOS Simulator" build-for-testing > "$log" 2>&1 \
+  start="$(date +%s)" log="build/ui-tests-build-$xcode.log"
+  # Only for this Mac's processor; a generic simulator build compiles everything for Intel too.
+  xcodebuild_with "$xcode" -destination "generic/platform=iOS Simulator" ARCHS="$(uname -m)" build-for-testing > "$log" 2>&1 \
     || { grep -E "error:" "$log" | head -10 || true; die "the app does not build for testing with $xcode ($log)"; }
+  echo "  built with $xcode in $(($(date +%s) - start)) s"
 done
 
 pids=() labels=() logs=() failed=0
@@ -171,7 +186,7 @@ for run in "${runs[@]}"; do
 done
 for i in "${!pids[@]}"; do
   if wait "${pids[$i]}"; then
-    echo "  ${labels[$i]}: passed, $(tail -1 "${logs[$i]}")"
+    echo "  ${labels[$i]}: passed, $(tail -1 "${logs[$i]}"); slowest: $(slowest "${logs[$i]}")"
     continue
   fi
   failed=1

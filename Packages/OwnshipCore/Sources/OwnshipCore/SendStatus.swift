@@ -16,6 +16,8 @@ public enum SendStatus: String, CaseIterable, Codable, Sendable {
     case noFix, staleFix
     /// No EFB device found yet.
     case searching
+    /// Position was going out, and now there is no EFB device or network to send it to.
+    case connectionLost
     /// The network refused the last packet for every destination.
     case sendFailed
     case simulating
@@ -27,7 +29,8 @@ public enum SendStatus: String, CaseIterable, Codable, Sendable {
     public var isHeld: Bool {
         switch self {
         case .paused, .invalidAddress, .localNetworkOff, .locationOff, .preciseLocationOff: true
-        case .stopped, .checking, .noFix, .staleFix, .searching, .sendFailed, .simulating, .sending: false
+        case .stopped, .checking, .noFix, .staleFix, .searching, .connectionLost, .sendFailed, .simulating, .sending:
+            false
         }
     }
 }

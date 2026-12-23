@@ -12,7 +12,8 @@
 # It runs Xcode's own export, which builds the app and collects the strings from the code, so a
 # string added to the code but not yet in a catalog is reported too. Exits 1 if anything is
 # missing. Strings marked "Don't translate" in a catalog are skipped. It also fails on a
-# String(localized:) without a bundle, which would ignore the language chosen in the app.
+# String(localized:) without a bundle, which in the Live Activity could be another language than
+# the app's.
 set -eu
 
 root="$(cd "$(dirname "$0")/.." && pwd)"
@@ -21,7 +22,7 @@ die() { echo "error: $*" >&2; exit 1; }
 command -v xcodegen >/dev/null 2>&1 || die "xcodegen is not installed (brew install xcodegen)"
 
 status=0
-# Settings → Language changes the language without a relaunch only through these bundles.
+# The Live Activity takes its language from its state, through these bundles.
 if grep -rn 'String(localized:' App Widgets --include='*.swift' | grep -v 'bundle:' | grep -v '///'; then
   echo "error: the lines above need bundle: .appStrings (in the app) or bundle: .strings(language) (in shared widget code)" >&2
   status=1

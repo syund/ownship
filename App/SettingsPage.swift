@@ -7,7 +7,10 @@
 /// The pages Settings opens, as its navigation path holds them. A notice on the main screen
 /// can open one directly.
 enum SettingsPage: Hashable {
-    case connection, display, appearance, language, background, simulation
+    case connection, display, appearance, background, simulation
+    /// How Ownship Works, and the help pages it links to.
+    case guide, notInForeFlight, adsbReceiver
+    case safety, privacy
     /// The theme lists under Appearance: the single theme, or the day and night themes.
     case theme, dayTheme, nightTheme
 }

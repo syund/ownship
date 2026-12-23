@@ -14,14 +14,8 @@ struct SimulationBanner: View {
     var body: some View {
         VStack(spacing: 2) {
             Text("SIMULATED POSITION · NOT REAL").font(theme.label(.headline, weight: .bold))
-            Text(
-                !model.running
-                    ? "START will send \(model.simulatedLocationName), not your real position"
-                    : model.status == .simulating && model.hasReceiver
-                        ? "Sending \(model.simulatedLocationName) to your EFB app"
-                        : "Simulating \(model.simulatedLocationName), not your real position"
-            )
-            .font(theme.label(.footnote))
+            Text(verbatim: model.simulatedLocationName)
+                .font(theme.label(.footnote))
         }
         .multilineTextAlignment(.center)
         .fixedSize(horizontal: false, vertical: true)

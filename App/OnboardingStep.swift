@@ -6,12 +6,13 @@
 
 import Foundation
 
-/// First-launch pages, in order. Each permission gets its own page that explains it just
-/// before iOS asks, because iOS shows a second prompt on top of the first if both are
-/// requested together. Location comes last, so its page sits next to START, where iOS asks
-/// for Always. The theme is offered later (`ThemeOffer`).
+/// First-launch pages, in order, each short enough to fit most screens. Each permission gets its
+/// own page that explains it just before iOS asks, because iOS shows a second prompt on top of the
+/// first if both are requested together. Location comes last, so its page sits next to START,
+/// where iOS asks for Always. What can only be done once a position goes out is shown then
+/// (`FirstSendStep`), and the rest is in Settings (`ConnectionGuide`).
 enum OnboardingStep: Equatable {
-    case safety, guide, localNetwork, location
+    case safety, connect, location
 
     static let askedLocalNetworkKey = "askedLocalNetwork.v1"
     static let askedLocationKey = "askedLocation.v1"

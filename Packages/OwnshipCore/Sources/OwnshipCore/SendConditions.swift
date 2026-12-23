@@ -18,6 +18,8 @@ public struct SendConditions: Sendable {
     /// There is someone to send to: a device found, an address entered, or every device.
     public var hasReceiver = false
     public var lastSendFailed = false
+    /// Packets went out before, but none has for a while.
+    public var hasStoppedSending = false
 
     public init() {}
 
@@ -38,7 +40,10 @@ public struct SendConditions: Sendable {
         case .valid: break
         }
         // Auto mode also broadcasts, which has no route until a device joins the hotspot.
-        if lastSendFailed { return hasReceiver ? .sendFailed : .searching }
+        if lastSendFailed {
+            if hasReceiver { return .sendFailed }
+            return hasStoppedSending ? .connectionLost : .searching
+        }
         if isSimulating { return .simulating }
         return hasReceiver ? .sending : .searching
     }

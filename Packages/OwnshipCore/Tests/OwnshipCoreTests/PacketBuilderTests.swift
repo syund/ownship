@@ -36,6 +36,17 @@ struct PacketBuilderTests {
         #expect(try packet(&b, for: fix()) == "XGPSMyPhone,-80.110000,34.550000,1200.1,359.05,55.6")
     }
 
+    /// The app tells people which name to look for, so it must be the one in the packet.
+    @Test(arguments: ["Ownship iPhone GNSS", " Cub, N123 "], [false, true])
+    func sentNameIsTheNameInThePacket(_ name: String, _ isSimulated: Bool) {
+        let sent = PacketBuilder.sentName(name, isSimulated: isSimulated)
+        let packet = PacketBuilder.format(
+            deviceName: sent, longitude: 0, latitude: 0, altitude: 0, track: 0, speed: 0)
+        #expect(packet.hasPrefix("XGPS\(sent),0"))
+        #expect(sent.hasPrefix("SIM ") == isSimulated)
+        #expect(!sent.contains(","))
+    }
+
     @Test(arguments: [
         (-33.9, 151.2, "XGPSP,151.200000,-33.900000,"),
         (40.5, -74.25, "XGPSP,-74.250000,40.500000,"),
@@ -79,6 +90,11 @@ struct PacketBuilderTests {
         #expect(PacketBuilder.validity(of: fix(hAcc: -1), at: t0) == .noFix)
     }
 
+    @Test func aFixFromBeforeTheClockWasSetBackIsStale() {
+        #expect(PacketBuilder.validity(of: fix(age: -1), at: t0) == .valid)
+        #expect(PacketBuilder.validity(of: fix(age: -600), at: t0) == .stale)
+    }
+
     @Test func negativeSpeedSendsZero() throws {
         var b = PacketBuilder(deviceName: "P")
         #expect(try packet(&b, for: fix(speed: -1)).hasSuffix(",0.0"))
@@ -103,10 +119,11 @@ struct PacketBuilderTests {
         #expect(try packet(&b, for: fix(vAcc: -1, course: -1, speed: 0)).contains(",0.0,0.00,0.0"))
     }
 
-    @Test func invalidVerticalAccuracyHoldsTheLastAltitude() throws {
+    @Test(arguments: [-1.0, 0])
+    func invalidVerticalAccuracyHoldsTheLastAltitude(_ accuracy: Double) throws {
         var b = PacketBuilder(deviceName: "P")
         _ = try packet(&b, for: fix(alt: 812.3))
-        #expect(try packet(&b, for: fix(alt: 9999, vAcc: -1)).contains(",812.3,"))
+        #expect(try packet(&b, for: fix(alt: 9999, vAcc: accuracy)).contains(",812.3,"))
     }
 
     @Test func trackWrapsAndZeroIsNeverNegative() {

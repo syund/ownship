@@ -94,4 +94,13 @@ struct SendStatusTests {
                 $0.hasReceiver = false
             } == .searching)
     }
+
+    @Test func losingTheDeviceAfterSendingIsNotCalledSearching() {
+        #expect(
+            status {
+                $0.lastSendFailed = true
+                $0.hasReceiver = false
+                $0.hasStoppedSending = true
+            } == .connectionLost)
+    }
 }

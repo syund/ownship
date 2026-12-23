@@ -22,7 +22,7 @@ final class TipStore {
         case thanked
         /// Waiting for a parent's approval (Ask to Buy). iOS completes it later, outside the app.
         case awaitingApproval
-        /// Nothing was charged.
+        /// StoreKit reported an error. Whether anything was charged isn't known.
         case failed
     }
 

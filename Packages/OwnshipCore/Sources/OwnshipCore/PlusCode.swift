@@ -59,11 +59,10 @@ public enum PlusCode {
         latitude: Double, longitude: Double, latitudeSize: Double, longitudeSize: Double
     )? {
         let clean = code.uppercased()
-        guard
-            clean.firstIndex(of: "+")
-                == clean.index(clean.startIndex, offsetBy: separatorPosition, limitedBy: clean.endIndex)
+        guard let plus = clean.firstIndex(of: "+"),
+            clean.distance(from: clean.startIndex, to: plus) == separatorPosition
         else { return nil }
-        let digits = clean.filter { $0 != "+" }
+        let digits = clean[..<plus] + clean[plus...].dropFirst()
         guard digits.count >= 2, digits.count <= 15, digits.count % 2 == 0 || digits.count > pairDigits,
             let values = digits.map({ alphabet.firstIndex(of: $0) }) as? [Int]
         else { return nil }
@@ -98,7 +97,7 @@ public enum PlusCode {
         referenceLongitude: Double
     ) -> (latitude: Double, longitude: Double)? {
         let clean = code.uppercased()
-        guard let plus = clean.firstIndex(of: "+") else { return nil }
+        guard clean.count > 1, let plus = clean.firstIndex(of: "+") else { return nil }
         let plusIndex = clean.distance(from: clean.startIndex, to: plus)
         guard plusIndex < separatorPosition, plusIndex % 2 == 0 else { return nil }
 

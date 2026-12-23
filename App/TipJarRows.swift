@@ -34,7 +34,7 @@ struct TipJarRows: View {
                 Text("Waiting for approval. The tip goes through once it is approved.").font(.footnote).foregroundStyle(
                     .secondary)
             case .failed:
-                Text("The tip didn't go through. You were not charged.").font(.footnote).foregroundStyle(.secondary)
+                Text("The tip didn't go through.").font(.footnote).foregroundStyle(.secondary)
             case .none, .purchasing:
                 EmptyView()
             }

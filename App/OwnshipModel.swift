@@ -36,18 +36,14 @@ final class OwnshipModel: NSObject, CLLocationManagerDelegate {
     var customLatitude: Double { didSet { defaults.set(customLatitude, forKey: "customLat") } }
     var customLongitude: Double { didSet { defaults.set(customLongitude, forKey: "customLon") } }
     var customAltitudeMeters: Double { didSet { defaults.set(customAltitudeMeters, forKey: "customAltMeters") } }
-    var language: AppLanguage {
-        didSet {
-            defaults.set(language.rawValue, forKey: LanguageSetting.key)
-            language.applyToSystem(in: defaults)
-        }
-    }
     var appearanceMode: AppearanceMode { didSet { defaults.set(appearanceMode.rawValue, forKey: "appearanceMode") } }
     /// Used when `appearanceMode` is `.single`.
     var themeID: ThemeID { didSet { defaults.set(themeID.rawValue, forKey: "theme") } }
     var dayThemeID: ThemeID { didSet { defaults.set(dayThemeID.rawValue, forKey: "dayTheme") } }
     var nightThemeID: ThemeID { didSet { defaults.set(nightThemeID.rawValue, forKey: "nightTheme") } }
     var liveActivityEnabled: Bool { didSet { defaults.set(liveActivityEnabled, forKey: "liveActivityEnabled") } }
+    /// The Live Activity opens with a sound when a real position stops going out.
+    var stoppedAlertEnabled: Bool { didSet { defaults.set(stoppedAlertEnabled, forKey: "stoppedAlertEnabled") } }
 
     private(set) var running = false
     /// The position shown and sent: the simulated one while simulating, otherwise `gnssFix`.
@@ -56,12 +52,17 @@ final class OwnshipModel: NSObject, CLLocationManagerDelegate {
     private(set) var authorization: CLAuthorizationStatus = .notDetermined
     /// Where packets are going, as device names rather than addresses.
     private(set) var destinationSummary = ""
-    private(set) var packetsPerSecond = 0.0
+    /// Whole seconds since the last packet went out; nil until the first one.
+    private(set) var secondsSinceLastSend: Int?
     private(set) var session = SendSession(startedAt: .distantPast)
-    /// A packet has gone out since START. Stored apart from `session`, which changes every
-    /// second, so a view can react to the first send without redrawing on every tick.
+    /// A position has gone to an EFB device since START; a broadcast nobody was found for does not
+    /// count. Stored apart from `status`, which can come and go, so a view can react to the first
+    /// send alone.
     private(set) var hasSent = false
-    private(set) var errorMessage: String?
+    /// iOS gave the app no way to send, so START did nothing.
+    private(set) var couldNotStart = false
+    /// Devices whose address refused the last packet, by name, or by address for one typed in.
+    private(set) var unreachable: [String] = []
     /// Another device sending position, while this app holds back for it.
     private(set) var otherSender: ForeignSource?
     /// Listening for another sender before the first packet.
@@ -100,12 +101,13 @@ final class OwnshipModel: NSObject, CLLocationManagerDelegate {
     @ObservationIgnored private var sender: UDPSender?
     @ObservationIgnored private var builder = PacketBuilder(deviceName: "")
     @ObservationIgnored private var tickCount = 0
+    /// The addresses that refused the last packet.
+    @ObservationIgnored private var refusedHosts: [String] = []
     @ObservationIgnored private let discovery = HotspotDiscovery()
     @ObservationIgnored private let sourceMonitor = OwnshipSourceMonitor()
     /// The user chose to send even though another source is.
     @ObservationIgnored private var overrideBlock = false
     @ObservationIgnored private let liveActivity = LiveActivityController()
-    @ObservationIgnored private let alwaysPrompt: AlwaysLocationPrompt
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
@@ -121,13 +123,12 @@ final class OwnshipModel: NSObject, CLLocationManagerDelegate {
         customLatitude = defaults.double("customLat", default: 0)
         customLongitude = defaults.double("customLon", default: 0)
         customAltitudeMeters = defaults.double("customAltMeters", default: 0)
-        language = defaults.choice(LanguageSetting.key, default: .system)
         appearanceMode = defaults.choice("appearanceMode", default: .single)
         themeID = defaults.choice("theme", default: .goldenHour)
         dayThemeID = defaults.choice("dayTheme", default: .aluminum)
         nightThemeID = defaults.choice("nightTheme", default: .blackbird)
         liveActivityEnabled = defaults.bool("liveActivityEnabled", default: true)
-        alwaysPrompt = AlwaysLocationPrompt(defaults: defaults)
+        stoppedAlertEnabled = defaults.bool("stoppedAlertEnabled", default: true)
         super.init()
         manager.delegate = self
         // The position feeds a moving map, so accuracy comes before battery life.
@@ -139,7 +140,6 @@ final class OwnshipModel: NSObject, CLLocationManagerDelegate {
         manager.pausesLocationUpdatesAutomatically = false
         manager.showsBackgroundLocationIndicator = true
         authorization = manager.authorizationStatus
-        alwaysPrompt.noteAnswer(authorization)
         preciseLocationOff = manager.accuracyAuthorization == .reducedAccuracy
         // A saved airport that is no longer offered would silently fall back to the custom position.
         if simulatedLocationID != Self.customLocationID, Airport.find(simulatedLocationID) == nil {
@@ -170,7 +170,12 @@ final class OwnshipModel: NSObject, CLLocationManagerDelegate {
         return (customLatitude, customLongitude, customAltitudeMeters)
     }
 
-    var locationIsAlways: Bool { authorization == .authorizedAlways }
+    /// The name the EFB app lists.
+    var sentDeviceName: String { PacketBuilder.sentName(deviceName, isSimulated: simulating) }
+
+    /// While Using is enough: iOS counts the app as in use while it sends in the background, as
+    /// long as sending began with the app open.
+    var locationAllowed: Bool { authorization == .authorizedWhenInUse || authorization == .authorizedAlways }
 
     /// What the main screen and the Live Activity say the app is doing.
     var status: SendStatus {
@@ -186,6 +191,7 @@ final class OwnshipModel: NSObject, CLLocationManagerDelegate {
         c.validity = validity
         c.hasReceiver = hasReceiver
         c.lastSendFailed = lastSendFailed
+        c.hasStoppedSending = hasStoppedSending
         return c.status
     }
 
@@ -193,6 +199,7 @@ final class OwnshipModel: NSObject, CLLocationManagerDelegate {
     /// Stored rather than computed from `session`, which changes every second, so a view that
     /// shows it redraws only when it changes.
     private(set) var searchStalled = false
+    private var hasStoppedSending = false
 
     /// The custom elevation in the unit altitude is shown in.
     var customAltitudeInLengthUnit: Double {
@@ -231,12 +238,6 @@ final class OwnshipModel: NSObject, CLLocationManagerDelegate {
         discovery.checkAccess()
     }
 
-    private func askForAlwaysOnce() {
-        guard alwaysPrompt.shouldAsk(given: authorization) else { return }
-        alwaysPrompt.recordAsked()
-        manager.requestAlwaysAuthorization()
-    }
-
     var locationDenied: Bool { authorization == .denied || authorization == .restricted }
 
     func start() {
@@ -244,18 +245,19 @@ final class OwnshipModel: NSObject, CLLocationManagerDelegate {
         do {
             sender = try UDPSender()
         } catch {
-            errorMessage = error.localizedDescription
+            log("couldn't open a socket: \(error.localizedDescription)")
+            couldNotStart = true
             return
         }
-        errorMessage = nil
+        couldNotStart = false
         session = SendSession(startedAt: .now)
         hasSent = false
         builder = PacketBuilder(deviceName: deviceName)
         if authorization == .notDetermined { manager.requestWhenInUseAuthorization() }
-        askForAlwaysOnce()
         manager.startUpdatingLocation()
         discovery.start()
-        sourceMonitor.start()
+        // A real sender near the Mac would otherwise pause the app in the middle of a UI test.
+        if !UITesting.isActive { sourceMonitor.start() }
         overrideBlock = false
         checking = true
         addressIsValid = true
@@ -290,22 +292,21 @@ final class OwnshipModel: NSObject, CLLocationManagerDelegate {
         running = false
         destinationSummary = ""
         searchStalled = false
+        hasStoppedSending = false
         gnssFix = nil
         fix = nil
         validity = .noFix
-        packetsPerSecond = 0
+        secondsSinceLastSend = nil
+        refusedHosts = []
+        unreachable = []
     }
 
     func sendAnyway() { overrideBlock = true }
 
-    private var hotspotLink: InterfaceAddress? {
-        IPv4.preferredInterface(from: IPv4.activeInterfaces())
-    }
-
     /// `names` as a list in the app's language, such as "iPad and iPhone", which can differ
     /// from the iPhone's.
-    func listed(_ names: [String]) -> String {
-        names.formatted(.list(type: .and).locale(.app(language.rawValue)))
+    func listed(_ names: [String], in locale: Locale = .appText) -> String {
+        names.formatted(.list(type: .and).locale(locale))
     }
 
     private func summary(of destinations: Destinations) -> String {
@@ -357,9 +358,10 @@ final class OwnshipModel: NSObject, CLLocationManagerDelegate {
         if other != otherSender { otherSender = other }
         checking = session.isChecking(at: now)
         // Looked up once per tick: each lookup walks the interface list.
+        let interfaces = IPv4.activeInterfaces()
         var destinations = Destinations(
             mode: mode, unicastIP: unicastIP, multicast: multicast,
-            link: hotspotLink, discovered: discovery.hosts)
+            link: IPv4.preferredInterface(from: interfaces), discovered: discovery.hosts)
         #if DEBUG
             if let receiver = ScreenshotOverride.receiver {
                 destinations.names = [receiver]
@@ -368,55 +370,61 @@ final class OwnshipModel: NSObject, CLLocationManagerDelegate {
         #endif
         addressIsValid = destinations.hosts != nil
         if destinations.names != discoveredNames { discoveredNames = destinations.names }
+        if destinations.hasReceiver { session.recordFound(at: now) }
         searchStalled =
             mode == .auto && otherSender == nil && discoveredNames.isEmpty && session.hasSearchedLong(at: now)
         hasReceiver = destinations.hasReceiver
         destinationSummary = summary(of: destinations)
         builder.deviceName = deviceName
-        // Before this second's send, so a steady 1 Hz reads as 1.0.
-        packetsPerSecond = session.packetsPerSecond(at: now)
+        // Before this second's send, so a steady 1 Hz reads as 1 second.
+        secondsSinceLastSend = session.secondsSinceLastSend(at: now).map { max(1, Int($0.rounded())) }
 
         if tickCount % 10 == 0 { log("ipv6 \(IPv4.ipv6Addresses())") }
         tickCount += 1
-        if tickCount % 5 == 0 { discovery.retryUnresolved() }
+        if tickCount % 5 == 0 { discovery.refresh(refused: refusedHosts) }
+        refusedHosts = []
+        lastSendFailed = false
         if let hosts = destinations.hosts, session.isClearToSend(otherSenderActive: otherSender != nil, at: now) {
-            send(to: hosts, at: now)
-        } else {
-            lastSendFailed = false
+            send(to: hosts, over: interfaces, at: now)
         }
+        let refusing = destinations.receivers(among: refusedHosts)
+        if refusing != unreachable { unreachable = refusing }
 
+        if !hasSent, hasReceiver, status == .sending || status == .simulating { hasSent = true }
+
+        let hasStopped = session.hasStoppedSending(at: now)
+        if hasStopped != hasStoppedSending { hasStoppedSending = hasStopped }
         // Last, so it reports this second's result.
+        let stoppedSending = session.shouldAlert(at: now)
         if liveActivityEnabled {
             liveActivity.update(
                 .init(
                     status: status, deviceCount: destinations.deviceCount,
-                    theme: activeThemeID, language: language == .system ? nil : language.rawValue))
+                    theme: activeThemeID, language: Bundle.appLanguage),
+                alert: stoppedSending && stoppedAlertEnabled)
         } else {
             liveActivity.end()
         }
     }
 
-    private func send(to hosts: [String], at now: Date) {
+    private func send(to hosts: [String], over interfaces: [InterfaceAddress], at now: Date) {
         guard let packet = builder.packet(for: fix, at: now), let sender else {
-            lastSendFailed = false
             log("tick: no packet validity=\(validity) dest=\(hosts) ifaces=\(interfaceSummary())")
             return
         }
         log(
             "send mode=\(mode.rawValue) unicast=\(unicastIP) simulating=\(simulating) dest=\(hosts) ifaces=\(interfaceSummary()) packet=\(packet)"
         )
-        var failures: [String] = []
         for host in hosts {
             do {
-                try sender.send(packet, to: host)
+                try sender.send(packet, to: host, over: interfaces)
             } catch {
                 log("send to \(host) failed: \(error.localizedDescription)")
-                failures.append("\(host): \(error.localizedDescription)")
+                refusedHosts.append(host)
             }
         }
-        lastSendFailed = session.recordAttempt(destinations: hosts.count, refused: failures.count, at: now)
-        if !hasSent, session.totalSent > 0 { hasSent = true }
-        errorMessage = failures.isEmpty ? nil : failures.joined(separator: "\n")
+        lastSendFailed = session.recordAttempt(
+            destinations: hosts.count, refused: refusedHosts.count, simulated: simulating, at: now)
     }
 
     // MARK: - CLLocationManagerDelegate
@@ -434,7 +442,8 @@ final class OwnshipModel: NSObject, CLLocationManagerDelegate {
             verticalAccuracy: loc.verticalAccuracy,
             course: loc.course,
             speed: loc.speed,
-            timestamp: loc.timestamp
+            // Never later than now, so a fix found ahead of the clock means the clock was set back.
+            timestamp: min(loc.timestamp, .now)
         )
         #if DEBUG
             if let altitude = ScreenshotOverride.altitude {
@@ -455,10 +464,9 @@ final class OwnshipModel: NSObject, CLLocationManagerDelegate {
         let reduced = manager.accuracyAuthorization == .reducedAccuracy
         MainActor.assumeIsolated {
             authorization = status
-            alwaysPrompt.noteAnswer(status)
             preciseLocationOff = reduced
             if preciseLocationOff || locationDenied { gnssFix = nil }
-            if running, status == .authorizedWhenInUse || status == .authorizedAlways {
+            if running, locationAllowed {
                 self.manager.startUpdatingLocation()
             }
         }
@@ -467,7 +475,8 @@ final class OwnshipModel: NSObject, CLLocationManagerDelegate {
     nonisolated func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {
         // locationUnknown is transient; the manager keeps trying. denied is reported as a status.
         if let code = (error as? CLError)?.code, code == .locationUnknown || code == .denied { return }
+        // Without a fix the status already says so; the reason only helps with debugging.
         let message = error.localizedDescription
-        MainActor.assumeIsolated { errorMessage = message }
+        MainActor.assumeIsolated { log("location failed: \(message)") }
     }
 }

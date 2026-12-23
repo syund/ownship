@@ -23,18 +23,30 @@ struct SendSessionTests {
         #expect(session.isClearToSend(otherSenderActive: true, at: at(5)) == false)
     }
 
+    @Test func settingTheClockBackHoldsNothing() {
+        let session = SendSession(startedAt: at(600))
+        #expect(session.isClearToSend(otherSenderActive: false, at: t0))
+    }
+
     @Test func aSecondCountsAsSentWhenAnyAddressAcceptsIt() {
         var session = SendSession(startedAt: t0)
-        let allRefused = session.recordAttempt(destinations: 3, refused: 2, at: at(2))
+        let allRefused = session.recordAttempt(destinations: 3, refused: 2, simulated: false, at: at(2))
         #expect(allRefused == false)
-        #expect(session.totalSent == 1)
+        #expect(session.lastSentAt == at(2))
     }
 
     @Test func aSecondEveryAddressRefusedIsAFailureAndNotCounted() {
         var session = SendSession(startedAt: t0)
-        let allRefused = session.recordAttempt(destinations: 2, refused: 2, at: at(2))
+        let allRefused = session.recordAttempt(destinations: 2, refused: 2, simulated: false, at: at(2))
         #expect(allRefused)
-        #expect(session.totalSent == 0)
+        #expect(session.lastSentAt == nil)
+    }
+
+    @Test func aSecondWithNowhereToSendIsNotCounted() {
+        var session = SendSession(startedAt: t0)
+        let nothingSent = session.recordAttempt(destinations: 0, refused: 0, simulated: false, at: at(2))
+        #expect(nothingSent)
+        #expect(session.lastSentAt == nil)
     }
 
     @Test func searchingIsLongOnlyAfterTenSeconds() {
@@ -43,27 +55,80 @@ struct SendSessionTests {
         #expect(session.hasSearchedLong(at: at(10.5)))
     }
 
-    @Test func aSteadyOneHertzReadsAsOnePacketPerSecond() {
+    @Test func aSearchIsTimedFromWhenTheDeviceWasLost() {
         var session = SendSession(startedAt: t0)
-        for second in 2...20 {
-            #expect(session.packetsPerSecond(at: at(Double(second))) <= 1, "at \(second) s")
-            session.recordSend(at: at(Double(second)))
+        session.recordFound(at: at(60))
+        #expect(session.hasSearchedLong(at: at(70)) == false)
+        #expect(session.hasSearchedLong(at: at(70.5)))
+    }
+
+    @Test func sendingHasStoppedOnlyAfterItBegan() {
+        var session = SendSession(startedAt: t0)
+        #expect(session.hasStoppedSending(at: at(60)) == false)
+        session.recordSend(at: at(60))
+        #expect(session.hasStoppedSending(at: at(69)) == false)
+        #expect(session.hasStoppedSending(at: at(70)))
+        session.recordSend(at: at(71))
+        #expect(session.hasStoppedSending(at: at(71)) == false)
+    }
+
+    @Test func theLastSendAgesFromTheLastPacketAccepted() {
+        var session = SendSession(startedAt: t0)
+        #expect(session.secondsSinceLastSend(at: at(5)) == nil)
+        session.recordSend(at: at(5))
+        #expect(session.secondsSinceLastSend(at: at(8)) == 3)
+        #expect(session.secondsSinceLastSend(at: at(2)) == 3, "the clock was set back")
+    }
+
+    // MARK: - The alert
+
+    /// Sends once a second over `seconds` and returns when an alert was due.
+    private func alerts(
+        in session: inout SendSession, over seconds: ClosedRange<Int>, simulated: Bool = false,
+        sends: (Int) -> Bool = { _ in true }
+    ) -> [Int] {
+        seconds.filter { second in
+            let now = at(Double(second))
+            if sends(second) { session.recordSend(simulated: simulated, at: now) }
+            return session.shouldAlert(at: now)
         }
-        #expect(session.packetsPerSecond(at: at(21)) == 1)
-        #expect(session.totalSent == 19)
     }
 
-    @Test func theFirstSecondCountsAsAWholeOne() {
+    @Test func alertsOnceWhenSendingStops() {
         var session = SendSession(startedAt: t0)
-        session.recordSend(at: at(0.2))
-        #expect(session.packetsPerSecond(at: at(0.5)) == 1)
+        #expect(alerts(in: &session, over: 2...300, sends: { $0 <= 20 }) == [30])
     }
 
-    @Test func theRateFallsToZeroFiveSecondsAfterSendingStops() {
+    @Test func staysQuietWhenNothingWasEverSent() {
         var session = SendSession(startedAt: t0)
-        for second in 1...10 { session.recordSend(at: at(Double(second))) }
-        #expect(session.packetsPerSecond(at: at(13)) == 0.6)
-        #expect(session.packetsPerSecond(at: at(16)) == 0)
-        #expect(session.totalSent == 10, "the total is kept")
+        #expect(alerts(in: &session, over: 2...300, sends: { _ in false }).isEmpty)
+    }
+
+    @Test func staysQuietThroughShortGaps() {
+        var session = SendSession(startedAt: t0)
+        #expect(alerts(in: &session, over: 2...300, sends: { $0 % 9 == 0 }).isEmpty)
+    }
+
+    @Test func poorReceptionDoesNotAlertAgainAndAgain() {
+        var session = SendSession(startedAt: t0)
+        #expect(alerts(in: &session, over: 2...300, sends: { $0 % 15 == 2 }) == [12])
+    }
+
+    @Test func alertsForEachLossOnceSendingHasLastedAgain() {
+        var session = SendSession(startedAt: t0)
+        let sends = { (second: Int) in second <= 20 || (100...115).contains(second) || (150...160).contains(second) }
+        #expect(alerts(in: &session, over: 2...300, sends: sends) == [30, 125], "the last one lasted 10 s")
+    }
+
+    @Test func aSimulatedPositionNeverAlerts() {
+        var session = SendSession(startedAt: t0)
+        #expect(alerts(in: &session, over: 2...100, simulated: true, sends: { $0 <= 20 }).isEmpty)
+    }
+
+    @Test func turningSimulationOnEndsTheWatchOnTheRealPosition() {
+        var session = SendSession(startedAt: t0)
+        session.recordSend(at: at(2))
+        session.recordSend(simulated: true, at: at(3))
+        #expect(session.shouldAlert(at: at(60)) == false)
     }
 }

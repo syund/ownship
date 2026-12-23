@@ -32,6 +32,7 @@ struct CoordinateField: View {
                     .autocorrectionDisabled()
                     .textInputAutocapitalization(.characters)
                     .frame(maxWidth: 200)
+                    .accessibilityLabel(label)
             }
             if let parsed {
                 Text("= \(abs(parsed).formatted(decimalDegreesStyle))° \(hemisphere(of: parsed))")

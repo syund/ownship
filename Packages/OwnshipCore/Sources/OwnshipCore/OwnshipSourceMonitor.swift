@@ -60,7 +60,7 @@ public final class OwnshipSourceMonitor {
     public func activeSource(at now: Date = Date()) -> ForeignSource? {
         entries
             .compactMap { address, entry -> (String, Entry, Date)? in
-                guard let at = entry.ownshipAt, now.timeIntervalSince(at) <= Self.maxAge else { return nil }
+                guard let at = entry.ownshipAt, abs(now.timeIntervalSince(at)) <= Self.maxAge else { return nil }
                 return (address, entry, at)
             }
             .max { $0.2 < $1.2 }

@@ -35,8 +35,7 @@ struct ContentView: View {
         @State private var settingsPath: [SettingsPage] = []
     #endif
     @AppStorage(SafetyNotice.acknowledgedKey) private var acknowledgedSafety = false
-    @AppStorage(ThemeOffer.key) private var themeOffer = ThemeOffer.closed
-    @AppStorage(ConnectionGuide.seenKey) private var seenGuide = false
+    @AppStorage(FirstSendStep.key) private var firstSendStep = FirstSendStep.closed
     @AppStorage(OnboardingStep.askedLocalNetworkKey) private var askedLocalNetwork = false
     @AppStorage(OnboardingStep.askedLocationKey) private var askedLocation = false
 
@@ -44,8 +43,7 @@ struct ContentView: View {
     /// again on START, not with a page over the main screen.
     private var onboardingStep: OnboardingStep? {
         if !acknowledgedSafety { return .safety }
-        if !seenGuide { return .guide }
-        if !askedLocalNetwork { return .localNetwork }
+        if !askedLocalNetwork { return .connect }
         if askedLocation || model.authorization != .notDetermined { return nil }
         return .location
     }
@@ -64,14 +62,14 @@ struct ContentView: View {
                 ViewThatFits(in: .vertical) {
                     WideLayout(
                         showSettings: $showSettings, showLocationPage: $showLocationPage,
-                        showThemeChoice: $showThemeChoice, openConnectionSettings: openConnectionSettings)
+                        showThemeChoice: $showThemeChoice, openSettings: openSettings)
                     scrollingLayout
                 }
             } else {
                 ViewThatFits(in: .vertical) {
                     StandardLayout(
                         showSettings: $showSettings, showLocationPage: $showLocationPage,
-                        showThemeChoice: $showThemeChoice, openConnectionSettings: openConnectionSettings)
+                        showThemeChoice: $showThemeChoice, openSettings: openSettings)
                     scrollingLayout
                 }
             }
@@ -81,7 +79,7 @@ struct ContentView: View {
             SettingsView(path: $settingsPath).themed(theme)
         }
         .sheet(isPresented: $showThemeChoice) {
-            ThemeChoicePage { themeOffer = .closed }.themed(theme)
+            ThemeChoicePage { firstSendStep = .closed }.themed(theme)
         }
         .sheet(isPresented: $showLocationPage) {
             LocationPermissionPage(onContinue: allowLocationAndStart).themed(theme)
@@ -91,7 +89,7 @@ struct ContentView: View {
             if status == .notDetermined && model.running { showLocationPage = true }
         }
         .onChange(of: model.hasSent) { _, sent in
-            if sent && themeOffer == .waitingForFirstSend { themeOffer = .showing }
+            if sent && firstSendStep == .waitingForFirstSend { firstSendStep = .enableInForeFlight }
         }
         .fullScreenCover(isPresented: needsOnboarding) {
             Onboarding(step: onboardingStep).themed(theme)
@@ -101,11 +99,11 @@ struct ContentView: View {
     private var scrollingLayout: ScrollingLayout {
         ScrollingLayout(
             showSettings: $showSettings, showLocationPage: $showLocationPage,
-            showThemeChoice: $showThemeChoice, openConnectionSettings: openConnectionSettings)
+            showThemeChoice: $showThemeChoice, openSettings: openSettings)
     }
 
-    private func openConnectionSettings() {
-        settingsPath = [.connection]
+    private func openSettings(at page: SettingsPage) {
+        settingsPath = [page]
         showSettings = true
     }
 

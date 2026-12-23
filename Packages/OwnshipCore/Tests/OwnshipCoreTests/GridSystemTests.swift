@@ -118,9 +118,9 @@ struct GridSystemTests {
         expect(short.latitude, isCloseTo: 37.8758125, within: 1e-6)
     }
 
-    @Test(arguments: ["not a code", "", "849VCWC8+R"])
+    @Test(arguments: ["not a code", "", "849VCWC8+R", "849V", "849VCWC8", "+", "849VCWC8+R9+"])
     func plusCodeParseRejectsMalformed(_ text: String) {
-        // 849VCWC8+R: an odd digit count after the separator is invalid below 10 digits.
+        // Without its plus sign a code is incomplete. 849VCWC8+R: an odd digit count after the separator is invalid below 10 digits.
         #expect(PlusCode.parse(text, reference: (37.42, -122.08)) == nil)
     }
 }

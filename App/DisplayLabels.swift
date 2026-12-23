@@ -42,3 +42,15 @@ extension DestinationMode {
             ? String(localized: "Auto", bundle: .appStrings) : String(localized: "Manual IP", bundle: .appStrings)
     }
 }
+
+extension OwnshipModel {
+    /// The Location access iOS gives the app, in the words iOS Settings uses.
+    var locationAccess: String {
+        if locationDenied { return String(localized: "Off", bundle: .appStrings) }
+        if authorization == .notDetermined { return String(localized: "Not Asked Yet", bundle: .appStrings) }
+        if preciseLocationOff { return String(localized: "Precise Off", bundle: .appStrings) }
+        return authorization == .authorizedAlways
+            ? String(localized: "Always", bundle: .appStrings)
+            : String(localized: "While Using", bundle: .appStrings)
+    }
+}

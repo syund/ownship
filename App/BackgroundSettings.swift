@@ -8,29 +8,25 @@ import SwiftUI
 
 struct BackgroundSettings: View {
     @Environment(OwnshipModel.self) private var model
-    @Environment(\.openURL) private var openURL
 
     var body: some View {
         @Bindable var model = model
         Form {
-            Section("Background") {
-                Text(
-                    model.locationIsAlways
-                        ? "Location is set to Always. Sending continues in the background."
-                        : "Set Location to Always in iOS Settings so \"Allow Once\" cannot expire during a flight."
-                )
-                .font(.footnote)
-                Button("Open iOS Settings", action: openSystemSettings)
-            }
-            Section("Status Display") {
+            Section {
                 Toggle("Live Activity (Dynamic Island, Lock Screen)", isOn: $model.liveActivityEnabled)
+                Toggle("Alert When Sending Stops", isOn: $model.stoppedAlertEnabled)
+                    .disabled(!model.liveActivityEnabled)
+                    .accessibilityIdentifier("background.stoppedAlert")
+            } footer: {
+                VStack(alignment: .leading, spacing: 8) {
+                    if !model.liveActivityEnabled { Text("The alert needs the Live Activity.") }
+                    Text(
+                        "Ownship keeps sending while you use other apps or lock this \(UIDevice.current.model). If iOS closes Ownship, open it and tap START again."
+                    )
+                }
             }
         }
         .themedForm()
-        .navigationTitle("Background and Status")
-    }
-
-    private func openSystemSettings() {
-        if let url = URL(string: UIApplication.openSettingsURLString) { openURL(url) }
+        .navigationTitle("Alerts and Lock Screen")
     }
 }

@@ -40,5 +40,15 @@ struct NetworkTests {
         let cell = try interface("pdp_ip0", "10.1.2.3", "255.255.255.0")
         let tunnel = InterfaceAddress(name: "en5", address: try #require(IPv4.parse("10.0.0.2")), netmask: .max)
         #expect(IPv4.preferredBroadcast(from: [cell, tunnel]) == nil)
+        #expect(IPv4.interface(reaching: cell.address + 1, from: [cell, tunnel]) == nil)
+    }
+
+    @Test func anAddressIsReachedOverItsOwnNetworkOrElseThePreferredOne() throws {
+        let wifi = try interface("en0", "192.168.1.20", "255.255.255.0")
+        let hotspot = try interface("bridge100", "172.20.10.1", "255.255.255.240")
+        let onWiFi = try #require(IPv4.parse("192.168.1.30"))
+        let elsewhere = try #require(IPv4.parse("10.0.0.5"))
+        #expect(IPv4.interface(reaching: onWiFi, from: [wifi, hotspot]) == wifi)
+        #expect(IPv4.interface(reaching: elsewhere, from: [wifi, hotspot]) == hotspot)
     }
 }

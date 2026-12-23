@@ -10,7 +10,8 @@ import SwiftUI
 struct ConnectionSettings: View {
     @Environment(OwnshipModel.self) private var model
     @Environment(\.theme) private var theme
-    @State private var showGuide = false
+    /// An address an iPhone's Personal Hotspot gives out.
+    private static let exampleAddress = "172.20.10.2"
 
     var body: some View {
         @Bindable var model = model
@@ -34,12 +35,17 @@ struct ConnectionSettings: View {
                     .font(.footnote)
                 }
                 if model.mode == .manual {
-                    TextField("IP addresses, comma-separated (IPv4 or IPv6)", text: $model.unicastIP)
+                    TextField(Self.exampleAddress, text: $model.unicastIP)
                         .keyboardType(.numbersAndPunctuation)
                         .autocorrectionDisabled()
+                        .accessibilityLabel("IP Address")
                         .accessibilityIdentifier("connection.addresses")
+                    if !model.unicastIP.isEmpty, Destinations.typedHosts(in: model.unicastIP) == nil {
+                        Text("Not a valid IP address. Example: \(Self.exampleAddress)")
+                            .font(.footnote).foregroundStyle(theme.danger)
+                    }
                     Text(
-                        "Sends only to the addresses you enter. Use this when Auto cannot reach your EFB device. The address is shown in that device's Wi-Fi settings, under the network it has joined."
+                        "Sends only to the address you enter, or to several separated by commas. Use this when Auto cannot reach your EFB device. The address is shown in that device's Wi-Fi settings, under the network it has joined."
                     ).font(.footnote)
                 }
             }
@@ -53,7 +59,7 @@ struct ConnectionSettings: View {
                 )
             }
             Section {
-                Button("How Ownship Works", action: openGuide)
+                NavigationLink("How Ownship Works", value: SettingsPage.guide)
             } footer: {
                 Text(
                     "Tested with ForeFlight Mobile. Other EFB apps that accept X-Plane (XGPS) position data on UDP port 49002 may work but are untested."
@@ -62,8 +68,5 @@ struct ConnectionSettings: View {
         }
         .themedForm()
         .navigationTitle("Connection")
-        .sheet(isPresented: $showGuide) { ConnectionGuide(onContinue: nil).themed(theme) }
     }
-
-    private func openGuide() { showGuide = true }
 }

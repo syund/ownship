@@ -14,8 +14,11 @@ import UIKit
 /// iOS keeps an activity alive after its app is killed, and this object forgets it, so
 /// activities are ended by querying `Activity.activities` rather than by remembering them.
 /// Every update also moves `staleDate` forward; if the app dies, the activity turns stale
-/// within `staleAfter` seconds and the widget shows "not sending". iOS ends Live Activities
-/// after 8 hours regardless.
+/// within `staleAfter` seconds and the widget shows "not sending".
+///
+/// iOS ends a Live Activity after 8 hours and lets an app start one only while it is on screen,
+/// so a new one starts the next time Ownship is opened. One that someone swipes away stays away
+/// until the next START.
 @MainActor
 final class LiveActivityController {
     private static let staleAfter: TimeInterval = 30
@@ -25,6 +28,8 @@ final class LiveActivityController {
     private var activityID: String?
     private var lastState: OwnshipActivityAttributes.ContentState?
     private var lastUpdate = Date.distantPast
+    /// iOS ended the activity, and there is no new one yet.
+    private var hasExpired = false
     /// Bumped by `end()` so updates queued before it cannot recreate the activity.
     private var generation = 0
     /// The last queued request to iOS. Each request waits for the one before, so an update
@@ -43,13 +48,19 @@ final class LiveActivityController {
         ) { _ in Self.endAllBlocking() }
     }
 
-    func update(_ state: OwnshipActivityAttributes.ContentState) {
+    /// `alert` makes iOS show the update over whatever app is in front, with a sound, and on a
+    /// paired Apple Watch.
+    func update(_ state: OwnshipActivityAttributes.ContentState, alert: Bool) {
         guard ActivityAuthorizationInfo().areActivitiesEnabled else {
             if lastState == nil { NSLog("Ownship live activities are disabled in iOS Settings") }
             lastState = state
             return
         }
-        guard state != lastState || Date.now.timeIntervalSince(lastUpdate) >= Self.heartbeat else { return }
+        let canReplace = hasExpired && UIApplication.shared.applicationState == .active
+        guard
+            canReplace || alert || state != lastState
+                || Date.now.timeIntervalSince(lastUpdate) >= Self.heartbeat
+        else { return }
         lastState = state
         lastUpdate = .now
 
@@ -57,11 +68,20 @@ final class LiveActivityController {
         enqueue { [self] in
             guard token == generation else { return }
             let content = ActivityContent(state: state, staleDate: .now.addingTimeInterval(Self.staleAfter))
+            if let activityID, hasExpired || Self.isEnded(activityID) {
+                hasExpired = true
+                guard UIApplication.shared.applicationState == .active else { return }
+                await Self.endAll()
+                // STOP may have come while waiting.
+                guard token == generation else { return }
+                self.activityID = nil
+            }
             if let activityID {
-                await Self.update(activityID, to: content)
+                await Self.update(activityID, to: content, alert: alert ? Self.alert(for: state) : nil)
             } else {
                 do {
                     activityID = try Activity.request(attributes: OwnshipActivityAttributes(), content: content).id
+                    hasExpired = false
                     NSLog(
                         "Ownship started live activity, %d alive", Activity<OwnshipActivityAttributes>.activities.count)
                 } catch {
@@ -76,6 +96,7 @@ final class LiveActivityController {
         generation += 1
         activityID = nil
         lastState = nil
+        hasExpired = false
         lastUpdate = .distantPast
         enqueue { await Self.endAll() }
     }
@@ -90,9 +111,26 @@ final class LiveActivityController {
 
     private nonisolated static func update(
         _ id: String,
-        to content: ActivityContent<OwnshipActivityAttributes.ContentState>
+        to content: ActivityContent<OwnshipActivityAttributes.ContentState>,
+        alert: AlertConfiguration?
     ) async {
-        await Activity<OwnshipActivityAttributes>.activities.first { $0.id == id }?.update(content)
+        await Activity<OwnshipActivityAttributes>.activities.first { $0.id == id }?
+            .update(content, alertConfiguration: alert)
+    }
+
+    /// Only a paired Apple Watch shows this text; the iPhone shows the activity itself. It is
+    /// already in the app's language, which can differ from the watch's.
+    private static func alert(for state: OwnshipActivityAttributes.ContentState) -> AlertConfiguration {
+        let title = String(localized: "Ownship stopped sending", bundle: .strings(state.language))
+        return AlertConfiguration(
+            title: LocalizedStringResource(stringLiteral: title),
+            body: LocalizedStringResource(stringLiteral: state.headline), sound: .default)
+    }
+
+    /// Whether iOS has ended the activity but still shows it. One that someone removed is
+    /// dismissed instead.
+    private nonisolated static func isEnded(_ id: String) -> Bool {
+        Activity<OwnshipActivityAttributes>.activities.first { $0.id == id }?.activityState == .ended
     }
 
     private nonisolated static func endAll() async {

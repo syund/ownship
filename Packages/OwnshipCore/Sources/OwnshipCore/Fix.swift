@@ -13,6 +13,7 @@ public struct Fix: Equatable, Sendable {
     /// Meters MSL.
     public var altitude: Double
     public var horizontalAccuracy: Double
+    /// Zero or negative means the altitude is invalid.
     public var verticalAccuracy: Double
     /// Degrees true; negative means invalid.
     public var course: Double
@@ -21,6 +22,8 @@ public struct Fix: Equatable, Sendable {
     public var timestamp: Date
     /// Carried by the fix itself, so a simulated position keeps its label wherever it goes.
     public let isSimulated: Bool
+
+    public var hasAltitude: Bool { verticalAccuracy > 0 }
 
     public init(
         latitude: Double, longitude: Double, altitude: Double,

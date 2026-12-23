@@ -14,14 +14,14 @@ extension Theme {
         case .sending: ok
         case .simulating, .paused, .staleFix, .searching: warning
         case .stopped, .checking: secondaryText
-        case .noFix, .invalidAddress, .localNetworkOff, .locationOff, .preciseLocationOff, .sendFailed: danger
+        case .noFix, .invalidAddress, .localNetworkOff, .locationOff, .preciseLocationOff, .connectionLost, .sendFailed:
+            danger
         }
     }
 }
 
 extension SendStatus {
-    /// The status as a sentence, where the main screen and the Live Activity say the same.
-    /// Nil where each has its own words: the main screen also names the device.
+    /// The status as a sentence, for the Live Activity. Nil where it words the state itself.
     func sentence(_ bundle: Bundle) -> String? {
         switch self {
         case .stopped: String(localized: "Not sending", bundle: bundle)
@@ -31,6 +31,7 @@ extension SendStatus {
         case .preciseLocationOff: String(localized: "Not sending · Precise Location is off", bundle: bundle)
         case .checking: String(localized: "Checking network for other senders…", bundle: bundle)
         case .searching: String(localized: "Looking for your EFB device…", bundle: bundle)
+        case .connectionLost: String(localized: "Not sending · Connection lost", bundle: bundle)
         case .sendFailed: String(localized: "Not sending · Network error", bundle: bundle)
         case .paused, .noFix, .staleFix, .simulating, .sending: nil
         }

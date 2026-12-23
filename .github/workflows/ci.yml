@@ -103,26 +103,20 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
       - name: Install XcodeGen
         run: Tools/ci.sh xcodegen
-      # A simulator's first boot on a fresh runner takes minutes, so it boots while the app builds.
+      # Before the simulator boots: a build beside a first boot hardly moves.
+      - name: Build for testing
+        run: |
+          destination="$(Tools/ci.sh simulator ${{ matrix.ios }})"
+          echo "DESTINATION=$destination" >> "$GITHUB_ENV"
+          xcodegen generate
+          $XCODEBUILD -destination "$destination" build-for-testing
       # A first boot also starts the simulated iPhone's own background jobs, which hold the 3-core
       # runner's load in the hundreds for the rest of the job, so it boots with them disabled and
       # removes any still loaded once booted (Tools/ci.sh boot and quiet).
       - name: Boot the simulator
         run: |
-          destination="$(Tools/ci.sh simulator ${{ matrix.ios }})"
-          echo "DESTINATION=$destination" >> "$GITHUB_ENV"
-          id="${destination#*id=}"
-          Tools/ci.sh boot "$id"
-          nohup sh -c "Tools/ci.sh quiet '$id'; touch '$RUNNER_TEMP/quiet.done'" > "$RUNNER_TEMP/quiet.log" 2>&1 &
-      - name: Build for testing
-        run: |
-          xcodegen generate
-          $XCODEBUILD -destination "$DESTINATION" build-for-testing
-      - name: Wait for the simulator's background jobs to stop
-        run: |
-          start=$(date +%s)
-          while [ ! -f "$RUNNER_TEMP/quiet.done" ] && [ $(($(date +%s) - start)) -lt 900 ]; do sleep 5; done
-          cat "$RUNNER_TEMP/quiet.log"
+          Tools/ci.sh boot "${DESTINATION#*id=}"
+          Tools/ci.sh quiet "${DESTINATION#*id=}"
       # The unit tests in Tests/, which run in an empty app (TestHost).
       - name: App unit tests
         run: |

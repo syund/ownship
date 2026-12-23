@@ -38,14 +38,18 @@ launch that must be acknowledged.
 
 1. On the iPhone, turn on Settings → Personal Hotspot. On the iPad, join that Wi-Fi network.
    Airplane mode on the iPad is fine as long as Wi-Fi is on.
-2. Open Ownship. Accept the safety notice, read how it connects, then allow
-   Local Network and Location access. Nothing needs to be installed on the iPad.
+2. Open Ownship. Accept the safety notice, then allow Local Network and Location access.
+   Nothing needs to be installed on the iPad.
 3. Tap START. In ForeFlight, More → Devices lists the device name ("Ownship iPhone GNSS" by
    default). The first time, it shows "Not Enabled": tap it and switch it to enabled.
-   ForeFlight does not use its position until you do. ForeFlight falls back to its own position about 5 seconds after packets stop.
+   ForeFlight does not use its position until you do, and Ownship shows these steps the first
+   time it sends. ForeFlight falls back to its own position about 5 seconds after packets stop.
+4. Try all of this on the ground, outside, before flying with it. Indoors, Settings → Simulated
+   Position sends a made-up one.
 
-For use in flight, set Location to **Always** in iOS Settings, so that "Allow Once" cannot
-expire. Ownship keeps sending when it is in the background or the screen is locked.
+When iOS asks for your location, choose **Allow While Using App**; "Allow Once" makes iOS ask
+again next time. Ownship keeps sending when it is in the background or the screen is locked. If
+iOS closes it, open it and tap START again.
 Settings → Preflight shows whether Location, Local Network and the receiving device are all ready.
 
 Both devices on the same ordinary Wi-Fi network also works, as does a cockpit router. Some
@@ -62,7 +66,8 @@ With a Sentry, Stratux or other ADS-B receiver that has GPS, ForeFlight gets its
 from the receiver, and Ownship is not needed while the receiver works. Ownship is the backup:
 if the receiver fails, its Wi-Fi network goes with it. Turn on the iPhone's Personal Hotspot,
 join the iPad to it, and tap START. An iPhone joined to the receiver's Wi-Fi cannot run its
-Personal Hotspot until it leaves that network. If Ownship hears the receiver still sending a
+Personal Hotspot until it leaves that network. These steps are also in the app, under
+Settings → How Ownship Works. If Ownship hears the receiver still sending a
 position on the same network, it pauses and says so; **Send Anyway** makes it send too.
 
 ## Features
@@ -91,7 +96,7 @@ position on the same network, it pauses and says so; **Send Anyway** makes it se
   ForeFlight shows the device name with a "SIM" prefix, and the app and the Live Activity
   show a warning.
 - **English, Spanish, German and French.** The app follows the iPhone's language, or the one
-  chosen under Settings → Language. Translations into other languages are welcome; see
+  chosen for it in iOS Settings → Apps → Ownship. Translations into other languages are welcome; see
   "Translations" in [CONTRIBUTING.md](CONTRIBUTING.md).
 - **Themes.** Golden Hour (default), Blackbird, Flight Center, Polished Aluminum and
   Sectional. Each theme has a matching app icon. The theme can follow the iPhone's light and
@@ -139,7 +144,7 @@ check the screens are wired up.
 | `App/` | The SwiftUI app: model, discovery, screens, themes, Live Activity control. |
 | `App/Shared/` | Code shared with the widget extension (activity attributes, themes), and the string catalog both use. |
 | `Widgets/` | The Live Activity extension. |
-| `Tests/` | Unit tests of the app's own logic: when to ask for Always location, the language iOS reads, status colors. |
+| `Tests/` | Unit tests of the app's own logic: saved settings, device lists, status colors. |
 | `UITests/` | UI tests: onboarding, sending a simulated position, Settings. |
 | `Ownship.xctestplan` | The app's test plan: both test targets, in random order, with code coverage. |
 | `Tools/` | Scripts that regenerate the generated files (see below), the UI test runner, and the reproducible release build. |
@@ -183,6 +188,10 @@ permission is denied, the app says so on the main screen. **Send to All Devices*
 default, sends to `ff02::1` on the hotspot interface with a hop limit of 1, so the packets
 stay on the hotspot's own Wi-Fi.
 
+Every packet is tied to the hotspot or Wi-Fi interface (`IP_BOUND_IF`), because iOS would send one
+for an address on no local network over cellular and report success. With neither interface up,
+nothing is sent.
+
 iOS lets an app send or receive UDP broadcast or multicast only with Apple's multicast
 networking entitlement (`com.apple.developer.networking.multicast`), which Ownship has. A
 build signed by a team without it, such as a free personal team, must leave it out (see
@@ -214,8 +223,10 @@ only difference. To check it, build the same commit with the same Xcode and macO
 either by running the workflow in a fork or on a Mac that has them:
 
     Tools/reproduce.sh /tmp/ownship-check
-    Tools/app_manifest.py Ownship.app | diff /tmp/ownship-check/manifest.txt -   # CI's app
+    Tools/app_manifest.py --compare /tmp/ownship-check/Ownship.app Ownship.app   # CI's app
 
+Every file must match exactly, except that the app icons, which Xcode renders from Icon Composer
+files on the Mac that builds, may differ by up to 2 levels of 255 in some pixels.
 `Tools/app_manifest.py` describes the few things a manifest leaves out.
 
 ## Contributing

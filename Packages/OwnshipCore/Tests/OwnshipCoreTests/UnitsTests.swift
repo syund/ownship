@@ -25,5 +25,7 @@ struct UnitsTests {
         #expect(SpeedUnit.knots.format(metersPerSecond: 50) == "97 kt")
         #expect(SpeedUnit.mps.format(metersPerSecond: 12.34) == "12.3 m/s")
         #expect(LengthUnit.feet.format(meters: 95) == "312 ft")
+        #expect(LengthUnit.feet.format(meters: -30) == "-98 ft")
+        #expect(LengthUnit.feet.format(meters: -0.1) == "0 ft", "never -0")
     }
 }

@@ -43,6 +43,7 @@ struct PreflightCheck: View {
             }
             if fix != nil && !ok {
                 Image(systemName: "chevron.right").font(.footnote).foregroundStyle(theme.secondaryText)
+                    .accessibilityHidden(true)
             }
         }
     }

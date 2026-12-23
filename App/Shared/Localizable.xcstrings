@@ -45,24 +45,24 @@
         }
       }
     },
-    "%@ packets/s · %@ sent" : {
+    "%@, stale" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%1$@ paquetes/s · %2$@ enviados"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ Pakete/s · %2$@ gesendet"
+            "value" : "%@, veraltet"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, dato desactualizado"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "%1$@ paquets/s · %2$@ envoyés"
+            "value" : "%@, donnée périmée"
           }
         }
       }
@@ -407,50 +407,6 @@
         }
       }
     },
-    "Background" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Segundo plano"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hintergrund"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Arrière-plan"
-          }
-        }
-      }
-    },
-    "Background and Status" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Segundo plano y estado"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hintergrund und Status"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Arrière-plan et état"
-          }
-        }
-      }
-    },
     "Blackbird" : {
       "localizations" : {
         "es" : {
@@ -495,6 +451,50 @@
         }
       }
     },
+    "Can't Find Ownship in ForeFlight?" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "¿No encuentras Ownship en ForeFlight?"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ownship in ForeFlight nicht zu finden?"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ownship introuvable dans ForeFlight ?"
+          }
+        }
+      }
+    },
+    "Change in iOS Settings" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In den iOS-Einstellungen ändern"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cambiar en Ajustes de iOS"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Modifier dans les Réglages d’iOS"
+          }
+        }
+      }
+    },
     "Chart paper, airspace blue and magenta." : {
       "localizations" : {
         "es" : {
@@ -513,6 +513,50 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Papier de carte, bleu et magenta des espaces aériens."
+          }
+        }
+      }
+    },
+    "Check that your EFB device has joined this %@'s Personal Hotspot." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comprueba que tu dispositivo EFB esté conectado al Hotspot personal de este %@."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prüfe, ob dein EFB-Gerät mit dem persönlichen Hotspot dieses %@ verbunden ist."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérifiez que votre appareil EFB est connecté au Partage de connexion de cet %@."
+          }
+        }
+      }
+    },
+    "Check your position on the map." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Prüfe deine Position auf der Karte."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Comprueba tu posición en el mapa."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérifiez votre position sur la carte."
           }
         }
       }
@@ -583,24 +627,46 @@
         }
       }
     },
-    "Close" : {
+    "Choose Allow While Using App. With Allow Once, iOS asks again next time." : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cerrar"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Schließen"
+            "value" : "Wähle „Beim Verwenden der App erlauben“. Bei „Einmal erlauben“ fragt iOS beim nächsten Mal wieder."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elige «Permitir al usarse la app». Con «Permitir una vez», iOS volverá a preguntar la próxima vez."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Fermer"
+            "value" : "Choisissez « Autoriser lorsque l’app est active ». Avec « Autoriser une fois », iOS redemandera la prochaine fois."
+          }
+        }
+      }
+    },
+    "Connect Your EFB Device" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conecta tu dispositivo EFB"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbinde dein EFB‑Gerät"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connectez votre appareil EFB"
           }
         }
       }
@@ -891,6 +957,28 @@
         }
       }
     },
+    "EFB device" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dispositivo EFB"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "EFB-Gerät"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Appareil EFB"
+          }
+        }
+      }
+    },
     "Elevation" : {
       "localizations" : {
         "es" : {
@@ -931,6 +1019,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Unité d’altitude"
+          }
+        }
+      }
+    },
+    "Enable Ownship in ForeFlight" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activa Ownship en ForeFlight"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktiviere Ownship in ForeFlight"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activez Ownship dans ForeFlight"
           }
         }
       }
@@ -1045,28 +1155,6 @@
         }
       }
     },
-    "ForeFlight does not use this %@ until you enable it. After you tap START, open More → Devices in ForeFlight. The name you set in Ownship under Settings → Connection shows \"Not Enabled\" with an X the first time. Tap it and switch it to enabled." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ForeFlight no usa este %@ hasta que lo actives. Después de tocar INICIAR, abre Más → Dispositivos en ForeFlight. La primera vez, el nombre que pusiste en Ownship en Ajustes → Conexión aparece como «No activado» con una X. Tócalo y actívalo."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ForeFlight verwendet dieses %@ erst, wenn du es aktivierst. Öffne nach dem Tippen auf START in ForeFlight „Mehr“ → „Geräte“. Beim ersten Mal steht der Name, den du in Ownship unter „Einstellungen“ → „Verbindung“ festgelegt hast, mit einem X als „Nicht aktiviert“ da. Tippe darauf und aktiviere es."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ForeFlight n’utilise pas cet %@ tant que vous ne l’avez pas activé. Après avoir touché DÉMARRER, ouvrez Plus → Appareils dans ForeFlight. La première fois, le nom choisi dans Ownship sous Réglages → Connexion apparaît comme « Non activé » avec une croix. Touchez-le et activez-le."
-          }
-        }
-      }
-    },
     "Golden Hour" : {
       "localizations" : {
         "es" : {
@@ -1111,24 +1199,68 @@
         }
       }
     },
-    "Have a Sentry, Stratux or other ADS-B receiver with GPS? While it works, your EFB app gets its position from the receiver and you do not need Ownship. Ownship is your backup: if the receiver fails, its Wi-Fi goes with it, so turn on Personal Hotspot on this %@, join your EFB device to it, and tap START. If this %@ is on the receiver's Wi-Fi, it cannot run its hotspot until it leaves that network." : {
+    "Have a Sentry, Stratux or other ADS‑B receiver?" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "¿Tienes un Sentry, Stratux u otro receptor ADS-B con GPS? Mientras funcione, tu app EFB obtiene la posición del receptor y no necesitas Ownship. Ownship es tu respaldo: si el receptor falla, su Wi-Fi también deja de funcionar, así que activa el Hotspot personal en este %1$@, conecta a él tu dispositivo EFB y toca INICIAR. Si este %2$@ está conectado al Wi-Fi del receptor, no puede activar su hotspot hasta que salga de esa red."
+            "value" : "¿Tienes un Sentry, Stratux u otro receptor ADS‑B?"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du hast einen Sentry, Stratux oder einen anderen ADS-B-Empfänger mit GPS? Solange er funktioniert, bekommt deine EFB-App die Position vom Empfänger und du brauchst Ownship nicht. Ownship ist deine Reserve: Fällt der Empfänger aus, fällt auch sein WLAN aus. Schalte dann den persönlichen Hotspot auf diesem %1$@ ein, verbinde dein EFB-Gerät damit und tippe auf START. Ist dieses %2$@ mit dem WLAN des Empfängers verbunden, kann es seinen Hotspot erst einschalten, wenn es dieses Netzwerk verlässt."
+            "value" : "Hast du einen Sentry, Stratux oder anderen ADS‑B-Empfänger?"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vous avez un Sentry, un Stratux ou un autre récepteur ADS-B avec GPS ? Tant qu’il fonctionne, votre app EFB reçoit sa position du récepteur et vous n’avez pas besoin d’Ownship. Ownship est votre secours : si le récepteur tombe en panne, son Wi-Fi disparaît aussi. Activez alors le Partage de connexion sur cet %1$@, connectez-y votre appareil EFB et touchez DÉMARRER. Si cet %2$@ est connecté au Wi-Fi du récepteur, il ne peut activer son partage de connexion qu’après avoir quitté ce réseau."
+            "value" : "Vous avez un Sentry, un Stratux ou un autre récepteur ADS‑B ?"
+          }
+        }
+      }
+    },
+    "Help" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ayuda"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hilfe"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aide"
+          }
+        }
+      }
+    },
+    "Hotel, corporate and other shared Wi-Fi may block traffic between devices. Your hotspot avoids that." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las redes Wi-Fi compartidas, como las de hoteles o empresas, pueden bloquear el tráfico entre dispositivos. Tu hotspot lo evita."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hotel-, Firmen- und andere geteilte WLANs können den Verkehr zwischen Geräten blockieren. Dein Hotspot vermeidet das."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les Wi-Fi partagés, comme ceux des hôtels ou des entreprises, peuvent bloquer le trafic entre appareils. Votre partage de connexion évite ce problème."
           }
         }
       }
@@ -1199,6 +1331,138 @@
         }
       }
     },
+    "If that does not help, choose Manual IP there and enter the EFB device's IP address." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si eso no funciona, elige allí IP manual e introduce la dirección IP del dispositivo EFB."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hilft das nicht, wähle dort „Manuelle IP“ und gib die IP-Adresse des EFB-Geräts ein."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si cela ne suffit pas, choisissez-y IP manuelle et saisissez l’adresse IP de l’appareil EFB."
+          }
+        }
+      }
+    },
+    "If the ADS-B Receiver Fails" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si el receptor ADS-B falla"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wenn der ADS-B-Empfänger ausfällt"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si le récepteur ADS-B tombe en panne"
+          }
+        }
+      }
+    },
+    "If the ADS‑B receiver fails, Ownship is your backup." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si el receptor ADS‑B falla, Ownship es tu respaldo."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fällt der ADS‑B-Empfänger aus, ist Ownship deine Reserve."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si le récepteur ADS‑B tombe en panne, Ownship est votre secours."
+          }
+        }
+      }
+    },
+    "If this %@ is on the ADS‑B receiver's Wi-Fi, leave that network. It cannot run its hotspot until it does." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si este %@ está conectado al Wi-Fi del receptor ADS‑B, sal de esa red. No puede activar su hotspot hasta entonces."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ist dieses %@ mit dem WLAN des ADS‑B-Empfängers verbunden, verlasse dieses Netzwerk. Vorher kann es seinen Hotspot nicht einschalten."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si cet %@ est connecté au Wi-Fi du récepteur ADS‑B, quittez ce réseau. Il ne peut pas activer son partage de connexion avant."
+          }
+        }
+      }
+    },
+    "If this %@ is on your ADS‑B receiver's Wi-Fi, leave that network first." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si este %@ está conectado al Wi-Fi de tu receptor ADS‑B, sal primero de esa red."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ist dieses %@ mit dem WLAN deines ADS‑B-Empfängers verbunden, verlasse zuerst dieses Netzwerk."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si cet %@ est connecté au Wi-Fi de votre récepteur ADS‑B, quittez d’abord ce réseau."
+          }
+        }
+      }
+    },
+    "If this %@ loses its GNSS signal or hotspot, your EFB app may lose your position or show an old one." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verliert dieses %@ das GNSS-Signal oder den Hotspot, kann deine EFB-App deine Position verlieren oder eine alte zeigen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si este %@ pierde la señal GNSS o el hotspot, tu app EFB puede perder tu posición o mostrar una antigua."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si cet %@ perd le signal GNSS ou le partage de connexion, votre app EFB peut perdre votre position ou en afficher une ancienne."
+          }
+        }
+      }
+    },
     "In ForeFlight, it is listed under More → Devices. The first time, tap it and switch it to enabled; ForeFlight does not use it until you do. \"SIM\" is added in front while a simulated position is on." : {
       "localizations" : {
         "es" : {
@@ -1243,24 +1507,24 @@
         }
       }
     },
-    "iOS can pause the app, the hotspot can drop, and the device's view of the sky varies with where it sits. Your EFB app may lose or hold a stale position." : {
+    "iOS restarts Ownship when you change the language, which stops sending." : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "iOS puede pausar la app, el hotspot puede caerse y la vista del cielo del dispositivo depende de dónde esté. Tu app EFB puede perder la posición o quedarse con una desactualizada."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS kann die App anhalten, der Hotspot kann abbrechen, und die Sicht des Geräts auf den Himmel hängt davon ab, wo es liegt. Deine EFB-App kann die Position verlieren oder eine veraltete behalten."
+            "value" : "iOS startet Ownship neu, wenn du die Sprache änderst. Das Senden stoppt dabei."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS reinicia Ownship al cambiar el idioma y el envío se detiene."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "iOS peut suspendre l’app, le partage de connexion peut se couper, et la vue du ciel de l’appareil dépend de l’endroit où il se trouve. Votre app EFB peut perdre la position ou en garder une périmée."
+            "value" : "iOS redémarre Ownship quand vous changez de langue, ce qui arrête l’envoi."
           }
         }
       }
@@ -1287,24 +1551,46 @@
         }
       }
     },
-    "IP addresses, comma-separated (IPv4 or IPv6)" : {
+    "IP Address" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Direcciones IP separadas por comas (IPv4 o IPv6)"
+            "value" : "Dirección IP"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "IP-Adressen, durch Kommas getrennt (IPv4 oder IPv6)"
+            "value" : "IP-Adresse"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Adresses IP séparées par des virgules (IPv4 ou IPv6)"
+            "value" : "Adresse IP"
+          }
+        }
+      }
+    },
+    "It goes only to devices on your local network, and Ownship keeps no record of it." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solo va a dispositivos de tu red local, y Ownship no guarda ningún registro."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sie geht nur an Geräte in deinem lokalen Netzwerk, und Ownship speichert sie nicht."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Elle n’est envoyée qu’aux appareils de votre réseau local, et Ownship n’en garde aucune trace."
           }
         }
       }
@@ -1331,6 +1617,28 @@
         }
       }
     },
+    "Join your EFB device to its Wi-Fi." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Conecta tu dispositivo EFB a su Wi-Fi."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Verbinde dein EFB-Gerät mit seinem WLAN."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Connectez votre appareil EFB à son Wi-Fi."
+          }
+        }
+      }
+    },
     "Join your EFB device to this %@'s Personal Hotspot, then tap START. It appears here once found." : {
       "localizations" : {
         "es" : {
@@ -1353,6 +1661,28 @@
         }
       }
     },
+    "Keep Precise Location on for Ownship in iOS Settings. Ownship never sends an approximate location." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Lass „Genauer Standort“ für Ownship in den iOS-Einstellungen an. Ownship sendet nie einen ungefähren Standort."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deja activada «Ubicación exacta» para Ownship en Ajustes de iOS. Ownship nunca envía una ubicación aproximada."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Laissez « Position exacte » activée pour Ownship dans les Réglages d’iOS. Ownship n’envoie jamais de position approximative."
+          }
+        }
+      }
+    },
     "Language" : {
       "localizations" : {
         "es" : {
@@ -1371,6 +1701,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Langue"
+          }
+        }
+      }
+    },
+    "Last sent %@ ago" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zuletzt gesendet vor %@"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Último envío hace %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dernier envoi il y a %@"
           }
         }
       }
@@ -1481,28 +1833,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Localisation"
-          }
-        }
-      }
-    },
-    "Location is set to Always. Sending continues in the background." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La ubicación está en Siempre. El envío continúa en segundo plano."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Standort ist auf „Immer“ gestellt. Das Senden läuft im Hintergrund weiter."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La localisation est réglée sur Toujours. L’envoi continue en arrière-plan."
           }
         }
       }
@@ -1727,6 +2057,28 @@
         }
       }
     },
+    "Next, iOS asks for Local Network access. Ownship uses it to reach your EFB device." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Als Nächstes fragt iOS nach dem lokalen Netzwerk. Ownship erreicht darüber dein EFB-Gerät."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ahora iOS pedirá acceso a la red local. Ownship lo usa para llegar a tu dispositivo EFB."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS va demander l’accès au réseau local. Ownship l’utilise pour joindre votre appareil EFB."
+          }
+        }
+      }
+    },
     "Night" : {
       "localizations" : {
         "es" : {
@@ -1903,6 +2255,28 @@
         }
       }
     },
+    "Not a valid IP address. Example: %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No es una dirección IP válida. Ejemplo: %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Keine gültige IP-Adresse. Beispiel: %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Adresse IP non valide. Exemple : %@"
+          }
+        }
+      }
+    },
     "Not a valid latitude. Example: %@" : {
       "localizations" : {
         "es" : {
@@ -1947,24 +2321,68 @@
         }
       }
     },
-    "Not certified for navigation. Use it only as a backup for situational awareness." : {
+    "Not Asked Yet" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No está certificado para la navegación. Úsalo solo como respaldo para la conciencia situacional."
+            "value" : "Aún sin preguntar"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nicht für die Navigation zugelassen. Nur als Reserve für das Lagebewusstsein verwenden."
+            "value" : "Noch nicht gefragt"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Non certifié pour la navigation. À utiliser uniquement en secours, pour la conscience de la situation."
+            "value" : "Pas encore demandé"
+          }
+        }
+      }
+    },
+    "Not certified for navigation. For situational awareness only." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht für die Navigation zugelassen. Nur für das Lagebewusstsein."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No está certificado para la navegación. Solo para la conciencia situacional."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Non certifié pour la navigation. Uniquement pour la conscience de la situation."
+          }
+        }
+      }
+    },
+    "Not for navigation" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Nicht zur Navigation"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "No apto para navegación"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas pour la navigation"
           }
         }
       }
@@ -2145,28 +2563,6 @@
         }
       }
     },
-    "Nothing it finds is stored or sent anywhere else. Ownship makes no internet requests." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nada de lo que encuentra se guarda ni se envía a ningún otro sitio. Ownship no se conecta a internet."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nichts, was es findet, wird gespeichert oder anderswohin gesendet. Ownship stellt keine Verbindung zum Internet her."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rien de ce qu’elle trouve n’est enregistré ni envoyé ailleurs. Ownship ne se connecte jamais à Internet."
-          }
-        }
-      }
-    },
     "Nothing needs to be installed on the EFB device." : {
       "localizations" : {
         "es" : {
@@ -2255,24 +2651,24 @@
         }
       }
     },
-    "On that same prompt, leave \"Precise\" on, above the map. With it off, iOS gives only an approximate location that can be miles from where you are. For safety, Ownship never sends a location with Precise Location disabled." : {
+    "On your EFB device, open More → Devices." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "En ese mismo aviso, deja activada la opción «Exacta», encima del mapa. Si está desactivada, iOS solo da una ubicación aproximada que puede estar a kilómetros de donde estás. Por seguridad, Ownship nunca envía una ubicación con Ubicación exacta desactivada."
+            "value" : "En tu dispositivo EFB, abre Más → Dispositivos."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lass in derselben Abfrage „Genau“ über der Karte eingeschaltet. Ist es aus, liefert iOS nur einen ungefähren Standort, der Kilometer daneben liegen kann. Aus Sicherheitsgründen sendet Ownship nie einen Standort, solange „Genauer Standort“ deaktiviert ist."
+            "value" : "Öffne auf deinem EFB-Gerät „Mehr“ → „Geräte“."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dans cette même demande, laissez « Exacte » activé, au-dessus de la carte. Sinon, iOS ne donne qu’une position approximative qui peut se trouver à des kilomètres. Par sécurité, Ownship n’envoie jamais de position lorsque Position exacte est désactivée."
+            "value" : "Sur votre appareil EFB, ouvrez Plus → Appareils."
           }
         }
       }
@@ -2295,28 +2691,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Un seul thème"
-          }
-        }
-      }
-    },
-    "Only While Open" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Solo con la app abierta"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nur wenn geöffnet"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Seulement app ouverte"
           }
         }
       }
@@ -2387,24 +2761,68 @@
         }
       }
     },
-    "Ownship finds iPads and iPhones by itself. If your EFB app does not list Ownship, or your EFB device is not an iPad or iPhone, turn on Send to All Devices in Settings → Connection. If that does not help, enter the device's IP address there under Manual." : {
+    "Ownship couldn't start sending. Tap START to try again." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ownship encuentra los iPad y iPhone por sí solo. Si tu app EFB no muestra Ownship, o tu dispositivo EFB no es un iPad ni un iPhone, activa Enviar a todos los dispositivos en Ajustes → Conexión. Si eso no funciona, introduce allí la dirección IP del dispositivo en IP manual."
+            "value" : "Ownship no pudo empezar a enviar. Toca INICIAR para volver a intentarlo."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ownship findet iPads und iPhones von selbst. Wenn deine EFB-App Ownship nicht anzeigt oder dein EFB-Gerät kein iPad oder iPhone ist, schalte „An alle Geräte senden“ unter „Einstellungen“ → „Verbindung“ ein. Hilft das nicht, gib dort unter „Manuelle IP“ die IP-Adresse des Geräts ein."
+            "value" : "Ownship konnte nicht mit dem Senden beginnen. Tippe auf START, um es erneut zu versuchen."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ownship trouve d’elle-même les iPad et iPhone. Si votre app EFB n’affiche pas Ownship, ou si votre appareil EFB n’est ni un iPad ni un iPhone, activez Envoyer à tous les appareils dans Réglages → Connexion. Si cela ne suffit pas, saisissez-y l’adresse IP de l’appareil sous IP manuelle."
+            "value" : "Ownship n’a pas pu commencer l’envoi. Touchez DÉMARRER pour réessayer."
+          }
+        }
+      }
+    },
+    "Ownship finds iPads and iPhones by itself. Any other EFB device needs step 2 or 3." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ownship encuentra los iPad y iPhone por sí solo. Cualquier otro dispositivo EFB necesita el paso 2 o 3."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ownship findet iPads und iPhones von selbst. Jedes andere EFB-Gerät braucht Schritt 2 oder 3."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ownship trouve d’elle-même les iPad et iPhone. Tout autre appareil EFB nécessite l’étape 2 ou 3."
+          }
+        }
+      }
+    },
+    "Ownship keeps sending while you use other apps or lock this %@. If iOS closes Ownship, open it and tap START again." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ownship sendet weiter, während du andere Apps benutzt oder dieses %@ sperrst. Falls iOS Ownship schließt, öffne es und tippe wieder auf START."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ownship sigue enviando mientras usas otras apps o bloqueas este %@. Si iOS cierra Ownship, ábrelo y toca INICIAR de nuevo."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ownship continue d’envoyer pendant que vous utilisez d’autres apps ou verrouillez cet %@. Si iOS ferme Ownship, ouvrez-le et touchez de nouveau DÉMARRER."
           }
         }
       }
@@ -2431,46 +2849,24 @@
         }
       }
     },
-    "Ownship looks for your EFB device on your Personal Hotspot or Wi-Fi network and sends your position to it. Your position stays on that network." : {
+    "Ownship sends this %@'s GPS position to your EFB app once per second." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ownship busca tu dispositivo EFB en tu Hotspot personal o red Wi-Fi y le envía tu posición. Tu posición no sale de esa red."
+            "value" : "Ownship envía la posición GPS de este %@ a tu app EFB una vez por segundo."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ownship sucht dein EFB-Gerät in deinem persönlichen Hotspot oder WLAN und sendet ihm deine Position. Deine Position verlässt dieses Netzwerk nicht."
+            "value" : "Ownship sendet die GPS-Position dieses %@ einmal pro Sekunde an deine EFB-App."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ownship recherche votre appareil EFB sur votre Partage de connexion ou réseau Wi-Fi et lui envoie votre position. Votre position ne quitte pas ce réseau."
-          }
-        }
-      }
-    },
-    "Ownship reads this %@'s GNSS position to send it to your EFB app once per second." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ownship lee la posición GNSS de este %@ para enviarla a tu app EFB una vez por segundo."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ownship liest die GNSS-Position dieses %@, um sie einmal pro Sekunde an deine EFB-App zu senden."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ownship lit la position GNSS de cet %@ pour l’envoyer à votre app EFB une fois par seconde."
+            "value" : "Ownship envoie la position GPS de cet %@ à votre app EFB une fois par seconde."
           }
         }
       }
@@ -2493,6 +2889,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ownship envoie la position de cet %@ par Wi-Fi, pas par Bluetooth : elle n’apparaîtra donc pas dans les réglages Bluetooth de votre appareil EFB."
+          }
+        }
+      }
+    },
+    "Ownship stopped sending" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ownship sendet nicht mehr"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ownship ha dejado de enviar"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ownship n’envoie plus"
           }
         }
       }
@@ -2541,50 +2959,6 @@
         }
       }
     },
-    "Paused · %@ is sending" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "En pausa · %@ está enviando"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pausiert · %@ sendet"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "En pause · %@ envoie"
-          }
-        }
-      }
-    },
-    "PAUSED · OTHER DEVICE SENDING" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "EN PAUSA · OTRO DISPOSITIVO ENVÍA"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "PAUSIERT · ANDERES GERÄT SENDET"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "EN PAUSE · UN AUTRE APPAREIL ENVOIE"
-          }
-        }
-      }
-    },
     "Paused, another device is sending position" : {
       "localizations" : {
         "es" : {
@@ -2603,6 +2977,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "En pause, un autre appareil envoie une position"
+          }
+        }
+      }
+    },
+    "Personal Hotspot" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hotspot personal"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Persönlicher Hotspot"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Partage de connexion"
           }
         }
       }
@@ -2717,24 +3113,24 @@
         }
       }
     },
-    "Position comes from this device's GNSS receiver, with no WAAS and no integrity monitoring. It can be wrong without warning." : {
+    "Position can be wrong without warning. %@s have no WAAS or integrity monitoring." : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La posición viene del receptor GNSS de este dispositivo, sin WAAS y sin control de integridad. Puede ser errónea sin previo aviso."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Die Position stammt vom GNSS-Empfänger dieses Geräts, ohne WAAS und ohne Integritätsüberwachung. Sie kann ohne Warnung falsch sein."
+            "value" : "Die Position kann ohne Warnung falsch sein. %@s haben weder WAAS noch Integritätsüberwachung."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La posición puede ser errónea sin previo aviso. Los %@ no tienen WAAS ni control de integridad."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La position provient du récepteur GNSS de cet appareil, sans WAAS ni contrôle d’intégrité. Elle peut être fausse sans avertissement."
+            "value" : "La position peut être fausse sans avertissement. Les %@ n’ont ni WAAS ni contrôle d’intégrité."
           }
         }
       }
@@ -2827,24 +3223,24 @@
         }
       }
     },
-    "Read the Safety Notice" : {
+    "Safety Notice" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Leer el aviso de seguridad"
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sicherheitshinweis lesen"
+            "value" : "Sicherheitshinweis"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aviso de seguridad"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lire l’avertissement de sécurité"
+            "value" : "Consignes de sécurité"
           }
         }
       }
@@ -2959,28 +3355,6 @@
         }
       }
     },
-    "Sending %@ to your EFB app" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enviando %@ a tu app EFB"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ wird an deine EFB-App gesendet"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Envoi de %@ à votre app EFB"
-          }
-        }
-      }
-    },
     "Sending position" : {
       "localizations" : {
         "es" : {
@@ -2999,28 +3373,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Envoi de la position"
-          }
-        }
-      }
-    },
-    "Sending to %@" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enviando a %@"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sendet an %@"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Envoi à %@"
           }
         }
       }
@@ -3047,46 +3399,24 @@
         }
       }
     },
-    "Sends only to the addresses you enter. Use this when Auto cannot reach your EFB device. The address is shown in that device's Wi-Fi settings, under the network it has joined." : {
+    "Sends only to the address you enter, or to several separated by commas. Use this when Auto cannot reach your EFB device. The address is shown in that device's Wi-Fi settings, under the network it has joined." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Envía solo a las direcciones que introduzcas. Úsalo cuando el modo Automático no llegue a tu dispositivo EFB. La dirección aparece en los ajustes de Wi-Fi de ese dispositivo, en la red a la que está conectado."
+            "value" : "Envía solo a la dirección que introduzcas, o a varias separadas por comas. Úsalo cuando el modo Automático no llegue a tu dispositivo EFB. La dirección aparece en los ajustes de Wi-Fi de ese dispositivo, en la red a la que está conectado."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sendet nur an die Adressen, die du eingibst. Verwende das, wenn „Automatisch“ dein EFB-Gerät nicht erreicht. Die Adresse steht in den WLAN-Einstellungen dieses Geräts beim verbundenen Netzwerk."
+            "value" : "Sendet nur an die Adresse, die du eingibst, oder an mehrere, durch Kommas getrennt. Verwende das, wenn „Automatisch“ dein EFB-Gerät nicht erreicht. Die Adresse steht in den WLAN-Einstellungen dieses Geräts beim verbundenen Netzwerk."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "N’envoie qu’aux adresses saisies. À utiliser lorsque le mode Automatique n’atteint pas votre appareil EFB. L’adresse figure dans les réglages Wi-Fi de cet appareil, sous le réseau auquel il est connecté."
-          }
-        }
-      }
-    },
-    "Set Location to Always in iOS Settings so \"Allow Once\" cannot expire during a flight." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pon la ubicación en Siempre en los Ajustes de iOS para que «Permitir una vez» no caduque durante un vuelo."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Stelle den Standort in den iOS-Einstellungen auf „Immer“, damit „Einmal erlauben“ nicht während eines Flugs abläuft."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Réglez la localisation sur Toujours dans les Réglages d’iOS, pour que « Autoriser une fois » ne puisse pas expirer pendant un vol."
+            "value" : "N’envoie qu’à l’adresse saisie, ou à plusieurs séparées par des virgules. À utiliser lorsque le mode Automatique n’atteint pas votre appareil EFB. L’adresse figure dans les réglages Wi-Fi de cet appareil, sous le réseau auquel il est connecté."
           }
         }
       }
@@ -3223,28 +3553,6 @@
         }
       }
     },
-    "Simulating %@, not your real position" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Simulando %@, no tu posición real"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%@ wird simuliert, nicht deine echte Position"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Simulation de %@, pas votre position réelle"
-          }
-        }
-      }
-    },
     "Speed" : {
       "localizations" : {
         "es" : {
@@ -3307,50 +3615,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "DÉMARRER"
-          }
-        }
-      }
-    },
-    "START will send %@, not your real position" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "INICIAR enviará %@, no tu posición real"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "START sendet %@, nicht deine echte Position"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "DÉMARRER enverra %@, pas votre position réelle"
-          }
-        }
-      }
-    },
-    "Status Display" : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Indicador de estado"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Statusanzeige"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Affichage de l’état"
           }
         }
       }
@@ -3465,6 +3729,28 @@
         }
       }
     },
+    "Switch it to enabled." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Actívalo."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Aktiviere es."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activez-le."
+          }
+        }
+      }
+    },
     "Switches with the system's Light and Dark appearance, including Auto at sunset." : {
       "localizations" : {
         "es" : {
@@ -3487,24 +3773,90 @@
         }
       }
     },
-    "System Language" : {
+    "Tap \"%@\"." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Idioma del sistema"
+            "value" : "Toca «%@»."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Systemsprache"
+            "value" : "Tippe auf „%@“."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Langue du système"
+            "value" : "Touchez « %@ »."
+          }
+        }
+      }
+    },
+    "Tap START in Ownship." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Toca INICIAR en Ownship."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tippe in Ownship auf START."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Touchez DÉMARRER dans Ownship."
+          }
+        }
+      }
+    },
+    "Test Indoors With a Simulated Position" : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Drinnen mit simulierter Position testen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Probar en interiores con una posición simulada"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tester en intérieur avec une position simulée"
+          }
+        }
+      }
+    },
+    "Test it outdoors before you fly." : {
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Teste es vor dem Flug im Freien."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pruébalo al aire libre antes de volar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Testez dehors avant de voler."
           }
         }
       }
@@ -3531,24 +3883,68 @@
         }
       }
     },
-    "The first time you tap START, iOS asks whether Ownship may also use your location when you are not using the app. Choose \"Change to Always Allow\", so sending continues while the screen is locked." : {
+    "The first time, open More → Devices in ForeFlight, tap \"%@\" and switch it to enabled." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La primera vez que toques INICIAR, iOS te preguntará si Ownship puede usar tu ubicación también cuando no estés usando la app. Elige «Cambiar a Permitir siempre», para que siga enviando con la pantalla bloqueada."
+            "value" : "La primera vez, abre Más → Dispositivos en ForeFlight, toca «%@» y actívalo."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Beim ersten Tippen auf START fragt iOS, ob Ownship deinen Standort auch verwenden darf, wenn du die App nicht verwendest. Wähle „Zu ‚Immer erlauben‘ wechseln“, damit das Senden bei gesperrtem Bildschirm weiterläuft."
+            "value" : "Öffne beim ersten Mal in ForeFlight „Mehr“ → „Geräte“, tippe auf „%@“ und aktiviere es."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La première fois que vous touchez DÉMARRER, iOS demande si Ownship peut aussi utiliser votre position lorsque vous n’utilisez pas l’app. Choisissez « Toujours autoriser », pour que l’envoi continue écran verrouillé."
+            "value" : "La première fois, ouvrez Plus → Appareils dans ForeFlight, touchez « %@ » et activez-le."
+          }
+        }
+      }
+    },
+    "The last position couldn't be sent to %@. Check the connection to your hotspot or Wi-Fi." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La última posición no se pudo enviar a %@. Comprueba la conexión a tu hotspot o red Wi-Fi."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die letzte Position konnte nicht an %@ gesendet werden. Prüfe die Verbindung zu deinem Hotspot oder WLAN."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La dernière position n’a pas pu être envoyée à %@. Vérifiez la connexion à votre partage de connexion ou au Wi-Fi."
+          }
+        }
+      }
+    },
+    "The tip didn't go through." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La propina no se completó."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Das Trinkgeld wurde nicht gezahlt."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le pourboire n’a pas abouti."
           }
         }
       }
@@ -3619,24 +4015,46 @@
         }
       }
     },
-    "Turn on Personal Hotspot on this %@ and join your EFB device to it. Hotel, corporate and other shared Wi-Fi may block traffic between devices; your hotspot avoids that." : {
+    "Turn on Personal Hotspot on this %@." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Activa el Hotspot personal en este %@ y conecta a él tu dispositivo EFB. Las redes Wi-Fi compartidas, como las de hoteles o empresas, pueden bloquear el tráfico entre dispositivos; tu hotspot lo evita."
+            "value" : "Activa el Hotspot personal en este %@."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Schalte den persönlichen Hotspot auf diesem %@ ein und verbinde dein EFB-Gerät damit. Hotel-, Firmen- und andere geteilte WLANs können den Verkehr zwischen Geräten blockieren; dein Hotspot vermeidet das."
+            "value" : "Schalte den persönlichen Hotspot auf diesem %@ ein."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Activez le Partage de connexion sur cet %@ et connectez-y votre appareil EFB. Les Wi-Fi partagés, comme ceux des hôtels ou des entreprises, peuvent bloquer le trafic entre appareils ; votre partage de connexion évite ce problème."
+            "value" : "Activez le Partage de connexion sur cet %@."
+          }
+        }
+      }
+    },
+    "Turn on Send to All Devices in Settings → Connection." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activa Enviar a todos los dispositivos en Ajustes → Conexión."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Schalte „An alle Geräte senden“ unter „Einstellungen“ → „Verbindung“ ein."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Activez Envoyer à tous les appareils dans Réglages → Connexion."
           }
         }
       }
@@ -3729,68 +4147,90 @@
         }
       }
     },
-    "Waiting for GNSS · %@" : {
+    "Use the ADS‑B receiver or Ownship, not both. Your EFB device can join only one Wi-Fi network at a time." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Esperando GNSS · %@"
+            "value" : "Usa el receptor ADS‑B u Ownship, no ambos. Tu dispositivo EFB solo puede conectarse a una red Wi-Fi a la vez."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Warten auf GNSS · %@"
+            "value" : "Verwende den ADS‑B-Empfänger oder Ownship, nicht beide. Dein EFB-Gerät kann immer nur mit einem WLAN verbunden sein."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "En attente du GNSS · %@"
+            "value" : "Utilisez le récepteur ADS‑B ou Ownship, pas les deux. Votre appareil EFB ne peut se connecter qu’à un seul réseau Wi-Fi à la fois."
           }
         }
       }
     },
-    "When you tap Continue, iOS asks whether Ownship may find and connect to devices on your local network. Choose \"Allow\". Without it, Ownship cannot reach your EFB device." : {
+    "Using an ADS-B Receiver" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Cuando toques Continuar, iOS te preguntará si Ownship puede buscar dispositivos de tu red local y conectarse a ellos. Elige «Permitir». Sin este permiso, Ownship no puede llegar a tu dispositivo EFB."
+            "value" : "Usar un receptor ADS-B"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wenn du auf „Weiter“ tippst, fragt iOS, ob Ownship Geräte in deinem lokalen Netzwerk finden und sich mit ihnen verbinden darf. Wähle „Erlauben“. Ohne diese Erlaubnis kann Ownship dein EFB-Gerät nicht erreichen."
+            "value" : "Mit einem ADS-B-Empfänger"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lorsque vous touchez Continuer, iOS demande si Ownship peut trouver des appareils sur votre réseau local et s’y connecter. Choisissez « Autoriser ». Sans cela, Ownship ne peut pas atteindre votre appareil EFB."
+            "value" : "Avec un récepteur ADS-B"
           }
         }
       }
     },
-    "When you tap Continue, iOS asks whether Ownship may use your location. Choose \"Allow While Using App\"." : {
+    "When iOS asks for your location" : {
       "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cuando toques Continuar, iOS te preguntará si Ownship puede usar tu ubicación. Elige «Permitir al usar la app»."
-          }
-        },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wenn du auf „Weiter“ tippst, fragt iOS, ob Ownship deinen Standort verwenden darf. Wähle „Beim Verwenden der App erlauben“."
+            "value" : "Wenn iOS nach deinem Standort fragt"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cuando iOS pida tu ubicación"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lorsque vous touchez Continuer, iOS demande si Ownship peut utiliser votre position. Choisissez « Autoriser lorsque l’app est active »."
+            "value" : "Quand iOS demande votre position"
+          }
+        }
+      }
+    },
+    "While an ADS‑B receiver with GPS works, your EFB app gets its position from the ADS‑B receiver and you do not need Ownship." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mientras funcione un receptor ADS‑B con GPS, tu app EFB obtiene la posición del receptor ADS‑B y no necesitas Ownship."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Solange ein ADS‑B-Empfänger mit GPS funktioniert, bekommt deine EFB-App die Position vom ADS‑B-Empfänger und du brauchst Ownship nicht."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tant qu’un récepteur ADS‑B avec GPS fonctionne, votre app EFB reçoit sa position du récepteur ADS‑B et vous n’avez pas besoin d’Ownship."
           }
         }
       }
@@ -3813,6 +4253,28 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "App active"
+          }
+        }
+      }
+    },
+    "Wi-Fi and Cellular Data" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wi-Fi y datos móviles"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "WLAN und mobile Daten"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Wi-Fi et données cellulaires"
           }
         }
       }
@@ -3861,6 +4323,28 @@
         }
       }
     },
+    "Your Position" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Tu posición"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Deine Position"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre position"
+          }
+        }
+      }
+    },
     "Your position goes only to devices on your local network, so that your EFB app can use it. It is never sent over the internet, and Ownship keeps no record of it." : {
       "localizations" : {
         "es" : {
@@ -3879,28 +4363,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Votre position n’est envoyée qu’aux appareils de votre réseau local, pour que votre app EFB puisse l’utiliser. Elle n’est jamais envoyée sur Internet, et Ownship n’en garde aucune trace."
-          }
-        }
-      }
-    },
-    "Your position goes only to devices on your local network. It is never sent over the internet, and Ownship keeps no record of it." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tu posición solo va a dispositivos de tu red local. Nunca se envía por internet y Ownship no guarda ningún registro."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Deine Position geht nur an Geräte in deinem lokalen Netzwerk. Sie wird nie über das Internet gesendet, und Ownship speichert sie nicht."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Votre position n’est envoyée qu’aux appareils de votre réseau local. Elle n’est jamais envoyée sur Internet, et Ownship n’en garde aucune trace."
           }
         }
       }
@@ -3967,28 +4429,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Merci."
-          }
-        }
-      }
-    },
-    "The tip didn't go through. You were not charged." : {
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La propina no se completó. No se te ha cobrado nada."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Das Trinkgeld wurde nicht gezahlt. Dir wurde nichts berechnet."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Le pourboire n’a pas abouti. Aucun montant n’a été débité."
           }
         }
       }
@@ -4209,6 +4649,248 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Ouvrir les réglages de connexion"
+          }
+        }
+      }
+    },
+    "CONNECTION LOST · NOT SENDING" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CONEXIÓN PERDIDA · SIN ENVIAR"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "VERBINDUNG VERLOREN · SENDET NICHT"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "CONNEXION PERDUE · PAS D’ENVOI"
+          }
+        }
+      }
+    },
+    "Not sending · Connection lost" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sin enviar · Conexión perdida"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sendet nicht · Verbindung verloren"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pas d’envoi · Connexion perdue"
+          }
+        }
+      }
+    },
+    "Check your hotspot or Wi-Fi" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Revisa el hotspot o el Wi-Fi"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hotspot oder WLAN prüfen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vérifiez le partage de connexion ou le Wi-Fi"
+          }
+        }
+      }
+    },
+    "Alert When Sending Stops" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avisar cuando se detenga el envío"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warnen, wenn das Senden stoppt"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "M’alerter si l’envoi s’arrête"
+          }
+        }
+      }
+    },
+    "The alert needs the Live Activity." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "El aviso necesita la Actividad en vivo."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Warnung braucht die Live-Aktivität."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "L’alerte a besoin de l’Activité en direct."
+          }
+        }
+      }
+    },
+    "Alert Settings" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ajustes del aviso"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warnungseinstellungen"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Réglages de l’alerte"
+          }
+        }
+      }
+    },
+    "Lost the connection to your EFB device. Join it to this %@'s Personal Hotspot again or put both on the same Wi-Fi to resume sending." : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se perdió la conexión con tu dispositivo EFB. Vuelve a conectarlo al Hotspot personal de este %@ o conecta ambos a la misma red Wi-Fi para reanudar el envío."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Verbindung zu deinem EFB-Gerät ist verloren. Verbinde es wieder mit dem persönlichen Hotspot dieses %@ oder bringe beide ins selbe WLAN, um weiterzusenden."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La connexion à votre appareil EFB est perdue. Reconnectez-le au Partage de connexion de cet %@ ou mettez les deux appareils sur le même Wi-Fi pour reprendre l’envoi."
+          }
+        }
+      }
+    },
+    "%@ is sending" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ está enviando"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ sendet"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ envoie"
+          }
+        }
+      }
+    },
+    "%@ found" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Detectado: %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ gefunden"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Détecté : %@"
+          }
+        }
+      }
+    },
+    "to %@" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "a %@"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "an %@"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "vers %@"
+          }
+        }
+      }
+    },
+    "Alerts and Lock Screen" : {
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Avisos y pantalla bloqueada"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Warnungen und Sperrbildschirm"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Alertes et écran verrouillé"
           }
         }
       }

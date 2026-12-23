@@ -15,7 +15,7 @@ nonisolated struct OwnshipActivityAttributes: ActivityAttributes {
         var status: SendStatus
         var deviceCount: Int
         var theme: ThemeID
-        /// The language chosen in the app; nil follows the system.
+        /// The language the app is in, as a language code.
         var language: String?
     }
 }
@@ -37,6 +37,7 @@ extension OwnshipActivityAttributes.ContentState {
         case .simulating: "exclamationmark.triangle.fill"
         case .paused: "pause.circle.fill"
         case .checking, .searching: "magnifyingglass"
+        case .connectionLost: "wifi.slash"
         default: "location.slash.fill"
         }
     }
@@ -53,6 +54,9 @@ extension OwnshipActivityAttributes.ContentState {
     var detail: String {
         if status.isHeld, status != .paused {
             return String(localized: "Open Ownship to fix this", bundle: .strings(language))
+        }
+        if status == .connectionLost {
+            return String(localized: "Check your hotspot or Wi-Fi", bundle: .strings(language))
         }
         return deviceCount == 0
             ? String(localized: "Looking for devices…", bundle: .strings(language))

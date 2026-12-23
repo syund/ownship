@@ -6,32 +6,29 @@
 
 import Foundation
 
-/// The language chosen in Settings → Language, as a language code. Empty follows the system.
-enum LanguageSetting {
-    static let key = "appLanguage"
-}
-
 extension Bundle {
-    /// Where `String(localized:)` looks up text for a language code: that language's table, or
-    /// the main bundle, which follows the system. SwiftUI text follows `\.locale` instead, so
-    /// both are set from the same choice and the language changes without a relaunch.
+    /// The app's text, in the language iOS runs the app in: the one chosen for it in iOS Settings,
+    /// or the iPhone's.
+    static var appStrings: Bundle { main }
+
+    /// The language the app is shown in, as a language code. It is one the app is translated
+    /// into, even when the iPhone's language isn't.
+    static var appLanguage: String { main.preferredLocalizations.first ?? "en" }
+
+    /// Where `String(localized:)` looks up text for a language code. The Live Activity runs in
+    /// the widget extension, so it takes the app's language from its state.
     static func strings(_ code: String?) -> Bundle {
-        guard let code, !code.isEmpty,
-            let path = main.path(forResource: code, ofType: "lproj"),
-            let bundle = Bundle(path: path)
+        guard let code, let path = main.path(forResource: code, ofType: "lproj"), let bundle = Bundle(path: path)
         else { return main }
         return bundle
     }
-
-    /// The language chosen in the app. The widget extension has its own defaults, where this is
-    /// never set, so it reads the language from the Live Activity state instead.
-    static var appStrings: Bundle { strings(UserDefaults.standard.string(forKey: LanguageSetting.key)) }
 }
 
 extension Locale {
-    /// The locale SwiftUI uses for a language code; empty follows the system.
-    static func app(_ code: String?) -> Locale {
-        guard let code, !code.isEmpty else { return .autoupdatingCurrent }
-        return Locale(identifier: code)
-    }
+    /// The locale for a language code; nil follows the system.
+    static func app(_ code: String?) -> Locale { code.map(Locale.init(identifier:)) ?? .autoupdatingCurrent }
+
+    /// The app's language, to put a list or a duration into the app's sentences. `current` is no
+    /// use there: on an iPhone in a language the app lacks, it isn't the language of the sentence.
+    static var appText: Locale { Locale(identifier: Bundle.appLanguage) }
 }

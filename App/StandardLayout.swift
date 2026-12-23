@@ -12,7 +12,7 @@ struct StandardLayout: View {
     @Binding var showSettings: Bool
     @Binding var showLocationPage: Bool
     @Binding var showThemeChoice: Bool
-    let openConnectionSettings: () -> Void
+    let openSettings: (SettingsPage) -> Void
     @Environment(OwnshipModel.self) private var model
     @Environment(\.theme) private var theme
 
@@ -33,7 +33,7 @@ struct StandardLayout: View {
                 ThemeScenery(theme: theme, sending: model.running && !model.status.isHeld).equatable()
                     // Meets the dock edge to edge, under the iPhone Duo's side bar too.
                     .ignoresSafeArea(edges: .horizontal)
-                Notices(openConnectionSettings: openConnectionSettings, showThemeChoice: $showThemeChoice).fixedSize(
+                Notices(openSettings: openSettings, showThemeChoice: $showThemeChoice).fixedSize(
                     horizontal: false, vertical: true)
             }
             .padding(.top, 12)

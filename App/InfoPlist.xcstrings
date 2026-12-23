@@ -56,35 +56,6 @@
         }
       }
     },
-    "NSLocationAlwaysAndWhenInUseUsageDescription" : {
-      "comment" : "Privacy - Location Always and When In Use Usage Description",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ownship keeps sending this device's position to your EFB app while the screen is locked or another app is in front."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ownship sigue enviando la posición de este dispositivo a tu app EFB con la pantalla bloqueada o con otra app en primer plano."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ownship sendet die Position dieses Geräts weiter an deine EFB-App, auch bei gesperrtem Bildschirm oder wenn eine andere App im Vordergrund ist."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ownship continue d’envoyer la position de cet appareil à votre app EFB lorsque l’écran est verrouillé ou qu’une autre app est au premier plan."
-          }
-        }
-      }
-    },
     "NSLocationWhenInUseUsageDescription" : {
       "comment" : "Privacy - Location When In Use Usage Description",
       "localizations" : {

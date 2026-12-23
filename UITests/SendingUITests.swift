@@ -26,29 +26,26 @@ final class SendingUITests: XCTestCase {
         let status = app.staticTexts["status"]
         let destination = app.staticTexts["destination"]
         let banner = app.staticTexts["simulationBanner"]
-        let latitude = app.staticTexts["fix.latitude"]
         XCTAssertTrue(app.waitUntilOnScreen(start), "the main screen opens without onboarding")
         XCTAssertTrue(banner.label.hasPrefix("SIMULATED POSITION"), "the simulated position is labelled before START")
-        XCTAssertEqual(latitude.label, "—")
+        XCTAssertEqual(app.fixValue("latitude"), "—")
 
         start.tap()
         XCTAssertTrue(
-            app.waitUntil(timeout: 10) { destination.label == "Sending to ::1" },
+            poll(within: 10) { destination.label == "to ::1" },
             "sending starts once the check for other senders is done: \(destination.label)")
         XCTAssertEqual(start.label, "STOP")
         XCTAssertEqual(status.label, "SIMULATING", "a simulated position never looks like a real one")
-        XCTAssertTrue(banner.label.contains("Sending KATL"), "the banner says what is being sent: \(banner.label)")
-        XCTAssertNotNil(Double(latitude.label), "the grid shows the simulated latitude: \(latitude.label)")
-        XCTAssertEqual(app.staticTexts["fix.groundspeed"].label, "0 kt", "a simulated position never moves")
-        let packets = app.staticTexts["packets"]
-        XCTAssertTrue(
-            app.waitUntil(timeout: 5) { !packets.label.hasSuffix(" 0 sent") },
-            "packets go out: \(packets.label)")
+        XCTAssertTrue(banner.label.contains("KATL"), "the banner says what is being sent: \(banner.label)")
+        XCTAssertNotNil(
+            Double(app.fixValue("latitude")), "the grid shows the simulated latitude: \(app.fixValue("latitude"))")
+        XCTAssertEqual(app.fixValue("groundspeed"), "0 kt", "a simulated position never moves")
+        XCTAssertFalse(app.staticTexts["lastSent"].exists, "no age while positions go out each second")
 
         start.tap()
         XCTAssertEqual(start.label, "START")
         XCTAssertEqual(status.label, "STOPPED")
-        XCTAssertEqual(destination.label, "Not sending")
-        XCTAssertEqual(latitude.label, "—", "STOP clears the fix")
+        XCTAssertFalse(destination.exists, "no device is named once stopped")
+        XCTAssertEqual(app.fixValue("latitude"), "—", "STOP clears the fix")
     }
 }

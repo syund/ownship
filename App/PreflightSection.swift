@@ -14,8 +14,9 @@ struct PreflightSection: View {
     var body: some View {
         Section {
             PreflightCheck(
-                title: "Location", ok: model.locationIsAlways && !model.preciseLocationOff,
-                detail: locationDetail, fix: openSystemSettings)
+                title: "Location", ok: model.locationAllowed && !model.preciseLocationOff,
+                detail: model.locationAccess,
+                fix: locationFix)
             PreflightCheck(
                 title: "Local Network", ok: !model.localNetworkDenied,
                 detail: model.localNetworkDenied
@@ -40,12 +41,10 @@ struct PreflightSection: View {
         }
     }
 
-    private var locationDetail: String {
-        if model.locationDenied { return String(localized: "Off", bundle: .appStrings) }
-        if model.preciseLocationOff { return String(localized: "Precise Off", bundle: .appStrings) }
-        return model.locationIsAlways
-            ? String(localized: "Always", bundle: .appStrings)
-            : String(localized: "Only While Open", bundle: .appStrings)
+    /// iOS Settings has no Location choice for the app until it has asked, and START asks.
+    private var locationFix: (() -> Void)? {
+        if model.authorization == .notDetermined { return nil }
+        return openSystemSettings
     }
 
     private func openSystemSettings() {

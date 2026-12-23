@@ -43,8 +43,9 @@ the script tests:
   iPhone Duo folded and then unfolded.
 
 `Tools/ui_tests.sh 27.3` runs only the runs for one iOS. Each Xcode goes in
-`/Applications/Xcode_VERSION.app`, where CI keeps it. Location accuracy, hotspot discovery and
-sending to a real EFB app need a device.
+`/Applications/Xcode_VERSION.app`, where CI keeps it. A simulator that is already running is
+someone else's, such as another project's tests, so the script waits until it is shut down.
+Location accuracy, hotspot discovery and sending to a real EFB app need a device.
 
 The iPhone Duo (Xcode 27.3, iOS 27.3): `Tools/ci.sh simulator 27.3 "iPhone Duo"` picks it; the
 iOS 27.2 Duo has the same name and its own runtime, and a plain "iPhone" never picks a Duo. Only a
@@ -58,15 +59,21 @@ as the unfolded Duo) shows `WideLayout`: the numbers on one side of the fold, th
 messages on the other.
 
 - The tests launch the app with `-uiTesting YES`, which only Debug builds read: each launch
-  starts as a fresh install, without animations or a Live Activity.
+  starts as a fresh install, without animations or a Live Activity, and doesn't listen for other
+  senders, since a real one on the Mac's network would pause it.
 - They never tap a system alert, whose buttons differ by iOS version. Location is allowed
   before they run (`Tools/ci.sh grant-location`); iOS ignores the grant until the app is
   installed. To run them in Xcode, run the app once on the simulator, then
-  `xcrun simctl privacy booted grant location-always io.yund.ownship`, then Product > Test.
+  `xcrun simctl privacy booted grant location io.yund.ownship`, then Product > Test.
+- Launching the app is the slowest step, about 6 seconds, so a test covers a whole journey, and
+  the accessibility tests audit each screen they pass instead of launching once per screen.
+- Wait for what the test needs with `poll` or `appears(within:)`, which look at once. XCTest's
+  `waitForExistence` first looks after a full second, and a fixed `sleep` always costs its full
+  length. `Tools/ui_tests.sh` names each run's slowest tests.
 - They find elements by accessibility identifier, since labels change with the language. Give
   a new control an identifier when a test needs it.
-- A simulator running the app holds UDP ports 4000 and 49002, which makes the package's
-  `testListensOnPort4000` fail. The script shuts each simulator down when its tests end.
+- Each row of numbers on the main screen is one element: its label is the row's name and its
+  value the number (`XCUIApplication.fixValue`).
 - A test that hangs fails after 2 minutes, but only while the Mac is awake: the limit doesn't
   count time asleep. A MacBook sleeps with its lid closed and no display attached, even during
   the tests; the script says when that happened, and a test that slept can stall for minutes
@@ -99,8 +106,11 @@ messages on the other.
 
 It writes `OUT/Ownship.app`, its debug symbols, `OUT/manifest.txt` (the SHA-256 of each file)
 and `OUT/source.txt` (the commit, tree, Xcode and macOS it was built from). On the same Xcode
-and macOS builds as CI's runner, it matches the app CI publishes for that commit, and the App
-Store build is CI's app, signed. `Tools/app_manifest.py` says what a manifest leaves out.
+and macOS builds as CI's runner, `Tools/app_manifest.py --compare OUT/Ownship.app CI.app` finds
+it the same app as the one CI publishes for that commit, and the App Store build is CI's app,
+signed. `Tools/app_manifest.py` says what a manifest leaves out. Xcode renders the app icons from
+Icon Composer files during the build, and two renders can come out up to 2 levels apart in some
+pixels, even within one CI build, so `--compare` checks the icons by their pixels.
 
 ## CI
 

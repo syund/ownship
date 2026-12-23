@@ -6,7 +6,7 @@
 
 // Prints the SHA-256 of the stored data of each image with the given names in an Assets.car,
 // one line per image, with the image's name field blanked. Tools/app_manifest.py uses it for the
-// app icon images whose names the asset compiler randomizes. Only stored bytes are read, never
+// app icon images, whose names the asset compiler randomizes. Only stored bytes are read, never
 // rendered. CoreUI, the macOS framework that reads asset catalogs, has no public API for this.
 //
 // Usage: xcrun swift Tools/car_renditions.swift Assets.car NAME...

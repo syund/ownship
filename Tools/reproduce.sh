@@ -14,7 +14,7 @@
 #       main, and the App Store build is CI's app, signed.
 #
 # To check a CI build, run this on its commit, download CI's Ownship.app, and compare the two
-# manifests on this Mac: `Tools/app_manifest.py Ownship.app | diff OUT/manifest.txt -`. The
+# apps on your Mac: `Tools/app_manifest.py --compare OUT/Ownship.app Ownship.app`. The
 # build must run on the macOS build CI's runner image had, which renders the app icons, with the
 # Xcode and XcodeGen versions below; running the workflow in a fork gives that.
 # Tools/app_manifest.py says what a manifest leaves out. Only committed files are built, from a

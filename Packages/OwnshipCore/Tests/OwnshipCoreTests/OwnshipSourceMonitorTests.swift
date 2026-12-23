@@ -21,6 +21,13 @@ struct OwnshipSourceMonitorTests {
         #expect(monitor.activeSource(at: at(OwnshipSourceMonitor.maxAge + 1)) == nil)
     }
 
+    @Test func aSourceHeardBeforeTheClockWasSetBackExpires() {
+        monitor.handle(Frames.ownship, as: .gdl90, from: "192.168.1.1", now: at(600))
+        #expect(monitor.activeSource(at: t0) == nil)
+        monitor.handle(Frames.ownship, as: .gdl90, from: "192.168.1.1", now: at(1))
+        #expect(monitor.activeSource(at: at(1)) != nil, "its next packet counts again")
+    }
+
     @Test func aNameWithoutOwnshipIsNotAConflict() {
         monitor.handle(Frames.id(long: "Sentry"), as: .gdl90, from: "192.168.1.1", now: t0)
         #expect(monitor.activeSource(at: t0) == nil)
@@ -42,7 +49,7 @@ struct OwnshipSourceMonitorTests {
         let sender = try UDPSender()
         // Datagrams can be dropped, so it sends until one arrives, for up to 2 seconds.
         for _ in 0..<20 where monitor.activeSource() == nil {
-            try sender.send(datagram, to: "127.0.0.1", port: port)
+            try sender.send(datagram, to: "127.0.0.1", port: port, over: [])
             try await Task.sleep(for: .milliseconds(100))
         }
         #expect(monitor.activeSource()?.address == "127.0.0.1")

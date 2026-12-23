@@ -10,16 +10,36 @@
 // so each test covers one journey with one launch.
 //
 // The tests never tap a system alert: their buttons differ by iOS version. Location is granted
-// before the tests run (`xcrun simctl privacy ID grant location-always io.yund.ownship`), so
+// before the tests run (`xcrun simctl privacy ID grant location io.yund.ownship`), so
 // onboarding skips its Location page and START asks nothing.
 
 import XCTest
 
+/// Whether `condition` holds within `seconds`. It looks at once, then after 0.2 seconds, then less
+/// and less often, up to once a second. XCTest's own waits first look after a full second, so no
+/// test uses those. Looking more often than this slows a busy Mac.
+@MainActor
+func poll(within seconds: TimeInterval, until condition: () -> Bool) -> Bool {
+    let deadline = Date().addingTimeInterval(seconds)
+    var pause: TimeInterval = 0.2
+    while !condition() {
+        let left = deadline.timeIntervalSinceNow
+        if left <= 0 { return false }
+        RunLoop.current.run(until: Date().addingTimeInterval(min(pause, left)))
+        pause = min(pause * 1.5, 1)
+    }
+    return true
+}
+
+extension XCUIElement {
+    /// Whether the element exists within `seconds`; see `poll`.
+    func appears(within seconds: TimeInterval) -> Bool { poll(within: seconds) { exists } }
+}
+
 extension XCUIApplication {
     /// Onboarding finished, as for someone who has used the app before.
     static let onboarded = [
-        "-acknowledgedSafetyNotice.v1", "YES", "-seenConnectionGuide.v1", "YES",
-        "-askedLocalNetwork.v1", "YES", "-askedLocation.v1", "YES",
+        "-acknowledgedSafetyNotice.v1", "YES", "-askedLocalNetwork.v1", "YES", "-askedLocation.v1", "YES",
     ]
 
     /// Launches Ownship in UI-test mode, in English, as a fresh install. Settings passed as
@@ -48,37 +68,37 @@ extension XCUIApplication {
         #endif
     }
 
+    /// The number on a row of the main screen, such as "0 kt" for "groundspeed". The row reads as
+    /// one element, labelled with its name.
+    func fixValue(_ row: String) -> String { staticTexts["fix.\(row)"].value as? String ?? "" }
+
     /// Scrolls the screen's list up until all of `element` is on screen. Each step drags the list
     /// by half its height and holds before lifting, so the list stops there; a swipe flings it on
     /// and can carry the element past.
     func scroll(to element: XCUIElement) {
         let list = collectionViews.firstMatch
-        XCTAssertTrue(list.waitForExistence(timeout: 5), "the screen shows a list")
-        _ = element.waitForExistence(timeout: 2)
+        // Once the list has rows, one that isn't there is out of sight and won't come by waiting.
+        XCTAssertTrue(list.cells.firstMatch.appears(within: 5), "the screen shows a list")
+        _ = element.appears(within: 0.5)
         drag(list, until: { self.isOnScreen(element) })
         XCTAssertTrue(isOnScreen(element), "\(element) is on screen")
+    }
+
+    /// Scrolls the main screen up until all of `element` is on screen. With large text its middle
+    /// scrolls, between the status and STOP.
+    func scrollMainScreen(to element: XCUIElement) {
+        drag(scrollViews.firstMatch, until: { self.isOnScreen(element) })
+        XCTAssertTrue(isOnScreen(element), "\(element) can be scrolled onto the screen")
     }
 
     /// Scrolls an onboarding page to its end, which enables its button, and taps the button.
     /// The page keeps the button disabled until its last point has been on screen.
     func continuePage(_ id: String) {
-        XCTAssertTrue(staticTexts[id].waitForExistence(timeout: 10), "the \(id) page is on screen")
+        XCTAssertTrue(staticTexts[id].appears(within: 10), "the \(id) page is on screen")
         let button = buttons["\(id).button"]
         drag(scrollViews.firstMatch, until: { button.isEnabled })
         XCTAssertTrue(button.isEnabled, "scrolling to the end of \(id) enables its button")
         button.tap()
-    }
-
-    /// Opens one of the app's own pages from Settings and closes it again.
-    func openAndClose(_ page: String) {
-        let row = buttons["settings.\(page)"]
-        scroll(to: row)
-        row.tap()
-        XCTAssertTrue(staticTexts[page].waitForExistence(timeout: 5), "\(page) opens from Settings")
-        let close = buttons["\(page).button"]
-        XCTAssertTrue(close.isEnabled, "\(page) closes at any time when opened from Settings")
-        close.tap()
-        XCTAssertTrue(waitUntil { !self.staticTexts[page].exists }, "\(page) closes")
     }
 
     /// Goes back from a page pushed in Settings. iOS 26 and later name the back button BackButton;
@@ -87,7 +107,7 @@ extension XCUIApplication {
     func goBack() {
         let named = buttons["BackButton"]
         let inBar = navigationBars.buttons.firstMatch
-        if !waitUntil(timeout: 3, { named.exists || inBar.exists }) { revealBars(named) }
+        if !poll(within: 3, until: { named.exists || inBar.exists }) { revealBars(named) }
         (named.exists ? named : inBar).tap()
     }
 
@@ -103,9 +123,9 @@ extension XCUIApplication {
     /// Waits a moment first, since a page that is still moving shows its bar a little later.
     private func revealBars(_ element: XCUIElement) {
         var steps = 0
-        while !element.waitForExistence(timeout: 2), steps < 10 {
+        while !element.appears(within: 2), steps < 10 {
             let list = collectionViews.firstMatch
-            guard list.waitForExistence(timeout: 2) else { return }
+            guard list.appears(within: 2) else { return }
             let start = list.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.25))
             let end = list.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.75))
             start.press(forDuration: 0.05, thenDragTo: end, withVelocity: .default, thenHoldForDuration: 0.2)
@@ -133,16 +153,6 @@ extension XCUIApplication {
 
     /// Waits up to `timeout` seconds for all of `element` to be on screen.
     func waitUntilOnScreen(_ element: XCUIElement, timeout: TimeInterval = 3) -> Bool {
-        waitUntil(timeout: timeout) { self.isOnScreen(element) }
-    }
-
-    /// Waits up to `timeout` seconds for `condition` to hold.
-    func waitUntil(timeout: TimeInterval = 5, _ condition: () -> Bool) -> Bool {
-        let deadline = Date().addingTimeInterval(timeout)
-        while !condition() {
-            if Date() > deadline { return false }
-            RunLoop.current.run(until: Date().addingTimeInterval(0.2))
-        }
-        return true
+        poll(within: timeout) { isOnScreen(element) }
     }
 }

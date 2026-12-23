@@ -10,7 +10,7 @@ import SwiftUI
 struct SettingsRow: View {
     let title: LocalizedStringKey
     let symbol: String
-    let summary: String
+    var summary: String?
     @Environment(\.dynamicTypeSize) private var typeSize
     @Environment(\.theme) private var theme
 
@@ -20,12 +20,12 @@ struct SettingsRow: View {
         if typeSize.isAccessibilitySize {
             VStack(alignment: .leading, spacing: 4) {
                 Text(title)
-                Text(summary).foregroundStyle(theme.secondaryText)
+                if let summary { Text(summary).foregroundStyle(theme.secondaryText) }
             }
             .accessibilityElement(children: .combine)
         } else {
             LabeledContent {
-                Text(summary).lineLimit(1)
+                if let summary { Text(summary).lineLimit(1) }
             } label: {
                 Label(title, systemImage: symbol)
             }

@@ -18,6 +18,8 @@ public enum LengthUnit: String, CaseIterable, Identifiable, Sendable {
     }
 
     public func format(meters v: Double) -> String {
-        String(format: "%.0f %@", convert(meters: v), label)
+        let number = String(format: "%.0f", convert(meters: v))
+        // Just below sea level rounds to "-0".
+        return "\(number == "-0" ? "0" : number) \(label)"
     }
 }

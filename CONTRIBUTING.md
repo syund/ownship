@@ -68,7 +68,7 @@ These are not style preferences. A change that breaks one will not be merged.
 ## Translations
 
 Ownship is in English, Spanish, German and French. It follows the iPhone's language unless
-the user picks one under Settings → Language, which takes effect at once. Every string a user
+the user picks another for it in iOS Settings → Apps → Ownship → Language. Every string a user
 sees, including the permission prompts and the Live Activity, is in one of two string
 catalogs:
 
@@ -93,8 +93,8 @@ strong as the English.
   `.navigationTitle("…")`); SwiftUI looks it up in the catalog.
 - A `String` that is built in code and shown later, such as a status line, is created with
   `String(localized: "…", bundle: .appStrings)`, or `bundle: .strings(language)` in code the
-  Live Activity runs, which gets the language from its state. Without the bundle, the text
-  ignores Settings → Language. A `String` variable passed to `Text` is shown as it is, never
+  Live Activity runs, which gets the language from its state. Without the bundle, the
+  Live Activity can show another language than the app. A `String` variable passed to `Text` is shown as it is, never
   translated.
 - A view that takes a label from its caller declares it `LocalizedStringKey`, not `String`.
 - Interpolate values into the sentence (`"Sending to \(name)"`) instead of joining pieces, so
@@ -108,8 +108,7 @@ strong as the English.
 Building in Xcode adds new strings to the catalog. `xcodebuild` does not, so after changing
 text from the command line, run `Tools/check_translations.sh`: it collects the strings from
 the code the way Xcode does and fails while any language lacks one, or while a
-`String(localized:)` has no bundle. A new language also needs a case in `AppLanguage`
-(`App/AppLanguage.swift`) to appear under Settings → Language.
+`String(localized:)` has no bundle.
 
 ## Code style
 

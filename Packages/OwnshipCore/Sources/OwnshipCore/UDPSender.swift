@@ -55,7 +55,7 @@ public final class UDPSender {
         "ff02::1%\(interface)"
     }
 
-    /// True for IPv4 or IPv6 literals, including scoped ones like `fe80::1%en0`.
+    /// True for whole IPv4 or IPv6 addresses, including scoped ones like `fe80::1%en0`.
     public static func isNumericHost(_ host: String) -> Bool {
         var res: UnsafeMutablePointer<addrinfo>?
         guard resolve(host, port: foreFlightPort, into: &res) else { return false }
@@ -72,8 +72,10 @@ public final class UDPSender {
         // Only IPv6 addresses take an interface scope. A discovered IPv4 host can still carry
         // one ("10.0.0.5%en0"), which getaddrinfo rejects.
         var host = host
-        if let percent = host.firstIndex(of: "%"), !host[..<percent].contains(":") {
-            host = String(host[..<percent])
+        if !host.contains(":") {
+            host = String(host.prefix { $0 != "%" })
+            // getaddrinfo fills in a partial address, so "172.20.102" would send to 172.20.0.102.
+            guard IPv4.parse(host) != nil else { return false }
         }
         var hints = addrinfo()
         hints.ai_flags = AI_NUMERICHOST
@@ -81,7 +83,14 @@ public final class UDPSender {
         return getaddrinfo(host, String(port), &hints, &res) == 0 && res != nil
     }
 
-    public func send(_ text: String, to host: String, port: UInt16 = UDPSender.foreFlightPort) throws {
+    /// Sends over the hotspot or Wi-Fi only. Left to itself, the system sends a packet for an
+    /// address on no local network over cellular, and reports success.
+    ///
+    /// - Parameter interfaces: The interfaces that are up. With no hotspot or Wi-Fi among them,
+    ///   only this device itself can be reached.
+    public func send(
+        _ text: String, to host: String, port: UInt16 = UDPSender.foreFlightPort, over interfaces: [InterfaceAddress]
+    ) throws {
         var res: UnsafeMutablePointer<addrinfo>?
         guard Self.resolve(host, port: port, into: &res), let info = res?.pointee else {
             throw UDPError.invalidAddress(host)
@@ -90,7 +99,40 @@ public final class UDPSender {
 
         let bytes = Array(text.utf8)
         let fd = info.ai_family == AF_INET6 ? fd6 : fd4
+        try bind(fd, toInterfaceReaching: info, from: interfaces)
         let sent = sendto(fd, bytes, bytes.count, 0, info.ai_addr, info.ai_addrlen)
         guard sent == bytes.count else { throw UDPError.send(errno) }
+    }
+
+    /// Ties the socket to the interface the next packet must leave by, so no other one can carry it.
+    private func bind(_ fd: Int32, toInterfaceReaching info: addrinfo, from interfaces: [InterfaceAddress]) throws {
+        let link: InterfaceAddress?
+        let isLoopback: Bool
+        // The address already names its interface.
+        var isScoped = false
+        if info.ai_family == AF_INET6 {
+            let address = info.ai_addr.withMemoryRebound(to: sockaddr_in6.self, capacity: 1) { $0.pointee }
+            link = IPv4.preferredInterface(from: interfaces)
+            isLoopback = withUnsafeBytes(of: address.sin6_addr) {
+                $0.elementsEqual([UInt8](repeating: 0, count: 15) + [1])
+            }
+            isScoped = address.sin6_scope_id != 0
+        } else {
+            let address = info.ai_addr.withMemoryRebound(to: sockaddr_in.self, capacity: 1) {
+                UInt32(bigEndian: $0.pointee.sin_addr.s_addr)
+            }
+            link = IPv4.interface(reaching: address, from: interfaces)
+            isLoopback = address >> 24 == 127
+        }
+        // 0 leaves the choice to the system.
+        var index: UInt32 = 0
+        if !isLoopback, !isScoped {
+            index = link.map { if_nametoindex($0.name) } ?? 0
+            guard index != 0 else { throw UDPError.send(ENETUNREACH) }
+        }
+        let (level, option) = info.ai_family == AF_INET6 ? (IPPROTO_IPV6, IPV6_BOUND_IF) : (IPPROTO_IP, IP_BOUND_IF)
+        guard setsockopt(fd, level, option, &index, socklen_t(MemoryLayout<UInt32>.size)) == 0 else {
+            throw UDPError.send(errno)
+        }
     }
 }

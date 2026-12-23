@@ -26,12 +26,12 @@ struct StoredSettingsTests {
         #expect(model.simulating == false)
         #expect(model.simulatedLocationID == "KATL")
         #expect(model.coordinateFormat == .decimalDegrees)
-        #expect(model.language == .system)
         #expect(model.appearanceMode == .single)
         #expect(model.themeID == .goldenHour)
         #expect(model.dayThemeID == .aluminum)
         #expect(model.nightThemeID == .blackbird)
         #expect(model.liveActivityEnabled == true)
+        #expect(model.stoppedAlertEnabled == true)
     }
 
     @Test func savedSettingsAreReadBack() {
@@ -39,8 +39,9 @@ struct StoredSettingsTests {
             "destinationMode": "manual", "unicastIP": "::1", "multicast": true, "deviceName": "Left seat",
             "speedUnit": "kph", "lengthUnit": "meters", "simulating": true, "simulatedLocationID": "custom",
             "coordinateFormat": "mgrs", "customLat": 12.5, "customLon": -45.25, "customAltMeters": 300.0,
-            "appLanguage": "de", "appearanceMode": "system", "theme": "sectional", "dayTheme": "goldenHour",
+            "appearanceMode": "system", "theme": "sectional", "dayTheme": "goldenHour",
             "nightTheme": "flightCenter", "liveActivityEnabled": false,
+            "stoppedAlertEnabled": false,
         ]
         scratch.defaults.setValuesForKeys(saved)
         let model = OwnshipModel(defaults: scratch.defaults)
@@ -56,12 +57,12 @@ struct StoredSettingsTests {
         #expect(model.customLatitude == 12.5)
         #expect(model.customLongitude == -45.25)
         #expect(model.customAltitudeMeters == 300)
-        #expect(model.language == .german)
         #expect(model.appearanceMode == .system)
         #expect(model.themeID == .sectional)
         #expect(model.dayThemeID == .goldenHour)
         #expect(model.nightThemeID == .flightCenter)
         #expect(model.liveActivityEnabled == false)
+        #expect(model.stoppedAlertEnabled == false)
     }
 
     /// Launch arguments such as `-simulating YES` arrive as text.
@@ -79,14 +80,11 @@ struct StoredSettingsTests {
         model.lengthUnit = .meters
         model.customLatitude = 1.5
         model.themeID = .blackbird
-        model.language = .french
         #expect(scratch.stored("destinationMode") as? String == "manual")
         #expect(scratch.stored("multicast") as? Bool == true)
         #expect(scratch.stored("lengthUnit") as? String == "meters")
         #expect(scratch.stored("customLat") as? Double == 1.5)
         #expect(scratch.stored("theme") as? String == "blackbird")
-        #expect(scratch.stored("appLanguage") as? String == "fr")
-        #expect(scratch.stored("AppleLanguages") as? [String] == ["fr"], "iOS shows its prompts in the same language")
     }
 
     @Test func choosingCustomStartsFromTheSelectedAirport() throws {

@@ -32,10 +32,14 @@ struct DestinationsTests {
         #expect(d.deviceCount == 1)
     }
 
-    /// iOS may not have reported the hotspot yet; its broadcast address is always the same.
-    @Test func autoBroadcastsOnTheUsualHotspotAddressWithoutALink() {
-        let d = Destinations(mode: .auto, unicastIP: "", multicast: false, link: nil, discovered: [:])
-        #expect(d.hosts == [IPv4.hotspotDefaultBroadcast])
+    /// Bonjour can still list a device for a while after the hotspot or Wi-Fi is gone.
+    @Test func autoSendsNowhereWithoutALink() {
+        let d = Destinations(
+            mode: .auto, unicastIP: "", multicast: true, link: nil,
+            discovered: ["iPad": "172.20.10.2", "iPhone": "fe80::1%bridge100"])
+        #expect(d.hosts == [])
+        #expect(d.hasReceiver == false)
+        #expect(d.deviceCount == 0)
     }
 
     @Test func aDeviceWithoutAScopeCountsAsOnTheLink() {
@@ -66,7 +70,19 @@ struct DestinationsTests {
         #expect(d.deviceCount == expected.count)
     }
 
-    @Test(arguments: ["", "ipad.local", "172.20.10.2, ipad.local"])
+    /// The broadcast has no route until a device joins, so only a device found is reported.
+    @Test func aRefusedPacketIsReportedByDeviceNotByBroadcast() {
+        let d = auto(multicast: true, discovered: found)
+        #expect(d.receivers(among: ["172.20.10.15", "ff02::1%bridge100"]).isEmpty)
+        #expect(d.receivers(among: ["172.20.10.15", "fe80::1%bridge100"]) == ["iPad"])
+    }
+
+    @Test func aRefusedTypedAddressIsReportedByNameWhenTheDeviceIsKnown() {
+        let d = manual("172.20.10.2, fe80::2%en5")
+        #expect(d.receivers(among: ["172.20.10.2", "fe80::2%en5"]) == ["172.20.10.2", "Mac"])
+    }
+
+    @Test(arguments: ["", "ipad.local", "172.20.10.2, ipad.local", "172.20.102"])
     func manualRefusesAnythingButNumericAddresses(_ typed: String) {
         let d = manual(typed)
         #expect(d.hosts == nil)

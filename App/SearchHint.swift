@@ -20,6 +20,9 @@ struct SearchHint: View {
                     : "No EFB device found yet. Join it to this \(UIDevice.current.model)'s Personal Hotspot. Still not found, or is your EFB device not an iPad or iPhone? Turn on Send to All Devices in Settings → Connection."
             )
             .font(theme.label(.footnote)).foregroundStyle(theme.text).multilineTextAlignment(.center)
+            Text("If this \(UIDevice.current.model) is on your ADS‑B receiver's Wi-Fi, leave that network first.")
+                .font(theme.label(.footnote)).foregroundStyle(theme.text).multilineTextAlignment(.center)
+                .padding(.top, 6)
             Button("Open Connection Settings", action: openConnectionSettings)
                 .buttonStyle(.notice)
                 .font(theme.label(.callout, weight: .bold)).foregroundStyle(theme.accent)

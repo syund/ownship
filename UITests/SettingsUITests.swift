@@ -20,7 +20,6 @@ final class SettingsUITests: XCTestCase {
             XCUIApplication.onboarded + ["-simulating", "YES", "-simulatedLocationID", "KATL"])
         let start = app.buttons["startStop"]
         let settings = app.buttons["settings"]
-        let done = app.buttons["settings.done"]
         XCTAssertTrue(app.waitUntilOnScreen(start))
 
         // Connection, set before START so nothing is sent to the network the simulator is on.
@@ -31,13 +30,13 @@ final class SettingsUITests: XCTestCase {
         app.tapBarButton("settings.done")
         start.tap()
         XCTAssertTrue(
-            app.waitUntil { app.staticTexts["status"].label == "INVALID ADDRESS · NOT SENDING" },
+            poll(within: 5) { app.staticTexts["status"].label == "INVALID ADDRESS · NOT SENDING" },
             "without an address, the status says why nothing is sent: \(app.staticTexts["status"].label)")
         start.tap()
         settings.tap()
         app.buttons["settings.connection"].tap()
         let addresses = app.textFields["connection.addresses"]
-        XCTAssertTrue(addresses.waitForExistence(timeout: 3), "Manual IP shows the address field")
+        XCTAssertTrue(addresses.appears(within: 3), "Manual IP shows the address field")
         addresses.tap()
         addresses.typeText("::1")
         app.goBack()
@@ -45,7 +44,7 @@ final class SettingsUITests: XCTestCase {
         app.tapBarButton("settings.done")
         settings.tap()
         app.buttons["settings.connection"].tap()
-        XCTAssertTrue(app.buttons["connection.mode.manual"].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.buttons["connection.mode.manual"].appears(within: 3))
         XCTAssertTrue(app.buttons["connection.mode.manual"].isSelected, "Manual IP is kept")
         XCTAssertEqual(app.textFields["connection.addresses"].value as? String, "::1", "the address is kept")
         app.goBack()
@@ -53,7 +52,7 @@ final class SettingsUITests: XCTestCase {
 
         start.tap()
         XCTAssertTrue(
-            app.waitUntil(timeout: 10) { app.staticTexts["destination"].label == "Sending to ::1" },
+            poll(within: 10) { app.staticTexts["destination"].label == "to ::1" },
             "START sends to the address entered in Settings")
 
         // Units and position format. The menu items are named by units and format names, which are
@@ -68,20 +67,20 @@ final class SettingsUITests: XCTestCase {
         XCTAssertTrue(app.buttons["settings.display"].label.hasSuffix("km/h · m"))
         app.tapBarButton("settings.done")
         let position = app.staticTexts["fix.position"]
-        XCTAssertTrue(position.waitForExistence(timeout: 3), "MGRS shows one position row")
+        XCTAssertTrue(position.appears(within: 3), "MGRS shows one position row")
         XCTAssertFalse(app.staticTexts["fix.latitude"].exists, "MGRS replaces latitude and longitude")
         XCTAssertNotNil(
-            position.label.range(of: #"^\d{1,2}[C-X] [A-Z]{2} \d+ \d+$"#, options: .regularExpression),
-            "the position is shown in MGRS: \(position.label)")
-        XCTAssertEqual(app.staticTexts["fix.groundspeed"].label, "0 km/h")
-        XCTAssertTrue(app.staticTexts["fix.altitude"].label.hasSuffix(" m"), app.staticTexts["fix.altitude"].label)
+            app.fixValue("position").range(of: #"^\d{1,2}[C-X] [A-Z]{2} \d+ \d+$"#, options: .regularExpression),
+            "the position is shown in MGRS: \(app.fixValue("position"))")
+        XCTAssertEqual(app.fixValue("groundspeed"), "0 km/h")
+        XCTAssertTrue(app.fixValue("altitude").hasSuffix(" m"), app.fixValue("altitude"))
 
         // Theme.
         settings.tap()
         app.buttons["settings.appearance"].tap()
         app.buttons["appearance.theme"].tap()
         let blackbird = app.buttons["theme.blackbird"]
-        XCTAssertTrue(blackbird.waitForExistence(timeout: 3))
+        XCTAssertTrue(blackbird.appears(within: 3))
         XCTAssertTrue(app.buttons["theme.goldenHour"].isSelected, "Golden Hour is the default theme")
         blackbird.tap()
         XCTAssertTrue(blackbird.isSelected)
@@ -91,24 +90,21 @@ final class SettingsUITests: XCTestCase {
         app.goBack()
         XCTAssertTrue(app.buttons["settings.appearance"].label.hasSuffix("Blackbird"))
 
-        // Language. Choosing one goes back to Settings, in that language.
-        app.scroll(to: app.buttons["settings.language"])
-        app.buttons["settings.language"].tap()
-        let spanish = app.buttons["language.es"]
-        XCTAssertTrue(spanish.waitForExistence(timeout: 3), "the Language page lists Spanish")
-        spanish.tap()
-        XCTAssertTrue(app.navigationBars["Ajustes"].waitForExistence(timeout: 3), "Settings is now in Spanish")
-        XCTAssertEqual(done.label, "OK")
-        app.tapBarButton("settings.done")
-        XCTAssertEqual(start.label, "DETENER", "the main screen is in Spanish")
-        XCTAssertEqual(app.staticTexts["status"].label, "SIMULANDO")
+        // Language. It is chosen in iOS Settings, which comes last because the app is left behind.
+        let change = app.buttons["settings.changeLanguage"]
+        app.scroll(to: change)
+        change.tap()
+        let iOSSettings = XCUIApplication(bundleIdentifier: "com.apple.Preferences")
+        XCTAssertTrue(
+            poll(within: 10) { iOSSettings.state == .runningForeground }, "the button opens iOS Settings")
+        iOSSettings.terminate()
     }
 
     /// Opens a menu picker and chooses an item.
     private func choose(_ item: String, in picker: XCUIElement, _ app: XCUIApplication) {
         picker.tap()
         let button = app.buttons[item]
-        XCTAssertTrue(button.waitForExistence(timeout: 3), "the menu offers \(item)")
+        XCTAssertTrue(button.appears(within: 3), "the menu offers \(item)")
         button.tap()
         XCTAssertTrue(picker.label.hasSuffix(item), "\(picker.label) shows \(item)")
     }

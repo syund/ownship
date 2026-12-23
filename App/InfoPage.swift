@@ -7,49 +7,32 @@
 import SwiftUI
 
 /// The full-screen layout shared by onboarding and the notices reopened from Settings: a
-/// title, a list of points, and one button at the bottom.
-/// During onboarding the button stays disabled until the last point has been on screen,
+/// title, the page's content, and one button at the bottom.
+/// During onboarding the button stays disabled until the end of the content has been on screen,
 /// because nothing else shows that a long page scrolls. From Settings it never waits.
-struct InfoPage: View {
+struct InfoPage<Content: View>: View {
     /// Names the page's title and button for the UI tests.
     let id: String
     var symbol: String?
     var symbolColor: Color?
     let title: LocalizedStringKey
-    /// SF Symbol name and text.
-    let points: [(String, LocalizedStringKey)]
-    /// The button that moves onboarding on. Nil when reviewing from Settings: the page then
-    /// shows Close and cannot be swiped away by accident during onboarding.
+    /// The button that moves onboarding on. Nil in Settings, where the page is one of the
+    /// others: its title is in the navigation bar, beside Back.
     var action: (title: LocalizedStringKey, run: () -> Void)?
+    @ViewBuilder let content: Content
     @Environment(\.theme) private var theme
-    @Environment(\.dismiss) private var dismiss
     @State private var readToEnd = false
+    @Environment(\.dynamicTypeSize) private var typeSize
     @ScaledMetric(relativeTo: .largeTitle) private var symbolSize = 44.0
-
-    private var waitingForScroll: Bool { action != nil && !readToEnd }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
-                    if let symbol {
-                        Image(systemName: symbol)
-                            .font(.system(size: symbolSize)).foregroundStyle(symbolColor ?? theme.accent)
-                            .accessibilityHidden(true)
-                    }
-                    Text(title)
-                        .font(theme.label(.largeTitle, weight: .bold)).foregroundStyle(theme.text)
-                        .accessibilityIdentifier(id)
-                    ForEach(points.indices, id: \.self) { index in
-                        let (symbol, text) = points[index]
-                        HStack(alignment: .top, spacing: 14) {
-                            Image(systemName: symbol).font(.title3).foregroundStyle(theme.accent).frame(width: 28)
-                                .accessibilityHidden(true)
-                            Text(text).font(theme.label(.body)).foregroundStyle(theme.text)
-                                .fixedSize(horizontal: false, vertical: true)
-                        }
-                    }
+                    header
+                    content
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.top, 24)
                 // Inside the scroll view, so its indicator sits at the screen edge, clear of the text.
                 .padding(.horizontal, 24)
@@ -60,24 +43,54 @@ struct InfoPage: View {
             } action: { _, atEnd in
                 if atEnd { readToEnd = true }
             }
-            Button(action: runAction) {
-                HStack {
-                    if waitingForScroll { Image(systemName: "arrow.down") }
-                    Text(waitingForScroll ? "Scroll to the End to Continue" : action?.title ?? "Close")
+            if let action {
+                Button(action: action.run) {
+                    HStack {
+                        if !readToEnd { Image(systemName: "arrow.down") }
+                        Text(readToEnd ? action.title : "Scroll to the End to Continue")
+                    }
                 }
+                .buttonStyle(PageButtonStyle())
+                .disabled(!readToEnd)
+                .accessibilityIdentifier("\(id).button")
+                .padding(.horizontal, 24)
             }
-            .buttonStyle(PageButtonStyle())
-            .disabled(waitingForScroll)
-            .accessibilityIdentifier("\(id).button")
-            .padding(.horizontal, 24)
         }
-        .padding(.bottom, 24)
+        .padding(.bottom, action == nil ? 0 : 24)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
         .background { ThemeBackdrop(theme: theme) }
         .interactiveDismissDisabled(action != nil)
+        .navigationTitle(title)
     }
 
-    private func runAction() {
-        if let action { action.run() } else { dismiss() }
+    /// Centered, except at the accessibility text sizes, where a title runs to several lines.
+    private var header: some View {
+        let largeText = typeSize.isAccessibilitySize
+        return VStack(alignment: largeText ? .leading : .center, spacing: 16) {
+            if let symbol {
+                Image(systemName: symbol)
+                    .font(.system(size: symbolSize)).foregroundStyle(symbolColor ?? theme.accent)
+                    .accessibilityHidden(true)
+            }
+            if action != nil {
+                Text(title)
+                    .font(theme.label(.largeTitle, weight: .bold)).foregroundStyle(theme.text)
+                    .multilineTextAlignment(largeText ? .leading : .center)
+                    .accessibilityIdentifier(id)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: largeText ? .leading : .center)
+    }
+}
+
+extension InfoPage where Content == InfoPoints {
+    /// A page that is only a list of points.
+    init(
+        id: String, symbol: String? = nil, symbolColor: Color? = nil, title: LocalizedStringKey,
+        points: [(String, LocalizedStringKey)], action: (title: LocalizedStringKey, run: () -> Void)? = nil
+    ) {
+        self.init(id: id, symbol: symbol, symbolColor: symbolColor, title: title, action: action) {
+            InfoPoints(points: points)
+        }
     }
 }

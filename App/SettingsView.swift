@@ -14,7 +14,6 @@ struct SettingsView: View {
     @Environment(OwnshipModel.self) private var model
     @Environment(\.dismiss) private var dismiss
     @Environment(\.theme) private var theme
-    @State private var notice: AboutNotice?
     @State private var tips = TipStore()
 
     var body: some View {
@@ -38,19 +37,12 @@ struct SettingsView: View {
                         SettingsRow(title: "Appearance", symbol: "paintpalette", summary: appearanceSummary)
                     }
                     .accessibilityIdentifier("settings.appearance")
-                    NavigationLink(value: SettingsPage.language) {
-                        SettingsRow(title: "Language", symbol: "globe", summary: model.language.label)
-                    }
-                    .accessibilityIdentifier("settings.language")
                     NavigationLink(value: SettingsPage.background) {
-                        SettingsRow(
-                            title: "Background and Status", symbol: "lock.iphone",
-                            summary: model.locationIsAlways
-                                ? String(localized: "Always", bundle: .appStrings)
-                                : String(localized: "While Using", bundle: .appStrings))
+                        SettingsRow(title: "Alerts and Lock Screen", symbol: "lock.iphone")
                     }
                     .accessibilityIdentifier("settings.background")
                 }
+                LanguageSection()
                 Section {
                     NavigationLink(value: SettingsPage.simulation) {
                         SettingsRow(
@@ -66,11 +58,11 @@ struct SettingsView: View {
                 Section {
                     Label("Supplemental use only. Not for navigation.", systemImage: "exclamationmark.triangle.fill")
                         .font(.callout.bold()).foregroundStyle(theme.text)
-                    Button("Read the Safety Notice", action: showSafetyNotice)
+                    NavigationLink("Safety Notice", value: SettingsPage.safety)
                         .accessibilityIdentifier("settings.safetyNotice")
-                    Button("How Ownship Works", action: showConnectionGuide)
+                    NavigationLink("How Ownship Works", value: SettingsPage.guide)
                         .accessibilityIdentifier("settings.connectionGuide")
-                    Button("How Your Data Is Used", action: showPrivacyNotice)
+                    NavigationLink("How Your Data Is Used", value: SettingsPage.privacy)
                         .accessibilityIdentifier("settings.privacyNotice")
                     if !tips.products.isEmpty { TipJarRows(store: tips) }
                 } header: {
@@ -83,25 +75,20 @@ struct SettingsView: View {
                 case .connection: ConnectionSettings()
                 case .display: DisplaySettings()
                 case .appearance: AppearanceSettings()
-                case .language: LanguageList(selection: $model.language)
                 case .background: BackgroundSettings()
                 case .simulation: SimulationSettings(displayFormat: model.coordinateFormat)
+                case .guide: ConnectionGuide()
+                case .notInForeFlight: NotInForeFlightHelp()
+                case .adsbReceiver: ADSBReceiverHelp()
+                case .safety: SafetyNotice(onAcknowledge: nil)
+                case .privacy: PrivacyNotice()
                 case .theme: ThemeList(title: "Theme", selection: $model.themeID)
                 case .dayTheme: ThemeList(title: "Day Theme", selection: $model.dayThemeID)
                 case .nightTheme: ThemeList(title: "Night Theme", selection: $model.nightThemeID)
                 }
             }
-            .sheet(item: $notice) { notice in
-                switch notice {
-                case .safety: SafetyNotice(onAcknowledge: nil).themed(theme)
-                case .guide: ConnectionGuide(onContinue: nil).themed(theme)
-                case .privacy: PrivacyNotice().themed(theme)
-                }
-            }
             .task { await tips.load() }
-            // A String, not a LocalizedStringKey: the key stays the same when the language changes
-            // in Settings, so the navigation bar would keep the old language until Settings reopens.
-            .navigationTitle(String(localized: "Settings", bundle: .appStrings))
+            .navigationTitle("Settings")
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
                     Button("Done", action: close).accessibilityIdentifier("settings.done")
@@ -117,7 +104,4 @@ struct SettingsView: View {
     }
 
     private func close() { dismiss() }
-    private func showSafetyNotice() { notice = .safety }
-    private func showConnectionGuide() { notice = .guide }
-    private func showPrivacyNotice() { notice = .privacy }
 }

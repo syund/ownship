@@ -10,46 +10,16 @@ import SwiftUI
 struct ThemeChoiceButton: View {
     let id: ThemeID
     @Environment(OwnshipModel.self) private var model
-    @Environment(\.theme) private var theme
-    @Environment(\.dynamicTypeSize) private var typeSize
 
     private var selected: Bool { model.appearanceMode == .single && model.themeID == id }
 
     var body: some View {
         Button(action: choose) {
-            // At the accessibility text sizes the name goes beside the icon, one theme per row,
-            // so it is never broken mid-word.
-            if typeSize.isAccessibilitySize {
-                HStack(spacing: 16) {
-                    icon
-                    name.multilineTextAlignment(.leading)
-                }
-                .frame(maxWidth: .infinity, alignment: .leading)
-            } else {
-                VStack(spacing: 8) {
-                    icon
-                    name.multilineTextAlignment(.center)
-                }
-            }
+            ThemeIconLabel(id: id, isSelected: selected)
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(selected ? .isSelected : [])
         .accessibilityIdentifier("theme.\(id.rawValue)")
-    }
-
-    private var icon: some View {
-        Image(decorative: id.iconPreviewAsset).resizable().frame(width: 72, height: 72)
-            .clipShape(.rect(cornerRadius: 16))
-            .padding(4)
-            .overlay {
-                RoundedRectangle(cornerRadius: 19).stroke(theme.accent, lineWidth: selected ? 3 : 0)
-            }
-    }
-
-    private var name: some View {
-        Text(id.theme.name)
-            .font(theme.label(.footnote, weight: selected ? .bold : .regular))
-            .foregroundStyle(theme.text)
     }
 
     private func choose() {

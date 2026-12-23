@@ -49,12 +49,27 @@ struct UDPSenderTests {
 
     @Test func aDatagramArrivesOnLoopback() throws {
         let receiver = try Receiver()
-        try UDPSender().send("XGPSTest,1,2,3,4,5", to: "127.0.0.1", port: receiver.port)
+        try UDPSender().send("XGPSTest,1,2,3,4,5", to: "127.0.0.1", port: receiver.port, over: [])
         #expect(receiver.receive() == "XGPSTest,1,2,3,4,5")
     }
 
+    /// With only cellular up, the system would accept these and send them over it.
+    @Test(arguments: ["172.20.10.15", "192.0.2.1", "2001:db8::1"])
+    func nothingIsSentWithoutAHotspotOrWiFi(_ host: String) {
+        let cellular = InterfaceAddress(name: "pdp_ip0", address: 0x0A01_0203, netmask: 0xFFFF_FF00)
+        #expect(throws: UDPError.send(ENETUNREACH)) { try UDPSender().send("x", to: host, port: 9, over: [cellular]) }
+    }
+
+    /// Another interface may still have a route to the address; the packet must not take it.
+    @Test func nothingIsSentOnceTheInterfaceIsGone() {
+        let gone = InterfaceAddress(name: "bridge9999", address: 0xAC14_0A01, netmask: 0xFFFF_FFF0)
+        #expect(throws: UDPError.send(ENETUNREACH)) {
+            try UDPSender().send("x", to: "172.20.10.15", port: 9, over: [gone])
+        }
+    }
+
     @Test func aHostNameIsRefused() throws {
-        #expect(throws: UDPError.invalidAddress("not-an-ip")) { try UDPSender().send("x", to: "not-an-ip") }
+        #expect(throws: UDPError.invalidAddress("not-an-ip")) { try UDPSender().send("x", to: "not-an-ip", over: []) }
     }
 
     @Test(arguments: ["172.20.10.2", "::1", "ff02::1%lo0", "127.0.0.1%lo0"])
@@ -62,14 +77,15 @@ struct UDPSenderTests {
         #expect(UDPSender.isNumericHost(host))
     }
 
-    @Test(arguments: ["example.com", ""])
-    func namesAndEmptyAreNotNumericHosts(_ host: String) {
+    /// A partial address would otherwise be filled in and sent to some other device.
+    @Test(arguments: ["example.com", "", "172.20.102", "1", "0x7f.1", "172.20.10.2.5", "172.20.10.%en0"])
+    func namesAndIncompleteAddressesAreNotNumericHosts(_ host: String) {
         #expect(UDPSender.isNumericHost(host) == false)
     }
 
     // Port 9 is the discard port: nothing on this machine is meant to receive these.
     @Test func anIPv6SendSucceeds() {
-        #expect(throws: Never.self) { try UDPSender().send("XGPSTest,1,2,3,4,5", to: "::1", port: 9) }
+        #expect(throws: Never.self) { try UDPSender().send("XGPSTest,1,2,3,4,5", to: "::1", port: 9, over: []) }
     }
 
     /// Whether this host can send to the all-nodes group on loopback, tried with a socket of the
@@ -101,7 +117,7 @@ struct UDPSenderTests {
     func anAllNodesMulticastSendSucceeds() {
         #expect(UDPSender.allNodes(on: "lo0") == "ff02::1%lo0")
         #expect(throws: Never.self) {
-            try UDPSender().send("XGPSTest,1,2,3,4,5", to: UDPSender.allNodes(on: "lo0"), port: 9)
+            try UDPSender().send("XGPSTest,1,2,3,4,5", to: UDPSender.allNodes(on: "lo0"), port: 9, over: [])
         }
     }
 }

@@ -27,6 +27,7 @@ struct CombinedPositionField: View {
                 .autocorrectionDisabled()
                 .textInputAutocapitalization(.characters)
                 .font(.system(.body, design: .monospaced))
+                .accessibilityLabel(format.label)
             if let parsed {
                 Text(
                     verbatim:

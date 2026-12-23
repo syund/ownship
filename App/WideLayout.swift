@@ -13,7 +13,7 @@ struct WideLayout: View {
     @Binding var showSettings: Bool
     @Binding var showLocationPage: Bool
     @Binding var showThemeChoice: Bool
-    let openConnectionSettings: () -> Void
+    let openSettings: (SettingsPage) -> Void
     @Environment(OwnshipModel.self) private var model
     @Environment(\.theme) private var theme
 
@@ -38,7 +38,7 @@ struct WideLayout: View {
                                 startPoint: .leading, endPoint: .trailing)
                         }
                         .ignoresSafeArea(edges: .horizontal)
-                    Notices(openConnectionSettings: openConnectionSettings, showThemeChoice: $showThemeChoice)
+                    Notices(openSettings: openSettings, showThemeChoice: $showThemeChoice)
                         .fixedSize(horizontal: false, vertical: true)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)

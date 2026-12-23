@@ -21,7 +21,7 @@ final class DuoHoldTests: XCTestCase {
         let arguments = (environment["DUO_LAUNCH_ARGUMENTS"] ?? "").split(separator: "\n").map(String.init)
         // Unfolds or folds before the launch, so the app starts in the layout being looked at.
         let app = XCUIApplication.ownship(arguments)
-        XCTAssertTrue(app.windows.firstMatch.waitForExistence(timeout: 10))
+        XCTAssertTrue(app.windows.firstMatch.appears(within: 10))
         sleep(holdSeconds)
     }
 

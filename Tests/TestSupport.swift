@@ -4,7 +4,6 @@
 // license was not distributed with this file, see the LICENSE file at
 // https://github.com/syund/ownship.
 
-import CoreLocation
 import Foundation
 import Testing
 
@@ -36,19 +35,4 @@ func expect(
     _ comment: Comment? = nil, sourceLocation: SourceLocation = #_sourceLocation
 ) {
     #expect(abs(actual - expected) <= tolerance, comment, sourceLocation: sourceLocation)
-}
-
-// Names each status in test results. Only the tests use this conformance, and iOS declares none.
-// swift-format-ignore: AvoidRetroactiveConformances
-extension CLAuthorizationStatus: @retroactive CustomTestStringConvertible {
-    public var testDescription: String {
-        switch self {
-        case .notDetermined: "Not Determined"
-        case .restricted: "Restricted"
-        case .denied: "Never"
-        case .authorizedAlways: "Always"
-        case .authorizedWhenInUse: "While Using"
-        @unknown default: "status \(rawValue)"
-        }
-    }
 }

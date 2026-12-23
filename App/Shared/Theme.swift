@@ -18,6 +18,9 @@ struct Theme: Equatable {
     /// At least 4.5:1 on every part of the backdrop and on the surface, since section headers
     /// and footers sit on the backdrop's lightest end.
     private(set) var secondaryText: Color
+    /// How far a value fades once it is out of date: plainly different from a live one, and still
+    /// at least 3:1 on the surface, the floor for text as large as the values.
+    private(set) var staleOpacity = 0.6
     private(set) var accent: Color
     /// The primary button: filled with a color from the theme's own palette, never a stock green.
     let buttonFill: Color
@@ -46,7 +49,9 @@ struct Theme: Equatable {
             blue: Double(value & 0xFF) / 255, opacity: opacity)
     }
 
-    /// Looked up on each use, so the names follow a language change without a relaunch.
+    /// For a value that is out of date.
+    var staleText: Color { text.opacity(staleOpacity) }
+
     var name: String {
         switch id {
         case .blackbird: String(localized: "Blackbird", bundle: .appStrings)
@@ -105,7 +110,7 @@ struct Theme: Equatable {
         ok: hex(0x2F7D4F), danger: hex(0xB3261E), warning: darkAmber, monospacedNumbers: true, face: .system)
 
     /// The theme as the accessibility settings ask for it. Increase Contrast raises every text
-    /// and status color to at least 7:1 and 4.5:1 on its surface; Reduce Transparency makes the
+    /// and status color to at least 7:1 and 4.5:1 on its surface, and a stale value to 4.5:1; Reduce Transparency makes the
     /// see-through surfaces solid. Applying it twice changes nothing.
     func adapted(increasedContrast: Bool, reduceTransparency: Bool) -> Theme {
         var t = self
@@ -117,6 +122,7 @@ struct Theme: Equatable {
             }
         }
         guard increasedContrast else { return t }
+        t.staleOpacity = 0.75
         switch id {
         case .blackbird:
             t.text = .white

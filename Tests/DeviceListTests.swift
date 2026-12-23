@@ -4,24 +4,23 @@
 // license was not distributed with this file, see the LICENSE file at
 // https://github.com/syund/ownship.
 
+import Foundation
 import Testing
 
 @testable import Ownship
 
-/// Device names are listed in the language chosen in the app, which can differ from the iPhone's.
+/// Device names are listed in the app's language, which can differ from the iPhone's.
 @MainActor
 struct DeviceListTests {
     private let scratch = ScratchDefaults()
 
     /// Spanish writes "e" for "and" before a word that starts with an "i" sound.
     @Test(arguments: [
-        (AppLanguage.english, "iPad and iPhone"), (.german, "iPad und iPhone"), (.french, "iPad et iPhone"),
-        (.spanish, "iPad e iPhone"),
+        ("en", "iPad and iPhone"), ("de", "iPad und iPhone"), ("fr", "iPad et iPhone"), ("es", "iPad e iPhone"),
     ])
-    func namesAreListedInTheAppsLanguage(_ language: AppLanguage, _ expected: String) {
+    func namesAreListedInTheAppsLanguage(_ language: String, _ expected: String) {
         let model = OwnshipModel(defaults: scratch.defaults)
-        model.language = language
-        #expect(model.listed(["iPad", "iPhone"]) == expected)
+        #expect(model.listed(["iPad", "iPhone"], in: Locale(identifier: language)) == expected)
     }
 
     @Test func oneNameIsJustTheName() {

@@ -6,10 +6,10 @@
 
 import SwiftUI
 
-/// Offers the themes once, after the first packets go out. Choosing or declining closes the
+/// Offers the themes once, after `EnableInForeFlightCard`. Choosing or declining closes the
 /// offer for good; Settings → Appearance keeps the same choice.
 struct ThemeOfferCard: View {
-    @Binding var offer: ThemeOffer
+    @Binding var step: FirstSendStep
     @Binding var choosing: Bool
     @Environment(\.theme) private var theme
 
@@ -31,5 +31,5 @@ struct ThemeOfferCard: View {
     }
 
     private func choose() { choosing = true }
-    private func decline() { offer = .closed }
+    private func decline() { step = .closed }
 }

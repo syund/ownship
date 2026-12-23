@@ -87,6 +87,7 @@ struct ThemeScenery: View, Equatable {
             .animation(reduceMotion ? .easeInOut(duration: 0.4) : move, value: sending)
         }
         .allowsHitTesting(false)
+        .accessibilityHidden(true)
     }
 
     /// On April 1 the Blackbird theme flies a U-2 instead. Debug builds also take

@@ -5,6 +5,62 @@ All notable changes to Ownship are listed here, newest first. The format follows
 [Semantic Versioning](https://semver.org/). Write each section for the people who install the
 app.
 
+## [1.0.2] - 2026-12-23
+
+### Added
+
+- When your position stops going out for 10 seconds, the Live Activity opens over the app you are
+  using, says why and plays a sound. A paired Apple Watch shows it too. Turn it off in Settings →
+  Alerts and Lock Screen.
+- When the connection to your EFB device is lost, Ownship says so and how to get it back. It used to
+  say it was looking for a device, as it does before the first one is found.
+- The Live Activity has its own layout on Apple Watch.
+
+### Changed
+
+- The first launch has three short pages instead of four long ones. They say what to do then, and
+  that you use an ADS-B receiver or Ownship, not both, and to test on the ground before you fly.
+- When Ownship first sends your position to your EFB device, the main screen shows how to enable
+  it in ForeFlight, with help if you can't find it there. The themes are offered after that.
+- Settings → How Ownship Works has the steps to connect, what to try when ForeFlight doesn't list
+  Ownship, and what to do when an ADS-B receiver fails.
+- The safety notice says what makes your EFB app lose your position, and the Location page says
+  which answer to choose when iOS asks.
+- When no EFB device is found, the message also says to leave an ADS-B receiver's Wi-Fi.
+- Ownship no longer asks to use your location at all times. "Allow While Using App" is enough to
+  keep sending while you use other apps or lock the screen, and Preflight shows it as ready.
+- The numbers dim when the position is too old to send, and VoiceOver says they are stale.
+- The main screen says how long ago the last position was sent. It used to count packets.
+- The language is now the one iOS keeps for each app, so the permission prompts always match.
+  Change it from Ownship's Settings; a language you chose before is kept.
+- The safety notice and How Your Data Is Used open as pages in Settings, with a Back button.
+- Settings → Appearance shows all the app icons at once.
+- When your EFB device stops accepting positions, a message names the device and says what to
+  check. It used to be a network error in English, shown even when nothing was wrong.
+- Settings → Connection says right under the address when it isn't valid. It also refuses one
+  that is missing a number, such as 172.20.102, which used to go to a different address.
+- Preflight says "While Using" for that Location setting, as iOS Settings does, and "Not Asked
+  Yet" before iOS has asked.
+- VoiceOver reads each name on the main screen together with its value, skips the picture, and
+  names the fields for a custom position.
+- The screen is dark blue instead of white for the moment Ownship takes to open.
+
+### Fixed
+
+- With the hotspot and Wi-Fi both off, Ownship no longer tries to send your position over cellular.
+- The Live Activity comes back when you open Ownship after a flight longer than 8 hours, when iOS
+  ends it.
+- Ownship finds your EFB device again after its address changes, or after iOS ends the search,
+  without STOP and START.
+- With the largest text on a small screen, such as the folded iPhone Duo's, the numbers and
+  messages can be scrolled into view while a simulated position is on. They had no room at all.
+- An altitude that iOS marks as invalid is no longer shown or sent.
+- A position from before the iPhone's clock was set back is no longer sent, and setting the
+  clock back right after START no longer holds up sending.
+- An altitude just below sea level reads "0 ft" instead of "-0 ft".
+- An incomplete Plus Code is refused instead of read as a place far away.
+- After a tip fails, Ownship no longer says you were not charged, which it can't know.
+
 ## [1.0.1] - 2026-12-21
 
 ### Fixed

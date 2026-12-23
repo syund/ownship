@@ -12,9 +12,10 @@ navigation; the app says so on screen.
   systems (`Coordinate`, `UTM`, `MGRS`, `PlusCode`, `Position`), units, airports, the UDP
   socket, address helpers. Tested with `swift test` on the Mac.
 - `App/`: SwiftUI app. `OwnshipModel` owns location, the 1 Hz send timer, discovery, and the
-  Live Activity, and leaves the decisions to `OwnshipCore`. `AlwaysLocationPrompt` decides
-  when to ask for Always location access. `HotspotDiscovery` finds the iPad. `LiveActivityController` manages the
-  Dynamic Island / Lock Screen activity.
+  Live Activity, and leaves the decisions to `OwnshipCore`. `HotspotDiscovery` finds
+  the iPad. `LiveActivityController` manages the Dynamic Island / Lock Screen activity. The app
+  asks only for While Using location access: iOS relaunches an app with Always access only for
+  significant-change, visit and region monitoring, which it does not use.
 - `Widgets/`: the Live Activity extension. `App/Shared` is compiled into both targets, and
   both link `OwnshipCore`.
 - `Tools/`: scripts that regenerate test data and icons, and the reproducible release build
@@ -42,17 +43,28 @@ navigation; the app says so on screen.
   the iPad.
 - **Discovery is Bonjour.** Browsing `_companion-link._tcp` finds the iPad on the hotspot
   interface (`bridge100`) without the entitlement. The address comes from opening a short
-  TCP connection to the service and reading its remote endpoint. Only devices scoped to the
-  hotspot interface are used; a Mac connected over USB appears on another interface and is
-  ignored.
+  TCP connection to the service and reading its remote endpoint. While sending, a browser that
+  iOS ended is replaced, and a device whose address refuses a packet is looked up again, since
+  its IPv6 addresses change. Only devices scoped to the hotspot interface are used; a Mac
+  connected over USB appears on another interface and is ignored.
 - **The IPv6 neighbor cache is not a source of clients.** It holds only the phone's own
   addresses.
+- **iOS accepts a packet for a hotspot address when there is no hotspot** and routes it over
+  cellular, so a send that succeeds proves nothing by itself. `UDPSender` binds each packet to the
+  hotspot or Wi-Fi interface and refuses it when neither is up; the lost-sending alert relies on it.
 - **Local Network permission** is required for Bonjour. Starting discovery triggers the
   prompt; a denied state is detected (`kDNSServiceErr_PolicyDenied`, -65570) and shown.
 - **Live Activities are orphaned when the app is killed**, because the app forgets them.
   `LiveActivityController` ends everything found in `Activity.activities` at launch and on
   stop, and heartbeats a `staleDate` so a dead app shows as "not sending". Live Activities
   also appear on a paired Mac and Apple Watch automatically; there is no developer opt-out.
+- **iOS ends a Live Activity after 8 hours, and an app can start one only while it is on
+  screen.** `LiveActivityController` notices the end and starts a new one when Ownship is opened.
+- **The alert for lost sending is a Live Activity update.** `SendSession.shouldAlert` decides
+  when: 10 s after the last accepted packet, again only after 15 s of sending, and never for a
+  simulated position. The status turns to `connectionLost` in the same second, so the sound and
+  its reason arrive together. iOS opens the
+  Dynamic Island or a Lock Screen banner; only Apple Watch shows the alert's own text.
 - **`XGPS` has no accuracy field.** ForeFlight's displayed accuracy is its own assumption.
 - **Indoor GNSS delivers fixes slowly**, so the 3 s stale rule stops sending in bursts and
   ForeFlight drops the source after about 5 s. Test with a simulated position indoors.
@@ -73,12 +85,10 @@ navigation; the app says so on screen.
 
 - No third-party dependencies. No analytics or network calls beyond local UDP and Bonjour.
 - Comments explain why, not history.
-- All user-facing text is localized (English, Spanish, German, French). Settings → Language
-  (`AppLanguage`, stored as `appLanguage`) overrides the system language without a
-  relaunch: SwiftUI text follows the root `\.locale`, and `String(localized:)` must pass
-  `bundle: .appStrings` (or `.strings(language)` in Live Activity code, whose state carries
-  the language). The choice is also written to `AppleLanguages`, the key iOS's own per-app
-  language setting uses, so the permission prompts match after a relaunch. Strings live in
+- All user-facing text is localized (English, Spanish, German, French). iOS keeps
+  the language per app (iOS Settings → Apps → Ownship); `UIPrefersShowingLanguageSettings`
+  makes it show there on every iPhone. `String(localized:)` passes `bundle: .appStrings`, or
+  `.strings(language)` in Live Activity code, whose state carries the app's language. Strings live in
   `App/Shared/Localizable.xcstrings` (app and widget) and `App/InfoPlist.xcstrings`
   (permission prompts). Literals in SwiftUI views are looked up automatically; a `String`
   shown later is made with `String(localized:bundle:)`; label parameters are `LocalizedStringKey`;

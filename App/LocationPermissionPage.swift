@@ -12,29 +12,24 @@ struct LocationPermissionPage: View {
     var body: some View {
         let device = UIDevice.current.model
         InfoPage(
-            id: "locationPage", symbol: "location.fill", title: "Location",
-            points: [
+            id: "locationPage", symbol: "location.fill", title: "Your Position", action: ("Continue", onContinue)
+        ) {
+            InfoPoints(points: [
                 (
                     "antenna.radiowaves.left.and.right",
-                    "Ownship reads this \(device)'s GNSS position to send it to your EFB app once per second."
+                    "Ownship sends this \(device)'s GPS position to your EFB app once per second."
                 ),
                 (
                     "lock.shield",
-                    "Your position goes only to devices on your local network. It is never sent over the internet, and Ownship keeps no record of it."
+                    "It goes only to devices on your local network, and Ownship keeps no record of it."
                 ),
-                (
-                    "hand.tap",
-                    "When you tap Continue, iOS asks whether Ownship may use your location. Choose \"Allow While Using App\"."
-                ),
-                (
-                    "scope",
-                    "On that same prompt, leave \"Precise\" on, above the map. With it off, iOS gives only an approximate location that can be miles from where you are. For safety, Ownship never sends a location with Precise Location disabled."
-                ),
-                (
-                    "lock",
-                    "The first time you tap START, iOS asks whether Ownship may also use your location when you are not using the app. Choose \"Change to Always Allow\", so sending continues while the screen is locked."
-                ),
-            ],
-            action: ("Continue", onContinue))
+            ])
+            PageNote(title: "When iOS asks for your location") {
+                NumberedSteps(steps: [
+                    "Choose Allow While Using App. With Allow Once, iOS asks again next time.",
+                    "Keep Precise Location on for Ownship in iOS Settings. Ownship never sends an approximate location.",
+                ])
+            }
+        }
     }
 }

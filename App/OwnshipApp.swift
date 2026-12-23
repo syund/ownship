@@ -20,7 +20,6 @@ struct OwnshipApp: App {
             ContentView()
                 .environment(model)
                 .themed(model.activeThemeID.theme)
-                .environment(\.locale, .app(model.language.rawValue))
                 .task(id: pollsAppearance) { await pollAppearance() }
                 .task { await TipStore.finishInterrupted() }
                 .onChange(of: scenePhase) { _, phase in

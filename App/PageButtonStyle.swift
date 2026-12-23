@@ -13,7 +13,8 @@ struct PageButtonStyle: ButtonStyle {
 
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
-            .font(theme.label(.headline, weight: .bold)).frame(maxWidth: .infinity).padding(.vertical, 16)
+            .font(theme.label(.headline, weight: .bold)).multilineTextAlignment(.center)
+            .padding(.horizontal, 10).padding(.vertical, 16).frame(maxWidth: .infinity)
             .foregroundStyle(theme.buttonText)
             .background(theme.buttonFill, in: RoundedRectangle(cornerRadius: 14))
             .opacity(isEnabled ? 1 : 0.5)

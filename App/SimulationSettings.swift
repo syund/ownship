@@ -57,6 +57,7 @@ struct SimulationSettings: View {
                                     TextField("0", value: $model.customAltitudeInLengthUnit, format: .number)
                                         .keyboardType(.numbersAndPunctuation).multilineTextAlignment(.trailing)
                                         .frame(maxWidth: 120)
+                                        .accessibilityLabel("Elevation")
                                     Text(model.lengthUnit.label).foregroundStyle(.secondary)
                                 }
                             }

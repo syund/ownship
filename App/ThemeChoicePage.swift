@@ -23,8 +23,10 @@ struct ThemeChoicePage: View {
                 VStack(alignment: .leading, spacing: 20) {
                     Text("Choose a Theme")
                         .font(theme.label(.largeTitle, weight: .bold)).foregroundStyle(theme.text)
+                        .multilineTextAlignment(typeSize.isAccessibilitySize ? .leading : .center)
+                        .frame(maxWidth: .infinity, alignment: typeSize.isAccessibilitySize ? .leading : .center)
                         .accessibilityIdentifier("themeChoice")
-                    LazyVGrid(columns: columns, spacing: 20) {
+                    LazyVGrid(columns: ThemeIconLabel.columns(for: typeSize), spacing: 20) {
                         ForEach(ThemeID.allCases) { id in
                             ThemeChoiceButton(id: id)
                         }
@@ -47,13 +49,6 @@ struct ThemeChoicePage: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
         .background { ThemeBackdrop(theme: theme) }
         .onDisappear(perform: setIconAndClose)
-    }
-
-    /// As many themes to a row as fit, or one to a row at the accessibility text sizes.
-    private var columns: [GridItem] {
-        typeSize.isAccessibilitySize
-            ? [GridItem(.flexible(), alignment: .leading)]
-            : [GridItem(.adaptive(minimum: 92), spacing: 12, alignment: .top)]
     }
 
     private func close() { dismiss() }

@@ -11,23 +11,24 @@ import SwiftUI
 struct SafetyNotice: View {
     static let acknowledgedKey = "acknowledgedSafetyNotice.v1"
 
-    /// Nil when reviewing from Settings: the notice then just closes.
+    /// Nil when reading it again in Settings.
     let onAcknowledge: (() -> Void)?
     @Environment(\.theme) private var theme
 
     var body: some View {
+        let device = UIDevice.current.model
         InfoPage(
             id: "safetyNotice", symbol: "exclamationmark.triangle.fill", symbolColor: theme.warning,
             title: "Supplemental Use Only",
             points: [
-                ("location.slash", "Not certified for navigation. Use it only as a backup for situational awareness."),
+                ("location.slash", "Not certified for navigation. For situational awareness only."),
                 (
                     "antenna.radiowaves.left.and.right",
-                    "Position comes from this device's GNSS receiver, with no WAAS and no integrity monitoring. It can be wrong without warning."
+                    "Position can be wrong without warning. \(device)s have no WAAS or integrity monitoring."
                 ),
                 (
                     "iphone.slash",
-                    "iOS can pause the app, the hotspot can drop, and the device's view of the sky varies with where it sits. Your EFB app may lose or hold a stale position."
+                    "If this \(device) loses its GNSS signal or hotspot, your EFB app may lose your position or show an old one."
                 ),
                 ("person.fill.checkmark", "You remain responsible for navigation using approved sources."),
             ],

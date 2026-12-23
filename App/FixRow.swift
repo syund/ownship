@@ -11,6 +11,8 @@ struct FixRow: View {
     let id: String
     let label: String
     let value: String
+    /// The value is from a position too old to send.
+    var isStale = false
     @Environment(\.theme) private var theme
     @Environment(\.dynamicTypeSize) private var typeSize
 
@@ -23,10 +25,14 @@ struct FixRow: View {
             Text(label).font(theme.label(.callout)).foregroundStyle(theme.secondaryText)
                 .lineLimit(typeSize.isAccessibilitySize ? nil : 1).minimumScaleFactor(0.6)
             if !typeSize.isAccessibilitySize { Spacer() }
-            Text(value).font(theme.number(.title)).foregroundStyle(theme.text)
+            Text(value).font(theme.number(.title)).foregroundStyle(isStale ? theme.staleText : theme.text)
                 .lineLimit(1).minimumScaleFactor(0.5)
-                .accessibilityIdentifier(id)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
+        // One stop for VoiceOver: "Groundspeed, 97 kt".
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel(label)
+        .accessibilityValue(isStale && value != "—" ? String(localized: "\(value), stale", bundle: .appStrings) : value)
+        .accessibilityIdentifier(id)
     }
 }

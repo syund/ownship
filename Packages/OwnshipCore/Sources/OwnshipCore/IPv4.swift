@@ -7,9 +7,6 @@
 import Foundation
 
 public enum IPv4 {
-    /// Used when no hotspot or Wi-Fi interface is up yet: the iPhone Personal Hotspot default.
-    public static let hotspotDefaultBroadcast = "172.20.10.15"
-
     public static func parse(_ text: String) -> UInt32? {
         var addr = in_addr()
         guard inet_pton(AF_INET, text, &addr) == 1 else { return nil }
@@ -31,6 +28,18 @@ public enum IPv4 {
     }
 
     public static func preferredInterface(from interfaces: [InterfaceAddress]) -> InterfaceAddress? {
+        localLinks(among: interfaces).first
+    }
+
+    /// The hotspot or Wi-Fi interface that reaches `address`: the one whose network it is on, or
+    /// else the preferred one. Nil when neither is up.
+    public static func interface(reaching address: UInt32, from interfaces: [InterfaceAddress]) -> InterfaceAddress? {
+        let links = localLinks(among: interfaces)
+        return links.first { $0.address & $0.netmask == address & $0.netmask } ?? links.first
+    }
+
+    /// The hotspot, Wi-Fi and wired interfaces, preferred ones first. Never cellular or a VPN.
+    private static func localLinks(among interfaces: [InterfaceAddress]) -> [InterfaceAddress] {
         func rank(_ name: String) -> Int? {
             if name.hasPrefix("bridge") { return 0 }
             if name == "en0" { return 1 }
@@ -40,7 +49,7 @@ public enum IPv4 {
         let ranked = interfaces.compactMap { interface in
             rank(interface.name).map { (interface: interface, rank: $0) }
         }
-        return ranked.filter { $0.interface.netmask != UInt32.max }.min { $0.rank < $1.rank }?.interface
+        return ranked.filter { $0.interface.netmask != UInt32.max }.sorted { $0.rank < $1.rank }.map(\.interface)
     }
 
     public static func activeInterfaces() -> [InterfaceAddress] {

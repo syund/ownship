@@ -6,45 +6,46 @@
 
 import SwiftUI
 
-/// Shown once during onboarding, and from Settings.
+/// How to connect, and what to do when it does not work. In Settings.
 struct ConnectionGuide: View {
-    static let seenKey = "seenConnectionGuide.v1"
-
-    /// Nil when reviewing from Settings: the guide then just closes.
-    let onContinue: (() -> Void)?
+    @Environment(OwnshipModel.self) private var model
 
     var body: some View {
-        // The app also runs on a cellular iPad, which has GNSS and a Personal Hotspot.
         let device = UIDevice.current.model
-        InfoPage(
-            id: "connectionGuide", title: "How Ownship Works",
-            points: [
-                (
-                    "wifi",
+        Form {
+            Section {
+                NumberedSteps(steps: [
+                    "Turn on Personal Hotspot on this \(device).",
+                    "Join your EFB device to its Wi-Fi.",
+                    "Tap START in Ownship.",
+                    "The first time, open More → Devices in ForeFlight, tap \"\(model.sentDeviceName)\" and switch it to enabled.",
+                ])
+            } header: {
+                Text("Connect Your EFB Device").accessibilityIdentifier("connectionGuide")
+            } footer: {
+                Text("Nothing needs to be installed on the EFB device.")
+            }
+            Section("Help") {
+                NavigationLink("Can't Find Ownship in ForeFlight?", value: SettingsPage.notInForeFlight)
+                    .accessibilityIdentifier("guide.notInForeFlight")
+                NavigationLink("Test Indoors With a Simulated Position", value: SettingsPage.simulation)
+                    .accessibilityIdentifier("guide.simulation")
+                NavigationLink("Using an ADS-B Receiver", value: SettingsPage.adsbReceiver)
+                    .accessibilityIdentifier("guide.adsbReceiver")
+            }
+            Section("Wi-Fi and Cellular Data") {
+                Text(
                     "Ownship sends this \(device)'s position over Wi-Fi, not Bluetooth, so it will not appear in Bluetooth settings on your EFB device."
-                ),
-                (
-                    "personalhotspot",
-                    "Turn on Personal Hotspot on this \(device) and join your EFB device to it. Hotel, corporate and other shared Wi-Fi may block traffic between devices; your hotspot avoids that."
-                ),
-                ("checkmark.circle", "Nothing needs to be installed on the EFB device."),
-                (
-                    "location.circle",
-                    "ForeFlight does not use this \(device) until you enable it. After you tap START, open More → Devices in ForeFlight. The name you set in Ownship under Settings → Connection shows \"Not Enabled\" with an X the first time. Tap it and switch it to enabled."
-                ),
-                (
-                    "ipad.landscape",
-                    "Ownship finds iPads and iPhones by itself. If your EFB app does not list Ownship, or your EFB device is not an iPad or iPhone, turn on Send to All Devices in Settings → Connection. If that does not help, enter the device's IP address there under Manual."
-                ),
-                (
-                    "antenna.radiowaves.left.and.right",
-                    "Have a Sentry, Stratux or other ADS-B receiver with GPS? While it works, your EFB app gets its position from the receiver and you do not need Ownship. Ownship is your backup: if the receiver fails, its Wi-Fi goes with it, so turn on Personal Hotspot on this \(device), join your EFB device to it, and tap START. If this \(device) is on the receiver's Wi-Fi, it cannot run its hotspot until it leaves that network."
-                ),
-                (
-                    "dollarsign.circle",
+                )
+                Text(
+                    "Hotel, corporate and other shared Wi-Fi may block traffic between devices. Your hotspot avoids that."
+                )
+                Text(
                     "Ownship uses no cellular data, but devices on your hotspot can, such as for chart downloads. Data charges and plan limits are your responsibility."
-                ),
-            ],
-            action: onContinue.map { ("Continue", $0) })
+                )
+            }
+        }
+        .themedForm()
+        .navigationTitle("How Ownship Works")
     }
 }

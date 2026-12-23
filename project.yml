@@ -8,7 +8,7 @@ settings:
   base:
     # Shared by the app and the widget extension, which must carry the same version.
     # Raise CURRENT_PROJECT_VERSION for every upload.
-    MARKETING_VERSION: "1.0.1"
+    MARKETING_VERSION: "1.0.2"
     CURRENT_PROJECT_VERSION: "2"
     # Strings in SwiftUI views and String(localized:) are collected into the string catalogs.
     SWIFT_EMIT_LOC_STRINGS: YES
@@ -45,11 +45,13 @@ targets:
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         ITSAppUsesNonExemptEncryption: false
-        UILaunchScreen: {}
+        # Without a color iOS shows white at launch, which is glaring in a dark cockpit.
+        UILaunchScreen: { UIColorName: LaunchBackground }
+        # iOS otherwise lists the app's language only on an iPhone set up with several.
+        UIPrefersShowingLanguageSettings: true
         UIBackgroundModes: [location]
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         NSLocationWhenInUseUsageDescription: Ownship reads this device's position to send it to your EFB app.
-        NSLocationAlwaysAndWhenInUseUsageDescription: Ownship keeps sending this device's position to your EFB app while the screen is locked or another app is in front.
         NSSupportsLiveActivities: true
         NSBonjourServices: ["_companion-link._tcp"]
         NSLocalNetworkUsageDescription: Ownship looks for your EFB device on your Personal Hotspot or Wi-Fi network and sends it this device's position. Nothing leaves the local network.

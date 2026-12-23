@@ -19,14 +19,13 @@
         static let longitude = number("screenshotLongitude")
         /// `-screenshotReceiver <name>`, shown in place of the devices found on the network.
         static let receiver = UserDefaults.standard.string(forKey: "screenshotReceiver")
-        /// `-screenshotSettingsPage connection|display|appearance|language|background|simulation`: Settings
+        /// `-screenshotSettingsPage connection|display|appearance|background|simulation`: Settings
         /// opens at that page. Use with `--open-settings`.
         static let settingsPath: [SettingsPage] =
             switch UserDefaults.standard.string(forKey: "screenshotSettingsPage") {
             case "connection": [.connection]
             case "display": [.display]
             case "appearance": [.appearance]
-            case "language": [.language]
             case "background": [.background]
             case "simulation": [.simulation]
             default: []

@@ -28,7 +28,7 @@ extension ActivityContext {
 struct OwnshipLiveActivity: Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: OwnshipActivityAttributes.self) { context in
-            LockScreenView(context: context)
+            ActivityContentView(context: context)
         } dynamicIsland: { context in
             DynamicIsland {
                 DynamicIslandExpandedRegion(.leading) {
@@ -53,5 +53,6 @@ struct OwnshipLiveActivity: Widget {
                     .accessibilityLabel(context.headline)
             }
         }
+        .supplementalActivityFamilies([.small])
     }
 }

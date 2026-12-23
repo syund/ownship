@@ -11,7 +11,7 @@ import Testing
 
 /// Every theme stays readable on its cards wherever the backdrop behind them is lightest or
 /// darkest: text at 4.5:1 and status colors at 3:1, and with Increase Contrast, text at 7:1 and
-/// status colors at 4.5:1 (WCAG).
+/// status colors at 4.5:1 (WCAG). A stale value, drawn large, has the status colors' floor.
 @MainActor
 struct ThemeContrastTests {
     enum Variant: CaseIterable { case standard, reduceTransparency, increasedContrast }
@@ -28,6 +28,7 @@ struct ThemeContrastTests {
                 ("text", theme.text, textFloor), ("secondary text", theme.secondaryText, textFloor),
                 ("accent", theme.accent, statusFloor), ("ok", theme.ok, statusFloor),
                 ("danger", theme.danger, statusFloor), ("warning", theme.warning, statusFloor),
+                ("stale value", theme.staleText, statusFloor),
             ] {
                 let ratio = Self.contrast(Self.rgb(color, over: card), card)
                 #expect(ratio >= floor, "\(name) is \(ratio):1 on the card")

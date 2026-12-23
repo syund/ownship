@@ -25,9 +25,18 @@ final class HotspotDiscovery {
 
     func start() {
         guard browser == nil else { return }
-        let browser = makeBrowser { [weak self] denied in self?.onAccessDenied?(denied) }
-        browser.browseResultsChangedHandler = { [weak self] results, _ in
-            MainActor.assumeIsolated { self?.update(results) }
+        let browser = makeBrowser(
+            onAccess: { [weak self] denied in self?.onAccessDenied?(denied) },
+            // The devices already found stay listed; `refresh` starts a new browser.
+            onFailure: { [weak self] failed in
+                if self?.browser === failed { self?.browser = nil }
+            })
+        browser.browseResultsChangedHandler = { [weak self, weak browser] results, _ in
+            MainActor.assumeIsolated {
+                // Results already on their way when the browser was stopped come too late.
+                guard let self, let browser, self.browser === browser else { return }
+                self.update(results)
+            }
         }
         browser.start(queue: .main)
         self.browser = browser
@@ -37,11 +46,15 @@ final class HotspotDiscovery {
     /// short-lived second browser reads the current answer without disturbing the first.
     func checkAccess() {
         probe?.cancel()
-        let probe = makeBrowser { [weak self] denied in
-            self?.probe?.cancel()
-            self?.probe = nil
-            self?.onAccessDenied?(denied)
-        }
+        let probe = makeBrowser(
+            onAccess: { [weak self] denied in
+                self?.probe?.cancel()
+                self?.probe = nil
+                self?.onAccessDenied?(denied)
+            },
+            onFailure: { [weak self] failed in
+                if self?.probe === failed { self?.probe = nil }
+            })
         probe.start(queue: .main)
         self.probe = probe
     }
@@ -54,9 +67,13 @@ final class HotspotDiscovery {
     }
 
     /// Every handler is started on the main queue, so each one runs on the main actor.
-    private func makeBrowser(onAccess: @escaping @MainActor (_ denied: Bool) -> Void) -> NWBrowser {
+    /// `onFailure` is called once iOS has ended the browser, which never recovers by itself.
+    private func makeBrowser(
+        onAccess: @escaping @MainActor (_ denied: Bool) -> Void,
+        onFailure: @escaping @MainActor (NWBrowser) -> Void
+    ) -> NWBrowser {
         let browser = NWBrowser(for: .bonjour(type: Self.serviceType, domain: nil), using: NWParameters())
-        browser.stateUpdateHandler = { state in
+        browser.stateUpdateHandler = { [weak browser] state in
             MainActor.assumeIsolated {
                 switch state {
                 case .waiting(let error):
@@ -64,6 +81,10 @@ final class HotspotDiscovery {
                     if case .dns(let code) = error, code == -65570 { onAccess(true) }
                 case .ready:
                     onAccess(false)
+                case .failed:
+                    guard let browser else { return }
+                    browser.cancel()
+                    onFailure(browser)
                 default:
                     break
                 }
@@ -81,10 +102,18 @@ final class HotspotDiscovery {
         hosts = [:]
     }
 
-    /// Resolution can fail while the link is still coming up; call periodically to retry.
-    func retryUnresolved() {
-        for (name, endpoint) in endpoints where hosts[name] == nil && resolvers[name] == nil {
-            resolve(name, endpoint)
+    /// Call periodically while sending: browsing can fail, resolution can fail while the link is
+    /// still coming up, and a device can change its address. A device whose address is in
+    /// `refused` is looked up again, and keeps that address until a new one is known.
+    func refresh(refused: [String]) {
+        start()
+        for (name, endpoint) in endpoints {
+            if let resolver = resolvers[name] {
+                // A waiting connection tries again by itself only when the network changes.
+                if case .waiting = resolver.state { resolver.restart() }
+            } else if hosts[name].map(refused.contains) ?? true {
+                resolve(name, endpoint)
+            }
         }
     }
 
@@ -99,7 +128,7 @@ final class HotspotDiscovery {
             resolvers[name]?.cancel()
             resolvers[name] = nil
         }
-        retryUnresolved()
+        refresh(refused: [])
     }
 
     // Opening the connection is what yields an address; nothing is sent over it.
@@ -107,12 +136,15 @@ final class HotspotDiscovery {
         let connection = NWConnection(to: endpoint, using: .tcp)
         connection.stateUpdateHandler = { [weak self, weak connection] state in
             MainActor.assumeIsolated {
-                guard let self, let connection else { return }
+                // A resolver that was dropped or replaced has nothing more to say.
+                guard let self, let connection, self.resolvers[name] === connection else { return }
                 switch state {
                 case .ready:
                     if case .hostPort(let host, _) = connection.currentPath?.remoteEndpoint {
                         self.hosts[name] = "\(host)"
-                        NSLog("Ownship discovered %@ at %@", name, "\(host)")
+                        #if DEBUG
+                            NSLog("Ownship discovered %@ at %@", name, "\(host)")
+                        #endif
                     }
                     connection.cancel()
                     // Without an address the name is resolved again on the next retry.
